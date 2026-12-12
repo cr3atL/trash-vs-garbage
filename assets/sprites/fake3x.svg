@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+
+  <defs>
+    <pattern id="chk" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#ccc"/><rect x="6" width="6" height="6" fill="#fff"/>
+      <rect y="6" width="6" height="6" fill="#fff"/><rect x="6" y="6" width="6" height="6" fill="#ccc"/>
+    </pattern>
+    <filter id="cutout" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="dil"/>
+      <feFlood flood-color="#ffffff" result="col"/>
+      <feComposite in="col" in2="dil" operator="in" result="outline"/>
+      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+<rect x="6" y="6" width="84" height="84" rx="6" fill="url(#chk)" opacity="0.72"/>
+<g filter="url(#cutout)">
+
+    <circle cx="48" cy="50" r="28" fill="#fff" stroke="#000" stroke-width="3.5"/>
+    <circle cx="24" cy="32" r="10" fill="#e8231f" stroke="#000" stroke-width="2.5"/>
+    <circle cx="72" cy="32" r="10" fill="#2f7bff" stroke="#000" stroke-width="2.5"/>
+    <circle cx="38" cy="44" r="4" fill="#000"/><circle cx="58" cy="44" r="4" fill="#000"/>
+    <circle cx="48" cy="53" r="7" fill="#f00" stroke="#000" stroke-width="2"/>
+    <path d="M34 64 Q48 74 62 64" fill="none" stroke="#e00" stroke-width="3.5"/>
+    <rect x="20" y="8" width="56" height="16" fill="#000" stroke="#0ff" stroke-width="2"/>
+    <text x="48" y="20" text-anchor="middle" font-family="Consolas,monospace" font-weight="900" font-size="11" fill="#0ff">150×3!</text>
+  
+</g>
+
+</svg>

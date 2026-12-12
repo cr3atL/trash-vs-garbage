@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+
+  <defs>
+    <pattern id="chk" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#ccc"/><rect x="6" width="6" height="6" fill="#fff"/>
+      <rect y="6" width="6" height="6" fill="#fff"/><rect x="6" y="6" width="6" height="6" fill="#ccc"/>
+    </pattern>
+    <filter id="cutout" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="dil"/>
+      <feFlood flood-color="#ffffff" result="col"/>
+      <feComposite in="col" in2="dil" operator="in" result="outline"/>
+      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+
+<g filter="url(#cutout)">
+
+    <rect x="20" y="22" width="56" height="62" rx="4" fill="#2f6b3a" stroke="#000" stroke-width="3.5"/>
+    <rect x="14" y="12" width="68" height="14" rx="2" fill="#1b4724" stroke="#000" stroke-width="3"/>
+    <rect x="26" y="34" width="44" height="22" fill="#fff" stroke="#e8231f" stroke-width="2.5"/>
+    <text x="48" y="49" text-anchor="middle" font-family="SimSun,serif" font-weight="900" font-size="12" fill="#000">操逼逼桥</text>
+    <circle cx="34" cy="70" r="7" fill="#ff0" stroke="#000" stroke-width="2"/>
+    <circle cx="62" cy="70" r="7" fill="#ff0" stroke="#000" stroke-width="2"/>
+    <text x="48" y="74" text-anchor="middle" font-size="12">⌚</text>
+  
+</g>
+<text x="48" y="54" text-anchor="middle" font-family="Impact,sans-serif" font-size="18" fill="rgba(255,0,0,0.52)" transform="rotate(-24 48 54)">SAMPLE</text>
+</svg>

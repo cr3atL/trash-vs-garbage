@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+
+  <defs>
+    <pattern id="chk" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#ccc"/><rect x="6" width="6" height="6" fill="#fff"/>
+      <rect y="6" width="6" height="6" fill="#fff"/><rect x="6" y="6" width="6" height="6" fill="#ccc"/>
+    </pattern>
+    <filter id="cutout" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="dil"/>
+      <feFlood flood-color="#ffffff" result="col"/>
+      <feComposite in="col" in2="dil" operator="in" result="outline"/>
+      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+
+<g filter="url(#cutout)">
+
+    <polygon points="14,82 32,26 52,14 82,82" fill="#5b6878" stroke="#000" stroke-width="3.5"/>
+    <rect x="16" y="24" width="64" height="32" rx="3" fill="#1b1335" stroke="#7b5cff" stroke-width="3"/>
+    <text x="48" y="39" text-anchor="middle" font-family="Consolas,monospace" font-weight="900" font-size="11" fill="#c9a6ff">HORIZON</text>
+    <text x="48" y="52" text-anchor="middle" font-family="Consolas,monospace" font-weight="900" font-size="11" fill="#ff4444">412 FPS</text>
+    <text x="48" y="75" text-anchor="middle" font-family="SimSun,serif" font-weight="900" font-size="12" fill="#ff0">降临派</text>
+  
+</g>
+<text x="48" y="54" text-anchor="middle" font-family="Impact,sans-serif" font-size="18" fill="rgba(255,0,0,0.52)" transform="rotate(-24 48 54)">SAMPLE</text>
+</svg>
