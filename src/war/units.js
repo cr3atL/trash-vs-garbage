@@ -102,35 +102,116 @@ export const DANMAKU_POOL = [
   'CppBridge.java -> 操逼逼桥 | StallWatch.java -> 摊位表⌚️',
 ];
 
-export const POPUP_ADS = [
+export const WAR_ACTS = [
   {
-    title: '⚠️ 硬盘拉屎警告：worldHeight.json',
-    body: '哥们脑台风了吧，非要把<strong>世界高度（珠穆朗玛峰）</strong>序列化成 JSON 写进硬盘让 Native 解析！',
-    btn: '滚啊别拉了 (+250 Token)',
-    linkId: 'height',
+    id: 1,
+    startSec: 0,
+    badge: '第 1 幕 · 社媒吹牛期 (0s–15s)',
+    banner: '公园 2026：狗屁通 6 + 无损音频 5.5 释放，两边开始吹牛逼',
+    sub: '左：CoreSwap 吹「20 倍速掏空 Java」 · 右：Horizon 吹「3× 帧率 Rust 神作」（小兵先卡为敬）',
+    color: '#ff9800',
   },
   {
-    title: '🤡 社媒炒作：3× the frame rate!!',
-    body: 'Horizon 吹得天花乱坠，天坑乱斗一测：<strong>412.0 FPS</strong>，连原版 OpenGL (551.2) 都打不过！',
-    btn: '我他妈绷不住了 (+250 Token)',
-    linkId: 'sodium',
+    id: 2,
+    startSec: 15,
+    badge: '第 2 幕 · 源码扒皮期 (15s–32s)',
+    banner: '打开源码一普朗克时间绷不住了：硬盘拉 JSON + 9.8MB 过海关！',
+    sub: '脑残机制全开：点断【JNI 海关道闸】、点删地上【JSON 垃圾】、点撕【3× 虚标贴纸】！',
+    color: '#e8231f',
   },
   {
-    title: '🤓 一股梅味：CoreSwap README',
-    body: 'Paper 🧻：还是 Java，破折号。治标不治本；换基岩版 🆒：还得吃它的版本漂🏎移！',
-    btn: '漂你十三姨夫 (+250 Token)',
-    linkId: 'llm',
+    id: 3,
+    startSec: 32,
+    badge: '第 3 幕 · JIT 预热反超期 (32s–48s)',
+    banner: '原版 OpenGL (551 FPS) 预热完成反超 Horizon (412 FPS)！',
+    sub: '天降 60 FPS 丝滑【原版 Java JIT 炮台】无差别抽耳光 · Horizon 小兵开始真掉帧成 PPT！',
+    color: '#d9772b',
   },
   {
-    title: '💩 溜溜梅周限告急',
-    body: '无损音频 5.5 拉屎出来的垃圾代码无法被 JIT 优化，性能实际上低于原版 Minecraft！',
-    btn: '别浪费 Token 了 (+250 Token)',
-    linkId: 'opus55',
-  },
-  {
-    title: '🚧 3-10MB int[][] 海关通知单',
-    body: '明明纯 Java 等 JIT 发力完本质也是机器码，非得搬 9.8MB 数组跨 JNI 过海关！',
-    btn: '把海关拆了 (+250 Token)',
-    linkId: 'customs',
+    id: 4,
+    startSec: 48,
+    badge: '第 4 幕 · Sodium 降临倒计时 (48s–57s)',
+    banner: '🔥 大炼钢暴走！Sodium (1045 FPS) 正在赶来清场！',
+    sub: '双倍产钱 · 冷却减半 · 趁 57s 测完前拆掉对面基地夺得【今日唯一真屎】，否则双双被轰杀！',
+    color: '#4b864b',
   },
 ];
+
+export const CHOICE_POPUPS = [
+  {
+    title: '✉️ 急需 20 块钱吃顿外卖，怎么跟老父亲沟通？',
+    body: 'CoreSwap 作者觉得「还是中文，治标不治本」，同进程内非要往硬盘写 JSON 文件传参。',
+    linkId: 'lojban',
+    choiceA: {
+      label: '寄逻辑语纸质信 (4秒后空降2邮差)',
+      effect: 'delayed_lojban',
+    },
+    choiceB: {
+      label: '直接开口要 (+200 Token，被骂不配用Rust)',
+      effect: 'direct_200',
+    },
+  },
+  {
+    title: '🤓 打开 README 一股梅味扑面而来！怎么拉踩社区？',
+    body: '满屏 Emoji + 破折号模板已就绪，选一个发 B 站炒作：',
+    linkId: 'llm',
+    choiceA: {
+      label: '踩 Paper：治标不治本 (全军狂暴4s，敌怒气+25%)',
+      effect: 'readme_rage',
+    },
+    choiceB: {
+      label: '语言切换写成 English / English (+250 Token)',
+      effect: 'english_250',
+    },
+  },
+  {
+    title: '📊 tuxzz 来勘误了！Fortran 比 C 快是因为存的字符少！',
+    body: '原文曾拿语言天梯图类比，后被 tuxzz 指正：并不是编译器吊打 CRT。',
+    linkId: 'fortran',
+    choiceA: {
+      label: '老实折叠勘误 (清全部兵种CD + 基地回血200)',
+      effect: 'errata_heal',
+    },
+    choiceB: {
+      label: '嘴硬继续吹 C 光速 (我方+300 Token，但全军掉20%血)',
+      effect: 'stubborn_c',
+    },
+  },
+  {
+    title: '🐦 英文名叫 Jackson 还是 Jensen？blocks.json 又写盘了！',
+    body: '「万物终归向海 何必衔木石来」——一个 JNI Call 能干的偏要表演精卫填海！',
+    linkId: 'jackson',
+    choiceA: {
+      label: '帮他清掉 C 盘所有 JSON (+180 Token + 满怒气30%)',
+      effect: 'clean_all_json',
+    },
+    choiceB: {
+      label: '再给他塞 3 个 worldHeight.json (敌方全场减速4s)',
+      effect: 'dump_enemy_json',
+    },
+  },
+  {
+    title: '🧱 灵魂拷问：Horizon 被整合包和 Mod 生态抛弃了咋办？',
+    body: '除了在天坑乱斗挂机，你的 Rust 版方块人还能干嘛？',
+    linkId: 'sodium',
+    choiceA: {
+      label: '继续在天坑乱斗挂机 (+240 Token + 撕掉对面3×贴纸)',
+      effect: 'afk_pit',
+    },
+    choiceB: {
+      label: '宣称 3× the frame rate (我方全军加速，但Horizon更卡)',
+      effect: 'fake_hype',
+    },
+  },
+];
+
+export const VIM_SNIPPETS = [
+  ':q!',
+  ':wq!',
+  '^C ^Z ^X 怎么退出啊救命',
+  'E37: No write since last change (add ! to override)',
+  'jjjjjkkkkkhhhhh:exit:quit:stop',
+  '熵池质量 ≈ 不会用 Vim 的人尝试退出 Vim 拉出的文件',
+];
+
+export const POPUP_ADS = CHOICE_POPUPS;

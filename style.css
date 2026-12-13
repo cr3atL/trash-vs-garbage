@@ -1414,3 +1414,183 @@ html, body {
   align-items: center;
   justify-content: space-between;
 }
+
+
+/* ==================== 剧情字幕条 & C 盘警告 ==================== */
+.war-act-bar {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 720px;
+  padding: 5px 14px;
+  background: rgba(0, 0, 0, 0.84);
+  border: 2px solid #ff9800;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+.war-act-badge {
+  flex-shrink: 0;
+  background: #ff9800;
+  color: #000;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 2px 7px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.war-act-text {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disk-full-warn {
+  position: absolute;
+  top: 148px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 19;
+  background: #b71c1c;
+  color: #ff0;
+  border: 2px solid #ff0;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 900;
+  pointer-events: none;
+  animation: blink 0.8s steps(2) infinite;
+}
+
+/* ==================== 二选一弹窗 & 不会退出 Vim 弹窗 ==================== */
+.rogue-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  background: #c0c0c0;
+}
+.rogue-choice-btn {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 6px 8px;
+  white-space: normal;
+}
+
+.vim-popup {
+  position: absolute;
+  width: 390px;
+  background: #0c0c0c;
+  border: 3px solid #00ff00;
+  box-shadow: 0 0 24px rgba(0, 255, 0, 0.35), 6px 6px 0 #000;
+  z-index: 29;
+  font-family: Consolas, "Courier New", monospace;
+  pointer-events: auto;
+}
+.vim-head {
+  background: #00aa00;
+  color: #000;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vim-body {
+  padding: 10px 12px;
+  color: #00ff00;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 82px;
+}
+.vim-status {
+  background: #222;
+  color: #ff0;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-top: 1px solid #444;
+}
+.vim-foot {
+  padding: 8px 10px;
+  background: #161616;
+  display: flex;
+  justify-content: flex-end;
+}
+.vim-power-btn {
+  background: #e8231f !important;
+  color: #ff0 !important;
+  border: 2px outset #ff8888 !important;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.vim-power-btn:active {
+  border-style: inset !important;
+}
+
+#screen-war.gag-hover {
+  cursor: pointer;
+}
+
+/* ==================== 移动端触控与竖屏横屏提示 ==================== */
+html, body, #stage, #wrap, button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 10, 18, 0.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.rotate-card {
+  max-width: 340px;
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  box-shadow: 6px 6px 0 #000;
+  padding: 22px 20px;
+  text-align: center;
+  color: #000;
+}
+.rotate-icon {
+  font-size: 56px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  animation: rotatePhoneHint 1.6s ease-in-out infinite;
+}
+@keyframes rotatePhoneHint {
+  0%, 20% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+.rotate-title {
+  font-family: SimSun, "Songti SC", serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #b71c1c;
+  margin-bottom: 8px;
+}
+.rotate-sub {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #222;
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .rotate-overlay:not(.dismissed) {
+    display: flex;
+  }
+}

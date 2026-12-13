@@ -106,9 +106,9 @@
           </div>
 
           <div class="timer-box">
-            <div class="timer-label" id="w-timer-label">天坑乱斗</div>
+            <div class="timer-label" id="w-timer-label">天坑乱斗 · 3s/帧</div>
             <div class="timer-val" id="w-timer">57</div>
-            <div class="timer-unit">秒</div>
+            <div class="timer-unit">Benchmark 剩秒</div>
           </div>
 
           <div class="hp-side right">
@@ -144,6 +144,17 @@
           <button class="win98-btn js-sound-btn">声音:开</button>
           <button class="win98-btn" id="btn-war-sleep">洗洗睡吧</button>
           <button class="win98-btn js-back-title">返回标题</button>
+        </div>
+
+        <!-- 顶部小剧场字幕条（一眼看懂文章在骂啥） -->
+        <div id="war-act-bar" class="war-act-bar">
+          <span class="war-act-badge" id="war-act-badge">第 1 幕 · 社媒吹牛期 (0s–15s)</span>
+          <span class="war-act-text" id="war-act-text">公园 2026：狗屁通 6 + 无损音频 5.5 释放，两边开始吹牛逼</span>
+        </div>
+
+        <!-- C 盘爆满警告条 -->
+        <div id="disk-full-warn" class="disk-full-warn" hidden>
+          ⚠️ C 盘剩余空间 0.1MB（地上 JSON 堆太多，出兵卡顿！）👉 快点地上的 .json 删屎回蓝！
         </div>
 
         <!-- 浮动文字层 -->
@@ -254,6 +265,16 @@
           <div class="toast-body" id="toast-body"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 移动端竖屏提示遮罩（放在 #wrap 外避免 transform 干扰 fixed） -->
+  <div id="rotate-overlay" class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱↻</div>
+      <div class="rotate-title">请把手机横过来玩！</div>
+      <div class="rotate-sub">竖屏玩不了一普朗克时间，把屏幕转成横屏才能看清两坨屎互殴与 57s Benchmark 折线图。</div>
+      <button class="win98-btn" id="btn-dismiss-rotate" style="margin-top:14px;">我头铁，非要竖屏凑合看</button>
     </div>
   </div>
 

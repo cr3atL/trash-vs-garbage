@@ -1,6 +1,6 @@
 import { BLUE_LINKS } from './data/links.js';
 import { BENCHMARK_SERIES } from './data/benchmark.js';
-import { DANMAKU_POOL, POPUP_ADS } from './war/units.js';
+import { DANMAKU_POOL, CHOICE_POPUPS, VIM_SNIPPETS } from './war/units.js';
 import { TrashWarEngine } from './war/engine.js';
 import { CampaignController } from './campaign/levels.js';
 import { store } from './state.js';
@@ -13,7 +13,14 @@ function fitStage() {
   wrap.style.transform = `scale(${scale})`;
 }
 window.addEventListener('resize', fitStage);
+window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
 fitStage();
+
+const rotateOverlay = document.getElementById('rotate-overlay');
+document.getElementById('btn-dismiss-rotate')?.addEventListener('click', () => {
+  rotateOverlay?.classList.add('dismissed');
+  fitStage();
+});
 
 // ==================== 浮动文字 & B 站弹幕 & 流氓弹窗 ====================
 const floatLayer = document.getElementById('float-layer');
@@ -46,28 +53,65 @@ function spawnDanmaku(customText) {
 
 function spawnRoguePopup() {
   if (store.screen !== 'war' || popupAdLayer.children.length >= 2) return;
-  const ad = POPUP_ADS[Math.floor(Math.random() * POPUP_ADS.length)];
+  const ad = CHOICE_POPUPS[Math.floor(Math.random() * CHOICE_POPUPS.length)];
   const box = document.createElement('div');
   box.className = 'rogue-popup';
-  box.style.left = `${240 + Math.floor(Math.random() * 520)}px`;
-  box.style.top = `${150 + Math.floor(Math.random() * 140)}px`;
+  box.style.left = `${220 + Math.floor(Math.random() * 480)}px`;
+  box.style.top = `${165 + Math.floor(Math.random() * 110)}px`;
   box.innerHTML = `
     <div class="rogue-head">
       <span>${ad.title}</span>
-      <button class="win98-btn sm js-pop-close">×</button>
+      <button class="win98-btn sm js-pop-dismiss">×</button>
     </div>
     <div class="rogue-body">${ad.body}</div>
-    <div class="rogue-foot">
-      <button class="win98-btn sm js-pop-close">${ad.btn}</button>
+    <div class="rogue-choices">
+      <button class="win98-btn rogue-choice-btn js-choice-a">🅰️ ${ad.choiceA.label}</button>
+      <button class="win98-btn rogue-choice-btn js-choice-b">🅱️ ${ad.choiceB.label}</button>
     </div>
   `;
-  const closeAndReward = () => {
+  box.querySelector('.js-pop-dismiss').addEventListener('click', () => {
+    sfx.click();
+    box.remove();
+  });
+  box.querySelector('.js-choice-a').addEventListener('click', () => {
     sfx.collect();
     box.remove();
-    store.unlockLink(ad.linkId);
-    war.grantPopupReward(250);
-  };
-  box.querySelectorAll('.js-pop-close').forEach(b => b.addEventListener('click', closeAndReward));
+    war.applyChoiceEffect(ad.choiceA.effect, ad.linkId);
+  });
+  box.querySelector('.js-choice-b').addEventListener('click', () => {
+    sfx.collect();
+    box.remove();
+    war.applyChoiceEffect(ad.choiceB.effect, ad.linkId);
+  });
+  popupAdLayer.appendChild(box);
+  sfx.popup();
+}
+
+function spawnVimPopup() {
+  if (store.screen !== 'war' || popupAdLayer.querySelector('.vim-popup')) return;
+  const box = document.createElement('div');
+  box.className = 'vim-popup';
+  box.style.left = `${340 + Math.floor(Math.random() * 340)}px`;
+  box.style.top = `${175 + Math.floor(Math.random() * 95)}px`;
+  const lines = VIM_SNIPPETS.slice(0, 4).map(l => `<div>~ ${l}</div>`).join('');
+  box.innerHTML = `
+    <div class="vim-head">
+      <span>VIM - /dev/urandom/chunks.json [已修改]</span>
+      <span>[不会退出]</span>
+    </div>
+    <div class="vim-body">
+      ${lines}
+      <div style="color:#ff0;margin-top:4px;">&gt; 救命！敲烂键盘也退不出 Vim 了！</div>
+    </div>
+    <div class="vim-status">-- INSERT --  按 ESC 没用，建议直接物理解决</div>
+    <div class="vim-foot">
+      <button class="vim-power-btn js-vim-power">🔌 拔主机电源强制关机（把 Vim 砸进敌军！）</button>
+    </div>
+  `;
+  box.querySelector('.js-vim-power').addEventListener('click', () => {
+    box.remove();
+    war.dropVimBomb();
+  });
   popupAdLayer.appendChild(box);
   sfx.popup();
 }
@@ -197,14 +241,28 @@ const war = new TrashWarEngine(bgCanvas, {
   onFloat: (text, x, y, color) => spawnFloat(text, x, y, color),
   onDanmaku: text => spawnDanmaku(text),
   onPopup: () => spawnRoguePopup(),
-  onHud: ({ timeLeft, overdrive, playerSide, trash, garbage, unitCountTrash, unitCountGarbage }) => {
+  onVimPopup: () => spawnVimPopup(),
+  onActChange: act => {
+    const bar = document.getElementById('war-act-bar');
+    const badge = document.getElementById('war-act-badge');
+    const txt = document.getElementById('war-act-text');
+    if (bar) bar.style.borderColor = act.color;
+    if (badge) {
+      badge.style.background = act.color;
+      badge.textContent = act.badge;
+    }
+    if (txt) txt.textContent = `${act.banner} — ${act.sub}`;
+  },
+  onHud: ({ timeLeft, overdrive, diskFull, playerSide, trash, garbage, unitCountTrash, unitCountGarbage }) => {
     const controlSide = playerSide === 'garbage' ? 'garbage' : 'trash';
     const me = controlSide === 'trash' ? trash : garbage;
 
     document.getElementById('w-timer').textContent = String(timeLeft).padStart(2, '0');
-    document.getElementById('w-timer-label').textContent = overdrive ? '🔥 大炼钢暴走' : '天坑乱斗';
+    document.getElementById('w-timer-label').textContent = overdrive ? '🔥 大炼钢暴走' : '天坑乱斗 · 3s/帧';
     document.getElementById('boss-sec').textContent = String(timeLeft);
     document.getElementById('w-token').textContent = Math.floor(me.token);
+    const diskWarn = document.getElementById('disk-full-warn');
+    if (diskWarn) diskWarn.hidden = !diskFull;
 
     document.getElementById('w-trash-hp').textContent = `${Math.round(trash.hp)} FPS`;
     document.getElementById('w-trash-bar').style.width = `${(trash.hp / trash.maxHp) * 100}%`;
@@ -296,15 +354,26 @@ function startWar(opts) {
 function showResultScreen(res) {
   switchScreen('result');
   const isSleep = res.endingType === 'sleep';
-  document.getElementById('result-title').textContent = isSleep
-    ? '隐藏真结局：行了各位别浪费 Token 了，洗洗睡吧'
-    : `终局处刑：${res.winner} 连原版 OpenGL (551.2) 都打不过，直接被 Sodium 踢飞`;
-  document.getElementById('result-stamp').textContent = isSleep ? '洗洗睡吧' : '两款屎';
+  const isKO = res.finishReason === 'knockout';
+  if (isSleep) {
+    document.getElementById('result-title').textContent = '🛏️ 隐藏真结局：行了各位别浪费 Token 了，洗洗睡吧';
+    document.getElementById('result-stamp').textContent = '洗洗睡吧';
+    document.getElementById('res-rank').textContent = 'SSS · 唯一智力超 30';
+  } else if (isKO && res.playerWon) {
+    document.getElementById('result-title').textContent = `🏆 胜者认证：${res.winner} 夺得「今日唯一真屎」（但仍打不过 Sodium）`;
+    document.getElementById('result-stamp').textContent = '唯一真屎';
+    document.getElementById('res-rank').textContent = `S · 屎王之王 (破梗 ${res.clicksOnGags || 0} 次)`;
+  } else if (isKO) {
+    document.getElementById('result-title').textContent = `💀 当场塌房：${res.winner} 先拆了你的基地，随后双方一起被 Sodium 踢飞`;
+    document.getElementById('result-stamp').textContent = '当场塌房';
+    document.getElementById('res-rank').textContent = `B · 被另一坨屎打爆`;
+  } else {
+    document.getElementById('result-title').textContent = `💥 57s Benchmark 测完：两边全打不过原版 (551) 和 Sodium (1045)，双双处刑`;
+    document.getElementById('result-stamp').textContent = '两款屎';
+    document.getElementById('res-rank').textContent = store.token >= 7000 ? 'A · 菜鸡互啄' : 'C · 封建迷信跳大神';
+  }
   document.getElementById('res-token').textContent = store.token;
   document.getElementById('res-links').textContent = `${store.unlockedLinks.size} / ${BLUE_LINKS.length}`;
-  document.getElementById('res-rank').textContent = isSleep
-    ? 'SSS · 没浪费 Token'
-    : store.token >= 7000 ? 'S · 智力超过 30' : 'C · 封建迷信跳大神';
   drawResultChart();
 }
 
@@ -404,6 +473,30 @@ document.getElementById('cs-widget').addEventListener('click', () => {
   csBubble.hidden = false;
   clearTimeout(csBubble._t);
   csBubble._t = setTimeout(() => (csBubble.hidden = true), 2600);
+});
+
+// 战场 Canvas 脑残互动点击与悬停（支持 PC 鼠标 + 移动端触屏坐标换算）
+const screenWar = document.getElementById('screen-war');
+function toStageCoords(clientX, clientY) {
+  const rect = wrap.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * 1280,
+    y: ((clientY - rect.top) / rect.height) * 720,
+  };
+}
+screenWar.addEventListener('pointerdown', e => {
+  if (e.target.closest('button, a, .rogue-popup, .vim-popup, .war-command-bar, .hud-right-tools, .hud-left-meta')) return;
+  const pt = toStageCoords(e.clientX, e.clientY);
+  war.handleCanvasClick(pt.x, pt.y);
+});
+screenWar.addEventListener('pointermove', e => {
+  if (store.screen !== 'war') return;
+  if (e.target.closest('button, a, .rogue-popup, .vim-popup, .war-command-bar')) {
+    screenWar.classList.remove('gag-hover');
+    return;
+  }
+  const pt = toStageCoords(e.clientX, e.clientY);
+  screenWar.classList.toggle('gag-hover', war.hasInteractiveTargetAt(pt.x, pt.y));
 });
 
 // 快捷键：1-6 出兵，Q 升级土高炉，E 放基地大招，R 放六度分隔，ESC 关弹窗
