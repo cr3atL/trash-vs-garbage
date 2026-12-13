@@ -203,6 +203,60 @@ export const CHOICE_POPUPS = [
       effect: 'fake_hype',
     },
   },
+  {
+    title: '📂 仓库目录怎么起名才够地道？',
+    body: '从 C++ 迁到 Rust 后包名乱成一锅粥，给你的核心目录起个响亮的名字：',
+    linkId: 'cppbridge',
+    choiceA: {
+      label: '叫「操逼逼桥 / 摊位表⌚️」(免费空降 1 个操逼逼桥巨像！)',
+      effect: 'free_titan_mini',
+    },
+    choiceB: {
+      label: '叫「读我。妈的 / 大部分微博。、」(+280 Token + 全军回血)',
+      effect: 'readme_heal',
+    },
+  },
+  {
+    title: '🎬 你在生成三小？实机演示 GIF 满地破洞咋圆？',
+    body: '发到 B 站的视频里区块生成又慢又全是空洞，评论区已经绷不住了：',
+    linkId: 'vim',
+    choiceA: {
+      label: '嘴硬：这是逐位一致特性！(天降 5 颗逐位一致陨石砸对面)',
+      effect: 'mini_meteors',
+    },
+    choiceB: {
+      label: '连夜删视频跑路 (+260 Token + 基地回血 250)',
+      effect: 'delete_video',
+    },
+  },
+  {
+    title: '🔫 五个高射炮警告！你觉得换语言能带来质的飞跃吗？',
+    body: '作者提醒：纯 Java 靠 JIT 编译完也是机器码，Native 只该用于底层能力。',
+    linkId: 'jit',
+    choiceA: {
+      label: '我信 JIT！(怒气直接 +45% + 全军狂暴 4s)',
+      effect: 'believe_jit',
+    },
+    choiceB: {
+      label: '我就要大炼钢！(土高炉立刻免费升 1 级！)',
+      effect: 'free_furnace',
+    },
+  },
+];
+
+export const CODE_SHARDS = [
+  'worldHeight.json',
+  'blocks.json',
+  'int[2457600]',
+  '412 FPS',
+  'panic!()',
+  'NullPointer',
+  'segfault',
+  ':q! :wq',
+  'CppBridge.java',
+  'English/English',
+  '治标不治本',
+  '3× FPS*',
 ];
 
 export const VIM_SNIPPETS = [

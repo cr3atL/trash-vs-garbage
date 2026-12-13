@@ -393,6 +393,12 @@ const war = new TrashWarEngine(bgCanvas, {
   onPopup: () => spawnRoguePopup(),
   onVimPopup: () => spawnVimPopup(),
   onEvidence: (item, isNew) => showEvidenceBanner(item, isNew),
+  onCombo: (combo, bonus) => {
+    const el = document.getElementById('combo-badge');
+    if (!el) return;
+    el.textContent = `🔥 ${combo}× 破梗连击! (+${bonus}🪙)`;
+    el.hidden = false;
+  },
   onActChange: act => {
     const bar = document.getElementById('war-act-bar');
     const badge = document.getElementById('war-act-badge');
@@ -404,7 +410,7 @@ const war = new TrashWarEngine(bgCanvas, {
     }
     if (txt) txt.textContent = `${act.banner} — ${act.sub}`;
   },
-  onHud: ({ timeLeft, benchSec, horizonFps, vanillaFps, sodiumFps, overdrive, diskFull, playerSide, trash, garbage, unitCountTrash, unitCountGarbage }) => {
+  onHud: ({ timeLeft, benchSec, horizonFps, vanillaFps, sodiumFps, eventWarning, eunuchCd, gagCombo, overdrive, diskFull, playerSide, trash, garbage, unitCountTrash, unitCountGarbage }) => {
     const controlSide = playerSide === 'garbage' ? 'garbage' : 'trash';
     const me = controlSide === 'trash' ? trash : garbage;
 
@@ -421,6 +427,37 @@ const war = new TrashWarEngine(bgCanvas, {
     }
     const diskWarn = document.getElementById('disk-full-warn');
     if (diskWarn) diskWarn.hidden = !diskFull;
+
+    // 2.6s 突发事件预警条
+    const warnBar = document.getElementById('event-warning-bar');
+    if (warnBar) {
+      if (eventWarning) {
+        warnBar.hidden = false;
+        warnBar.style.borderColor = eventWarning.color;
+        document.getElementById('ev-warn-title').textContent = eventWarning.title;
+        document.getElementById('ev-warn-sec').textContent = `${eventWarning.timer.toFixed(1)}s 后降临`;
+        document.getElementById('ev-warn-hint').textContent = eventWarning.hint;
+        const fill = document.getElementById('ev-warn-fill');
+        fill.style.background = eventWarning.color;
+        fill.style.width = `${Math.max(0, (eventWarning.timer / eventWarning.maxTimer) * 100)}%`;
+      } else {
+        warnBar.hidden = true;
+      }
+    }
+
+    // 破梗连击徽章
+    const comboEl = document.getElementById('combo-badge');
+    if (comboEl && gagCombo < 2) comboEl.hidden = true;
+
+    // 传话太监主动技能 CD
+    const csWidget = document.getElementById('cs-widget');
+    const csLabel = document.getElementById('cs-label');
+    if (csWidget && csLabel) {
+      const ready = eunuchCd <= 0;
+      csWidget.classList.toggle('ready', ready);
+      csWidget.classList.toggle('cooldown', !ready);
+      csLabel.textContent = ready ? '🙇 传话[F]' : `冷却 ${Math.ceil(eunuchCd)}s`;
+    }
 
     document.getElementById('w-trash-hp').textContent = `${Math.round(trash.hp)} FPS`;
     document.getElementById('w-trash-bar').style.width = `${(trash.hp / trash.maxHp) * 100}%`;
@@ -644,11 +681,13 @@ const CS_REPLIES = [
 ];
 let csIdx = 0;
 document.getElementById('cs-widget').addEventListener('click', () => {
-  sfx.customerService();
-  csBubble.textContent = CS_REPLIES[csIdx++ % CS_REPLIES.length];
-  csBubble.hidden = false;
-  clearTimeout(csBubble._t);
-  csBubble._t = setTimeout(() => (csBubble.hidden = true), 2600);
+  const fired = war.castEunuchSkill();
+  if (fired) {
+    csBubble.textContent = CS_REPLIES[csIdx++ % CS_REPLIES.length];
+    csBubble.hidden = false;
+    clearTimeout(csBubble._t);
+    csBubble._t = setTimeout(() => (csBubble.hidden = true), 2600);
+  }
 });
 
 // 战场 Canvas 脑残互动点击与悬停（支持 PC 鼠标 + 移动端触屏坐标换算）
@@ -690,4 +729,5 @@ window.addEventListener('keydown', e => {
   if (k === 'q') war.upgradeFurnace(s, true);
   if (k === 'e') war.castSuper(s, true);
   if (k === 'r') war.castSixDegrees(s);
+  if (k === 'f') war.castEunuchSkill();
 });

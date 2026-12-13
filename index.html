@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>TRASH vs GARBAGE：垃圾大战争 — 别他妈重写了</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261213c" />
+  <link rel="stylesheet" href="style.css?v=20261213d" />
 </head>
 <body>
   <div id="stage" class="full-stage">
@@ -167,6 +167,19 @@
           <span class="lf-s">Sodium <strong id="lf-sodium">1103</strong> FPS</span>
         </div>
 
+        <!-- 突发事件 2.6 秒预警引导条（提前预告，绝不突兀！） -->
+        <div id="event-warning-bar" class="event-warning-bar" hidden>
+          <div class="ev-warn-top">
+            <span id="ev-warn-title">🚧 突发事件预警</span>
+            <span id="ev-warn-sec">2.5s</span>
+          </div>
+          <div class="ev-warn-hint" id="ev-warn-hint">准备狂点机关！</div>
+          <div class="ev-warn-track"><div class="ev-warn-fill" id="ev-warn-fill"></div></div>
+        </div>
+
+        <!-- 街机破梗连击徽章 -->
+        <div id="combo-badge" class="combo-badge" hidden>🔥 2× 破梗连击!</div>
+
         <!-- 扒出实锤原图快报卡（不挡操作，点它看大图） -->
         <div id="evidence-toast" class="evidence-toast" hidden></div>
 
@@ -201,10 +214,10 @@
           <div class="unit-deck" id="unit-deck"></div>
 
           <div class="war-right-mini">
-            <div id="cs-widget" class="cs-widget" title="点击咨询传话太监">
+            <div id="cs-widget" class="cs-widget ready" title="点击或按 F 键：免费雇传话太监甩 worldHeight.json 圣旨砸对面基地！">
               <div class="cs-bubble" id="cs-bubble" hidden>已为您序列化成 JSON，请到硬盘查收。</div>
               <div class="cs-avatar"><img src="assets/sprites/eunuch.svg" alt="传话太监" style="width:46px;height:46px;display:block;" /><span class="cs-dot"></span></div>
-              <div class="cs-label">在线客服</div>
+              <div class="cs-label" id="cs-label">🙇 传话[F]</div>
             </div>
             <div class="boss-countdown">距离五个高射炮轰杀 <span id="boss-sec">57</span>s</div>
           </div>
@@ -326,6 +339,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/app.js?v=20261213c"></script>
+  <script type="module" src="src/app.js?v=20261213d"></script>
 </body>
 </html>
