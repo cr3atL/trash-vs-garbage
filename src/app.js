@@ -6,14 +6,25 @@ import { CampaignController } from './campaign/levels.js';
 import { store } from './state.js';
 import { sfx } from './audio.js';
 
-// ==================== 自适应缩放 1280x720 ====================
+// ==================== 自适应缩放 1280x720（移动端横屏满屏无黑边） ====================
 const wrap = document.getElementById('wrap');
 function fitStage() {
-  const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-  wrap.style.transform = `scale(${scale})`;
+  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const baseScale = Math.min(vw / 1280, vh / 720);
+  const isWideLandscape = vw > vh && (vw / vh) > (1280 / 720);
+  if (isWideLandscape) {
+    // 19.5:9 ~ 21:9 全面屏手机横屏直接横向铺满（上限 1.35x 避免极端带鱼屏畸变），消灭两边黑边
+    const sx = Math.min(vw / 1280, baseScale * 1.35);
+    const sy = vh / 720;
+    wrap.style.transform = `scale(${sx}, ${sy})`;
+  } else {
+    wrap.style.transform = `scale(${baseScale})`;
+  }
 }
 window.addEventListener('resize', fitStage);
-window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
+window.visualViewport?.addEventListener('resize', fitStage);
+window.addEventListener('orientationchange', () => setTimeout(fitStage, 150));
 fitStage();
 
 const rotateOverlay = document.getElementById('rotate-overlay');

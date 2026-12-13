@@ -981,6 +981,14 @@ html, body {
 /* ==================== 正式版扩展样式 ==================== */
 #stage.full-stage {
   top: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #1a1030 0%, #070a14 100%);
+}
+#wrap {
+  flex-shrink: 0;
 }
 
 .title-mode-panel {
