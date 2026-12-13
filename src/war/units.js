@@ -107,8 +107,8 @@ export const WAR_ACTS = [
     id: 1,
     startSec: 0,
     badge: '第 1 幕 · 社媒吹牛期 (0s–15s)',
-    banner: '公园 2026：狗屁通 6 + 无损音频 5.5 释放，两边开始吹牛逼',
-    sub: '左：CoreSwap 吹「20 倍速掏空 Java」 · 右：Horizon 吹「3× 帧率 Rust 神作」（小兵先卡为敬）',
+    banner: '公园 2026：CoreSwap 吹 20 倍速，Horizon 吹 3× 帧率（实测第 1 秒就被原版按着打）',
+    sub: '点底部卡片出兵拆对面 · 点爆战场脑残机关扒出 8 张原文实锤原图！',
     color: '#ff9800',
   },
   {

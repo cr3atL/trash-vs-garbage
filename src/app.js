@@ -1,4 +1,5 @@
 import { BLUE_LINKS } from './data/links.js';
+import { EVIDENCE_ITEMS, GUIDE_PAGES } from './data/evidence.js';
 import { BENCHMARK_SERIES } from './data/benchmark.js';
 import { DANMAKU_POOL, CHOICE_POPUPS, VIM_SNIPPETS } from './war/units.js';
 import { TrashWarEngine } from './war/engine.js';
@@ -129,22 +130,62 @@ function spawnVimPopup() {
   sfx.popup();
 }
 
-// ==================== 蓝字图鉴与百科气泡 ====================
+// ==================== 屎山实锤簿（8大原图 + 38蓝字）& 读我。妈的新手引导 ====================
 const toastModal = document.getElementById('toast-modal');
 const toastTitle = document.getElementById('toast-title');
 const toastBody = document.getElementById('toast-body');
 const codexModal = document.getElementById('codex-modal');
 const codexGrid = document.getElementById('codex-grid');
+const evidenceGrid = document.getElementById('evidence-grid');
+const evidenceToast = document.getElementById('evidence-toast');
+const guideModal = document.getElementById('guide-modal');
+const guideTabsEl = document.getElementById('guide-tabs');
+const guideContentEl = document.getElementById('guide-content');
+const guideNoAutoEl = document.getElementById('guide-no-auto');
+
+let currentCodexTab = 'evidence';
+let currentGuidePage = 0;
+let autoGuideShown = false;
 
 document.getElementById('toast-close').addEventListener('click', () => (toastModal.hidden = true));
 toastModal.addEventListener('click', e => { if (e.target === toastModal) toastModal.hidden = true; });
-codexModal.addEventListener('click', () => (codexModal.hidden = true));
+codexModal.addEventListener('click', e => { if (e.target === codexModal) codexModal.hidden = true; });
+guideModal.addEventListener('click', e => { if (e.target === guideModal) closeGuide(); });
+
+function showEvidenceModal(evId) {
+  const item = EVIDENCE_ITEMS.find(e => e.id === evId);
+  if (!item) return;
+  const unlocked = store.unlockedEvidence.has(item.id);
+  toastTitle.textContent = `📸 实锤 #${item.num} [${item.side}]：${item.title}`;
+  toastBody.innerHTML = `
+    <img src="${item.img}" alt="${item.title}" class="toast-ev-img" />
+    <p style="font-size:12px;color:#555;margin-bottom:6px;"><em>${item.caption}</em></p>
+    <p>${item.summary}</p>
+    <p style="margin-top:8px;font-size:12px;color:${unlocked ? '#1b5e20' : '#b71c1c'};"><strong>${unlocked ? '✅ 已收入屎山实锤簿' : '🔒 获取方式：' + item.how}</strong></p>
+  `;
+  toastModal.hidden = false;
+}
+
+function showEvidenceBanner(item, isNew) {
+  evidenceToast.innerHTML = `
+    <img src="${item.img}" alt="${item.title}" />
+    <div class="ev-toast-info">
+      <div class="ev-toast-tag">${isNew ? '🎉 扒出新实锤' : '📸 原文实锤'} #${item.num}/8 [${item.side}]</div>
+      <div class="ev-toast-title">${item.title}</div>
+      <div class="ev-toast-hint">点击放大看原图与解析 ↗</div>
+    </div>
+  `;
+  evidenceToast.onclick = () => showEvidenceModal(item.id);
+  evidenceToast.hidden = false;
+  clearTimeout(evidenceToast._t);
+  evidenceToast._t = setTimeout(() => { evidenceToast.hidden = true; }, 4800);
+}
 
 function showLinkModal(linkId) {
   const res = store.unlockLink(linkId);
   if (!res) return;
   const { item, isNew } = res;
-  toastTitle.textContent = isNew ? `🎉 收入图鉴：${item.text}` : `蓝字词条：${item.text}`;
+  toastTitle.textContent = isNew ? `🎉 收入蓝字黑话：${item.text}` : `蓝字词条：${item.text}`;
   toastBody.innerHTML = `
     <p><strong>原文锚文本：</strong>${item.text}</p>
     <p><strong>实际跳转：</strong>${item.target}</p>
@@ -154,7 +195,28 @@ function showLinkModal(linkId) {
   toastModal.hidden = false;
 }
 
+function renderEvidenceGrid() {
+  evidenceGrid.innerHTML = '';
+  for (const item of EVIDENCE_ITEMS) {
+    const unlocked = store.unlockedEvidence.has(item.id);
+    const card = document.createElement('div');
+    card.className = `ev-card ${unlocked ? 'unlocked' : ''}`;
+    card.innerHTML = `
+      <img src="${item.img}" alt="${item.title}" class="ev-thumb" loading="lazy" />
+      <div class="ev-meta">#${item.num} · ${item.side} · ${unlocked ? '✅ 已扒出' : '🔒 未扒出'}</div>
+      <div class="ev-name">${item.title}</div>
+      <div class="ev-how">${unlocked ? item.caption : item.how}</div>
+    `;
+    card.addEventListener('click', e => {
+      e.stopPropagation();
+      showEvidenceModal(item.id);
+    });
+    evidenceGrid.appendChild(card);
+  }
+}
+
 function renderCodex() {
+  renderEvidenceGrid();
   codexGrid.innerHTML = '';
   for (const item of BLUE_LINKS) {
     const unlocked = store.unlockedLinks.has(item.id);
@@ -172,17 +234,92 @@ function renderCodex() {
     });
     codexGrid.appendChild(cell);
   }
+  evidenceGrid.hidden = currentCodexTab !== 'evidence';
+  codexGrid.hidden = currentCodexTab !== 'links';
+  document.querySelectorAll('.codex-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === currentCodexTab);
+  });
 }
 
-function openCodex() {
+document.querySelectorAll('.codex-tab').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    sfx.click();
+    currentCodexTab = btn.dataset.tab;
+    renderCodex();
+  });
+});
+
+function openCodex(tab = 'evidence') {
   sfx.click();
+  currentCodexTab = tab;
   renderCodex();
   codexModal.hidden = false;
 }
 
+// ==================== 「读我。妈的」3 页新手背景引导 ====================
+function renderGuidePage(idx) {
+  currentGuidePage = Math.max(0, Math.min(GUIDE_PAGES.length - 1, idx));
+  const pg = GUIDE_PAGES[currentGuidePage];
+  guideTabsEl.innerHTML = GUIDE_PAGES.map((p, i) => `
+    <button class="win98-btn guide-tab-btn ${i === currentGuidePage ? 'active' : ''}" data-p="${i}">${p.tab}</button>
+  `).join('');
+  guideTabsEl.querySelectorAll('.guide-tab-btn').forEach(b => {
+    b.addEventListener('click', () => { sfx.click(); renderGuidePage(Number(b.dataset.p)); });
+  });
+
+  let bodyHtml = `<div class="guide-h2">${pg.title}</div><p class="guide-lead">${pg.lead}</p>`;
+  if (pg.cards) {
+    bodyHtml += `<div class="guide-vs-grid">${pg.cards.map(c => `
+      <div class="guide-side-card ${c.side}">
+        <div class="guide-side-head"><span class="guide-side-badge">${c.badge}</span><span>${c.name}</span></div>
+        <img src="${c.img}" alt="${c.name}" class="guide-side-img" />
+        <ul>${c.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+      </div>
+    `).join('')}</div>`;
+  } else if (pg.bullets) {
+    bodyHtml += `
+      <div class="guide-tech-wrap">
+        <img src="${pg.img}" alt="天梯图" class="guide-tech-img" />
+        <div class="guide-bullets">${pg.bullets.map(b => `<div>${b}</div>`).join('')}</div>
+      </div>
+    `;
+  } else if (pg.steps) {
+    bodyHtml += `<div class="guide-steps-grid">${pg.steps.map(s => `
+      <div class="guide-step-box">
+        <div class="guide-step-title">${s.icon} ${s.title}</div>
+        <div>${s.desc}</div>
+      </div>
+    `).join('')}</div>`;
+  }
+  bodyHtml += `<div class="guide-summary-bar">💡 ${pg.footer}</div>`;
+  guideContentEl.innerHTML = bodyHtml;
+
+  document.getElementById('guide-prev').disabled = currentGuidePage === 0;
+  document.getElementById('guide-next').hidden = currentGuidePage === GUIDE_PAGES.length - 1;
+  guideNoAutoEl.checked = store.guideDismissed;
+}
+
+function openGuide(page = 0) {
+  sfx.click();
+  renderGuidePage(page);
+  guideModal.hidden = false;
+}
+
+function closeGuide() {
+  store.setGuideDismissed(guideNoAutoEl.checked);
+  guideModal.hidden = true;
+}
+
+document.getElementById('guide-close').addEventListener('click', () => { sfx.click(); closeGuide(); });
+document.getElementById('guide-go').addEventListener('click', () => { sfx.ok(); closeGuide(); });
+document.getElementById('guide-prev').addEventListener('click', () => { sfx.click(); renderGuidePage(currentGuidePage - 1); });
+document.getElementById('guide-next').addEventListener('click', () => { sfx.click(); renderGuidePage(currentGuidePage + 1); });
+
 function syncGlobalBadges() {
   document.querySelectorAll('.js-token-val').forEach(el => (el.textContent = store.token));
   document.querySelectorAll('.js-codex-cnt').forEach(el => (el.textContent = store.unlockedLinks.size));
+  document.querySelectorAll('.js-ev-cnt').forEach(el => (el.textContent = store.unlockedEvidence.size));
 }
 store.subscribe(syncGlobalBadges);
 syncGlobalBadges();
@@ -255,6 +392,7 @@ const war = new TrashWarEngine(bgCanvas, {
   onDanmaku: text => spawnDanmaku(text),
   onPopup: () => spawnRoguePopup(),
   onVimPopup: () => spawnVimPopup(),
+  onEvidence: (item, isNew) => showEvidenceBanner(item, isNew),
   onActChange: act => {
     const bar = document.getElementById('war-act-bar');
     const badge = document.getElementById('war-act-badge');
@@ -266,7 +404,7 @@ const war = new TrashWarEngine(bgCanvas, {
     }
     if (txt) txt.textContent = `${act.banner} — ${act.sub}`;
   },
-  onHud: ({ timeLeft, overdrive, diskFull, playerSide, trash, garbage, unitCountTrash, unitCountGarbage }) => {
+  onHud: ({ timeLeft, benchSec, horizonFps, vanillaFps, sodiumFps, overdrive, diskFull, playerSide, trash, garbage, unitCountTrash, unitCountGarbage }) => {
     const controlSide = playerSide === 'garbage' ? 'garbage' : 'trash';
     const me = controlSide === 'trash' ? trash : garbage;
 
@@ -274,6 +412,13 @@ const war = new TrashWarEngine(bgCanvas, {
     document.getElementById('w-timer-label').textContent = overdrive ? '🔥 大炼钢暴走' : '天坑乱斗 · 3s/帧';
     document.getElementById('boss-sec').textContent = String(timeLeft);
     document.getElementById('w-token').textContent = Math.floor(me.token);
+    const liveSec = document.getElementById('live-sec');
+    if (liveSec) {
+      liveSec.textContent = String(benchSec);
+      document.getElementById('lf-horizon').textContent = String(horizonFps);
+      document.getElementById('lf-vanilla').textContent = String(vanillaFps);
+      document.getElementById('lf-sodium').textContent = String(sodiumFps);
+    }
     const diskWarn = document.getElementById('disk-full-warn');
     if (diskWarn) diskWarn.hidden = !diskFull;
 
@@ -345,6 +490,7 @@ function switchScreen(name) {
     war.stop();
     popupAdLayer.innerHTML = '';
     danmakuLayer.innerHTML = '';
+    evidenceToast.hidden = true;
   }
   if (store.screen === 'campaign' && name !== 'campaign') campaign.stop();
   store.screen = name;
@@ -352,6 +498,10 @@ function switchScreen(name) {
   const hideChrome = name === 'loading';
   watermark.style.display = hideChrome ? 'none' : 'block';
   marqueeBar.style.display = hideChrome ? 'none' : 'flex';
+  if (name === 'title' && !autoGuideShown && !store.guideDismissed) {
+    autoGuideShown = true;
+    setTimeout(() => openGuide(0), 220);
+  }
 }
 
 function startWar(opts) {
@@ -385,7 +535,8 @@ function showResultScreen(res) {
     document.getElementById('result-stamp').textContent = '两款屎';
     document.getElementById('res-rank').textContent = store.token >= 7000 ? 'A · 菜鸡互啄' : 'C · 封建迷信跳大神';
   }
-  document.getElementById('res-token').textContent = store.token;
+  const evEl = document.getElementById('res-ev');
+  if (evEl) evEl.textContent = `${store.unlockedEvidence.size} / ${EVIDENCE_ITEMS.length}`;
   document.getElementById('res-links').textContent = `${store.unlockedLinks.size} / ${BLUE_LINKS.length}`;
   drawResultChart();
 }
@@ -458,7 +609,8 @@ document.querySelectorAll('.stage-btn').forEach(btn => {
 });
 
 document.querySelectorAll('.js-back-title').forEach(b => b.addEventListener('click', () => { sfx.click(); switchScreen('title'); }));
-document.querySelectorAll('.js-open-codex').forEach(b => b.addEventListener('click', openCodex));
+document.querySelectorAll('.js-open-codex').forEach(b => b.addEventListener('click', () => openCodex('evidence')));
+document.querySelectorAll('.js-open-guide').forEach(b => b.addEventListener('click', () => openGuide(0)));
 document.querySelectorAll('.js-sound-btn').forEach(b => b.addEventListener('click', () => {
   sfx.enabled = !sfx.enabled;
   document.querySelectorAll('.js-sound-btn').forEach(x => (x.textContent = sfx.enabled ? '声音:开' : '声音:关'));
@@ -529,6 +681,7 @@ window.addEventListener('keydown', e => {
   if (k === 'escape') {
     codexModal.hidden = true;
     toastModal.hidden = true;
+    if (!guideModal.hidden) closeGuide();
     return;
   }
   if (store.screen !== 'war') return;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>TRASH vs GARBAGE：垃圾大战争 — 别他妈重写了</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261213b" />
+  <link rel="stylesheet" href="style.css?v=20261213c" />
 </head>
 <body>
   <div id="stage" class="full-stage">
@@ -53,7 +53,8 @@
       <section id="screen-title" class="screen">
         <div class="hud-right-tools" style="top:38px;">
           <button class="win98-btn js-fullscreen-btn">⛶ 全屏</button>
-          <button class="win98-btn js-open-codex">读我。妈的 (<span class="js-codex-cnt">4</span>/38)</button>
+          <button class="win98-btn js-open-guide">📖 读我。妈的</button>
+          <button class="win98-btn js-open-codex">💩 屎山实锤 (<span class="js-ev-cnt">0</span>/8)</button>
           <button class="win98-btn js-sound-btn">声音:开</button>
         </div>
         <div class="title-center">
@@ -72,6 +73,7 @@
           </div>
 
           <button id="btn-war-trash-big" class="start-prompt">▶ 点击开始这场两款屎的别样大战</button>
+          <button class="win98-btn js-open-guide guide-cta-btn">📖 没看过原文？先点「读我。妈的」30 秒看懂在骂啥</button>
 
           <div class="title-mode-panel">
             <div class="mode-group">
@@ -142,7 +144,8 @@
         <!-- 右上角工具栏 -->
         <div class="hud-right-tools" style="top:122px;">
           <button class="win98-btn js-fullscreen-btn">⛶ 全屏</button>
-          <button class="win98-btn js-open-codex">图鉴(<span class="js-codex-cnt">4</span>/38)</button>
+          <button class="win98-btn js-open-guide">📖 读我。妈的</button>
+          <button class="win98-btn js-open-codex">💩 屎山实锤(<span class="js-ev-cnt">0</span>/8)</button>
           <button class="win98-btn js-sound-btn">声音:开</button>
           <button class="win98-btn" id="btn-war-sleep">洗洗睡吧</button>
           <button class="win98-btn js-back-title">返回标题</button>
@@ -151,8 +154,21 @@
         <!-- 顶部小剧场字幕条（一眼看懂文章在骂啥） -->
         <div id="war-act-bar" class="war-act-bar">
           <span class="war-act-badge" id="war-act-badge">第 1 幕 · 社媒吹牛期 (0s–15s)</span>
-          <span class="war-act-text" id="war-act-text">公园 2026：狗屁通 6 + 无损音频 5.5 释放，两边开始吹牛逼</span>
+          <span class="war-act-text" id="war-act-text">公园 2026：CoreSwap 吹 20 倍速，Horizon 吹 3× 帧率（实测第 1 秒就被原版按着打）</span>
         </div>
+
+        <!-- 实时原文 57s 三方 FPS 对比条 -->
+        <div id="live-fps-bar" class="live-fps-bar">
+          <span>📊 天坑第 <strong id="live-sec">0</strong>s 实测：</span>
+          <span class="lf-h">Horizon <strong id="lf-horizon">368</strong> FPS</span>
+          <span class="lf-sep">vs</span>
+          <span class="lf-v">原版 OpenGL <strong id="lf-vanilla">478</strong> FPS</span>
+          <span class="lf-sep">vs</span>
+          <span class="lf-s">Sodium <strong id="lf-sodium">1103</strong> FPS</span>
+        </div>
+
+        <!-- 扒出实锤原图快报卡（不挡操作，点它看大图） -->
+        <div id="evidence-toast" class="evidence-toast" hidden></div>
 
         <!-- C 盘爆满警告条 -->
         <div id="disk-full-warn" class="disk-full-warn" hidden>
@@ -206,7 +222,8 @@
           <div class="compiler-warn">warning: unused variable: `PGO`</div>
         </div>
         <div class="hud-right-tools" style="top:40px;">
-          <button class="win98-btn js-open-codex">图鉴 (<span class="js-codex-cnt">4</span>/38)</button>
+          <button class="win98-btn js-open-guide">📖 读我。妈的</button>
+          <button class="win98-btn js-open-codex">💩 屎山实锤 (<span class="js-ev-cnt">0</span>/8)</button>
           <button class="win98-btn js-sound-btn">声音:开</button>
           <button class="win98-btn js-back-title">返回标题</button>
         </div>
@@ -234,27 +251,56 @@
               </div>
               <p class="result-quote">「行了各位别浪费 Token 了，洗洗睡吧，用另一种语言重写 Minecraft 的任何东西都无法带来质的飞跃。」</p>
               <div class="result-stats">
-                <div><span>剩余全局 Token</span><strong class="neon-green" id="res-token">8000</strong></div>
-                <div><span>蓝字图鉴</span><strong class="neon-yellow" id="res-links">4 / 38</strong></div>
+                <div><span>屎山实锤</span><strong class="neon-green" id="res-ev">0 / 8</strong></div>
+                <div><span>蓝字黑话</span><strong class="neon-yellow" id="res-links">4 / 38</strong></div>
                 <div><span>综合评级</span><strong class="arcade-red-sm" id="res-rank">S · 未浪费 Token</strong></div>
               </div>
             </div>
           </div>
           <div class="result-btns">
             <button class="win98-btn" id="btn-rematch">再来一局大战争</button>
-            <button class="win98-btn js-open-codex">查看图鉴「读我。妈的」</button>
+            <button class="win98-btn js-open-codex">翻看「💩 屎山实锤簿」</button>
+            <button class="win98-btn js-open-guide">重看「📖 读我。妈的」引导</button>
             <button class="win98-btn js-back-title">洗洗睡吧 (返回标题)</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 弹窗：读我。妈的（38 蓝字图鉴） ==================== -->
+      <!-- ==================== 弹窗：读我。妈的（新手背景与玩法引导） ==================== -->
+      <div id="guide-modal" class="guide-modal" hidden>
+        <div class="guide-window">
+          <div class="guide-win-head">
+            <span>📖 读我。妈的（README.md）— 没看过原文先看这个！</span>
+            <button class="win98-btn sm" id="guide-close">×</button>
+          </div>
+          <div class="guide-tabs" id="guide-tabs"></div>
+          <div class="guide-content" id="guide-content"></div>
+          <div class="guide-foot">
+            <label class="guide-check">
+              <input type="checkbox" id="guide-no-auto" />
+              我看懂了，下次打开不再自动弹出
+            </label>
+            <div class="guide-nav-btns">
+              <button class="win98-btn" id="guide-prev">← 上一页</button>
+              <button class="win98-btn" id="guide-next">下一页 →</button>
+              <button class="win98-btn guide-go-btn" id="guide-go">看懂了，开炼！▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 弹窗：屎山实锤簿（8 大原图实锤 + 38 蓝字黑话） ==================== -->
       <div id="codex-modal" class="codex-modal" hidden>
         <div class="codex-header">
-          <div class="codex-title">读 我 。 妈 的</div>
-          <div class="codex-sub">原文 38 个指鹿为马蓝字超链接图鉴 · 点击卡片跳转原词条 · 点空白处或按 ESC 关闭</div>
+          <div class="codex-title">💩 屎 山 实 锤 簿 <small>WgDiag · 外挂诊断👨‍⚕️</small></div>
+          <div class="codex-sub">收集原文 8 大实锤原图/GIF 与 38 个指鹿为马蓝字词条 · 点卡片看大图解析 · 点空白处或按 ESC 关闭</div>
+          <div class="codex-tab-row">
+            <button class="win98-btn codex-tab active" data-tab="evidence">📸 8 大原文实锤 (<span class="js-ev-cnt">0</span>/8)</button>
+            <button class="win98-btn codex-tab" data-tab="links">🔗 38 个指鹿为马蓝字 (<span class="js-codex-cnt">4</span>/38)</button>
+          </div>
         </div>
-        <div class="codex-grid" id="codex-grid"></div>
+        <div class="evidence-grid" id="evidence-grid"></div>
+        <div class="codex-grid" id="codex-grid" hidden></div>
       </div>
 
       <!-- ==================== 弹窗：蓝字百科气泡 ==================== -->
@@ -280,6 +326,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/app.js?v=20261213b"></script>
+  <script type="module" src="src/app.js?v=20261213c"></script>
 </body>
 </html>

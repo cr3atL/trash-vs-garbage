@@ -1602,3 +1602,343 @@ html, body, #stage, #wrap, button {
     display: flex;
   }
 }
+
+
+/* ==================== 引导入口按钮 & 实时三方 FPS 条 & 实锤快报 ==================== */
+.guide-cta-btn {
+  margin-top: 8px;
+  background: #ffe066 !important;
+  color: #000 !important;
+  border-color: #fff #7a5c00 #7a5c00 #fff !important;
+  font-size: 14px;
+  padding: 5px 14px;
+}
+
+.live-fps-bar {
+  position: absolute;
+  top: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: rgba(8, 12, 22, 0.86);
+  border: 1px solid #555;
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-size: 12px;
+  color: #ddd;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.lf-h { color: #ff6b6b; }
+.lf-v { color: #ffb74d; }
+.lf-s { color: #69f0ae; }
+.lf-sep { color: #666; }
+
+.disk-full-warn {
+  top: 173px;
+}
+
+.evidence-toast {
+  position: absolute;
+  top: 172px;
+  right: 18px;
+  width: 310px;
+  z-index: 28;
+  background: #141926;
+  border: 3px solid #ff0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.78);
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  animation: evSlideIn 0.25s ease-out;
+}
+@keyframes evSlideIn {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.evidence-toast img {
+  width: 82px;
+  height: 58px;
+  object-fit: cover;
+  border: 1px solid #888;
+  flex-shrink: 0;
+  background: #000;
+}
+.ev-toast-info {
+  min-width: 0;
+}
+.ev-toast-tag {
+  font-size: 11px;
+  color: #ff0;
+  font-weight: 900;
+}
+.ev-toast-title {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 800;
+  margin: 2px 0;
+}
+.ev-toast-hint {
+  font-size: 11px;
+  color: #91c3ff;
+}
+
+/* ==================== 「读我。妈的」新手背景引导弹窗 ==================== */
+.guide-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.guide-modal[hidden] { display: none; }
+.guide-window {
+  width: min(980px, 96%);
+  max-height: 670px;
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  box-shadow: 8px 8px 0 #000;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.guide-win-head {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.guide-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 0;
+  background: #b0b0b0;
+  border-bottom: 2px solid #808080;
+}
+.guide-tab-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-bottom: none !important;
+}
+.guide-tab-btn.active {
+  background: #f5f5f5 !important;
+  color: #b71c1c !important;
+  font-weight: 900;
+}
+.guide-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  background: #f5f5f5;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.guide-h2 {
+  font-family: SimSun, "Songti SC", serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #b71c1c;
+  margin-bottom: 6px;
+}
+.guide-lead {
+  margin-bottom: 12px;
+  color: #222;
+}
+.guide-vs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.guide-side-card {
+  background: #fff;
+  border: 2px solid #333;
+  padding: 10px;
+}
+.guide-side-card.trash { border-color: #c62828; }
+.guide-side-card.garbage { border-color: #4527a0; }
+.guide-side-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 900;
+  font-size: 14px;
+}
+.guide-side-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  color: #fff;
+  background: #c62828;
+}
+.guide-side-card.garbage .guide-side-badge { background: #4527a0; }
+.guide-side-img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border: 1px solid #999;
+  margin-bottom: 8px;
+  background: #111;
+}
+.guide-side-card ul {
+  padding-left: 18px;
+  font-size: 12.5px;
+}
+.guide-side-card li { margin-bottom: 4px; }
+
+.guide-tech-wrap {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.guide-tech-img {
+  width: 100%;
+  border: 2px solid #333;
+  background: #000;
+}
+.guide-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.guide-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.guide-step-box {
+  background: #fff;
+  border: 2px solid #555;
+  padding: 10px;
+}
+.guide-step-title {
+  font-weight: 900;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #00308e;
+}
+.guide-summary-bar {
+  margin-top: 12px;
+  background: #fff3cd;
+  border: 2px solid #d9772b;
+  padding: 8px 12px;
+  font-weight: 700;
+  color: #5c2d00;
+}
+.guide-foot {
+  background: #c0c0c0;
+  border-top: 2px solid #808080;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.guide-check {
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.guide-nav-btns {
+  display: flex;
+  gap: 8px;
+}
+.guide-go-btn {
+  background: #2e7d32 !important;
+  color: #ff0 !important;
+  font-weight: 900;
+}
+
+/* ==================== 屎山实锤簿双 Tab & 原图卡片 ==================== */
+.codex-title small {
+  font-size: 16px;
+  color: #0ff;
+  letter-spacing: 0;
+}
+.codex-tab-row {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.codex-tab.active {
+  background: #ff0 !important;
+  color: #000 !important;
+  font-weight: 900;
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 14px 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+.evidence-grid[hidden], .codex-grid[hidden] { display: none; }
+.ev-card {
+  background: #141926;
+  border: 2px solid #555;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.ev-card.unlocked {
+  border-color: #ff0;
+  background: #1a2235;
+}
+.ev-card:hover {
+  transform: translateY(-2px);
+  border-color: #0ff;
+}
+.ev-thumb {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid #444;
+}
+.ev-card:not(.unlocked) .ev-thumb {
+  filter: grayscale(1) brightness(0.32) blur(2px);
+}
+.ev-meta {
+  font-size: 11px;
+  color: #ff9800;
+  font-weight: 700;
+}
+.ev-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #fff;
+}
+.ev-how {
+  font-size: 11px;
+  color: #9aa4b2;
+  line-height: 1.4;
+}
+.toast-ev-img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+  background: #000;
+  border: 2px solid #333;
+  margin-bottom: 10px;
+}

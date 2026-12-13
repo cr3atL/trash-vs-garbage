@@ -164,6 +164,11 @@ export class TrashWarEngine {
     return side === 'trash' ? TRASH_UNITS : GARBAGE_UNITS;
   }
 
+  _unlockEvidence(id) {
+    const res = store.unlockEvidence(id);
+    if (res) this.cb.onEvidence?.(res.item, res.isNew);
+  }
+
   _enterAct(actId) {
     if (this.currentActId === actId) return;
     this.currentActId = actId;
@@ -244,6 +249,7 @@ export class TrashWarEngine {
         this.cb.onFloat?.('🚧 海关道闸掰断！全军冲关加速 +120 Token！', 640, 300, '#0f0');
         this.cb.onDanmaku?.('暴力冲关成功！再也不用搬 9.8MB int[][] 交关税了');
         store.unlockLink('customs');
+        this._unlockEvidence('jni_customs');
       } else {
         sfx.hit(1);
         this.cb.onFloat?.(`🔨 猛砸海关道闸！还剩 ${this.customsGate.hp} 下`, 640, 315, '#ff0');
@@ -265,6 +271,7 @@ export class TrashWarEngine {
       sfx.collect();
       this.cb.onFloat?.('🤡 撕掉基地 3× 虚标！实测 412 FPS！+90 Token', BASE_R_X - 110, GROUND_Y - 250, '#0ff');
       this.cb.onDanmaku?.('3× the frame rate 贴纸被当场撕碎，Horizon 全员开始掉帧卡顿！');
+      this._unlockEvidence('horizon_412');
       this._syncHud();
       return true;
     }
@@ -287,6 +294,7 @@ export class TrashWarEngine {
         sfx.collect();
         this._spawnParticles(ux, uy - 30, '#0ff', 12, 'spark');
         this.cb.onFloat?.('🤡 撕皮成功！露馅 412 FPS 社死眩晕！+80 Token', ux, uy - sz - 24, '#0ff');
+        this._unlockEvidence('horizon_412');
         this._syncHud();
         return true;
       }
@@ -304,6 +312,7 @@ export class TrashWarEngine {
         this._spawnParticles(pd.x, GROUND_Y + 6, '#6edd83', 9, 'spark');
         this.cb.onFloat?.(`🗑️ Shift+Del ${pd.name}！+40 Token`, pd.x, GROUND_Y - 26, '#6edd83');
         store.unlockLink('json');
+        this._unlockEvidence(pd.name === 'blocks.json' ? 'blocks_json' : 'disk_json');
         this._syncHud();
         return true;
       }
@@ -362,6 +371,7 @@ export class TrashWarEngine {
     sfx.superMove();
     this.cb.onFloat?.('🔌 拔电源强制关机！把 Vim 窗口当砖头砸过去！', targetX, 180, '#0f0');
     store.unlockLink('vim');
+    this._unlockEvidence('bad_chunk_gif');
   }
 
   // ==================== 二选一脑残弹窗效果 ====================
@@ -378,30 +388,36 @@ export class TrashWarEngine {
         this.delayedSpawns.push({ side: mySide, spec: TRASH_UNITS[2], delay: 4.0 });
         this.delayedSpawns.push({ side: mySide, spec: TRASH_UNITS[2], delay: 4.4 });
         this.cb.onFloat?.('✉️ 逻辑语纸质信已寄出！4 秒后空降 2 名邮差', 640, 220, '#91c3ff');
+        this._unlockEvidence('dir_tree');
         break;
       case 'direct_200':
         me.token += 200;
         this.cb.onFloat?.('直接开口要到 +200 Token！（弹窗骂你不配用 Rust）', 640, 220, '#ff0');
+        this._unlockEvidence('dir_tree');
         break;
       case 'readme_rage':
         me.rageTimer = Math.max(me.rageTimer, 4.5);
         enemy.energy = Math.min(100, enemy.energy + 25);
         this.cb.onFloat?.('🤓 README 拉踩成功！我军狂暴 4.5s（敌怒气+25%）', 640, 220, '#ff6600');
+        this._unlockEvidence('readme_mei');
         break;
       case 'english_250':
         me.token += 250;
         me.clownHatTimer = 10.0;
         this.cb.onFloat?.('🤡 English / English！+250 Token 全员戴小丑帽', 640, 220, '#0ff');
+        this._unlockEvidence('readme_mei');
         break;
       case 'errata_heal':
         me.cds = me.cds.map(() => 0);
         me.hp = Math.min(me.maxHp, me.hp + 200);
         this.cb.onFloat?.('📊 虚心勘误！清全部兵种 CD + 基地回血 200', 640, 220, '#0f0');
+        this._unlockEvidence('ladder_myth');
         break;
       case 'stubborn_c':
         me.token += 300;
         for (const u of this.units) if (u.side === mySide) u.hp = Math.max(10, u.hp * 0.8);
         this.cb.onFloat?.('硬吹 C 光速！+300 Token，但我军血量 -20%', 640, 220, '#ff8f75');
+        this._unlockEvidence('ladder_myth');
         break;
       case 'clean_all_json': {
         const cnt = this.puddles.length;
@@ -409,23 +425,27 @@ export class TrashWarEngine {
         me.token += 180 + cnt * 20;
         me.energy = Math.min(100, me.energy + 30);
         this.cb.onFloat?.(`🧹 清空 C 盘 ${cnt} 坨 JSON！+${180 + cnt * 20} Token +30%怒气`, 640, 220, '#6edd83');
+        this._unlockEvidence('blocks_json');
         break;
       }
       case 'dump_enemy_json':
         for (let i = 0; i < 3; i++) this._dropJsonPuddle(enemySide === 'garbage' ? 760 + i * 70 : 340 + i * 70, mySide);
         for (const u of this.units) if (u.side === enemySide) u.slowTimer = Math.max(u.slowTimer, 4.0);
         this.cb.onFloat?.('💩 给对面塞了 3 坨 worldHeight.json！敌军减速 4s', 640, 220, '#ff9800');
+        this._unlockEvidence('blocks_json');
         break;
       case 'afk_pit':
         me.token += 240;
         this.baseFakeSticker = false;
         for (const u of this.units) u.hasFakeSticker = false;
         this.cb.onFloat?.('🧱 天坑挂机白嫖 +240 Token + 撕光场上 3× 贴纸！', 640, 220, '#0ff');
+        this._unlockEvidence('horizon_412');
         break;
       case 'fake_hype':
         me.speedBoostTimer = Math.max(me.speedBoostTimer, 4.5);
         this.extraHorizonLagTimer = Math.max(this.extraHorizonLagTimer, 7.0);
         this.cb.onFloat?.('🤡 强行吹 3×！我军加速，Horizon 小兵卡成 4 FPS PPT！', 640, 220, '#c9a6ff');
+        this._unlockEvidence('horizon_412');
         break;
       default:
         me.token += 200;
@@ -491,6 +511,7 @@ export class TrashWarEngine {
       sfx.bossSpawn(side);
       this.cb.onFloat?.(`🤡 丑角巨像出场：${spec.name}!!`, side === 'trash' ? 280 : 940, 260, '#ff0');
       this.cb.onDanmaku?.(side === 'trash' ? '操逼逼桥巨像出来了，看一眼一普朗克时间内直接精尽人亡' : '降临派旷世神作登场，结果走两步就开始掉帧');
+      if (isHuman && spec.id === 'cpp_titan') this._unlockEvidence('dir_tree');
     } else if (isHuman) {
       sfx.click();
     }
@@ -1099,9 +1120,13 @@ export class TrashWarEngine {
 
   _syncHud() {
     const act = WAR_ACTS.find(a => a.id === this.currentActId) || WAR_ACTS[0];
+    const bIdx = Math.max(0, Math.min(56, Math.floor(this.benchSec)));
     this.cb.onHud?.({
       timeLeft: Math.ceil(this.timeLeft),
-      benchSec: Math.floor(this.benchSec),
+      benchSec: bIdx,
+      horizonFps: BENCHMARK_SERIES[0].fps[bIdx],
+      vanillaFps: BENCHMARK_SERIES[1].fps[bIdx],
+      sodiumFps: BENCHMARK_SERIES[2].fps[bIdx],
       act,
       overdrive: this.overdrive,
       diskFull: this.puddles.length >= 4,
