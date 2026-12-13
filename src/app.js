@@ -6,25 +6,27 @@ import { CampaignController } from './campaign/levels.js';
 import { store } from './state.js';
 import { sfx } from './audio.js';
 
-// ==================== 自适应缩放 1280x720（移动端横屏满屏无黑边） ====================
+// ==================== 自适应宽屏容器（0黑边、UI不变形、移动端横屏100%铺满） ====================
 const wrap = document.getElementById('wrap');
 function fitStage() {
   const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-  const baseScale = Math.min(vw / 1280, vh / 720);
-  const isWideLandscape = vw > vh && (vw / vh) > (1280 / 720);
-  if (isWideLandscape) {
-    // 19.5:9 ~ 21:9 全面屏手机横屏直接横向铺满（上限 1.35x 避免极端带鱼屏畸变），消灭两边黑边
-    const sx = Math.min(vw / 1280, baseScale * 1.35);
-    const sy = vh / 720;
-    wrap.style.transform = `scale(${sx}, ${sy})`;
+  if (vw > vh && (vw / vh) > (1280 / 720)) {
+    // 宽屏/手机横屏（含带地址栏的 2.5:1~3.2:1 扁屏）：动态拉宽 #wrap 逻辑宽度，等比缩放，DOM 零变形且左右 0 黑边
+    const logicalW = Math.round(720 * (vw / vh));
+    wrap.style.width = `${logicalW}px`;
+    wrap.style.height = '720px';
+    wrap.style.transform = `scale(${vh / 720})`;
   } else {
-    wrap.style.transform = `scale(${baseScale})`;
+    wrap.style.width = '1280px';
+    wrap.style.height = '720px';
+    const scale = Math.min(vw / 1280, vh / 720);
+    wrap.style.transform = `scale(${scale})`;
   }
 }
 window.addEventListener('resize', fitStage);
 window.visualViewport?.addEventListener('resize', fitStage);
-window.addEventListener('orientationchange', () => setTimeout(fitStage, 150));
+window.addEventListener('orientationchange', () => setTimeout(fitStage, 160));
 fitStage();
 
 const rotateOverlay = document.getElementById('rotate-overlay');
@@ -461,6 +463,17 @@ document.querySelectorAll('.js-sound-btn').forEach(b => b.addEventListener('clic
   sfx.enabled = !sfx.enabled;
   document.querySelectorAll('.js-sound-btn').forEach(x => (x.textContent = sfx.enabled ? '声音:开' : '声音:关'));
 }));
+document.querySelectorAll('.js-fullscreen-btn').forEach(b => b.addEventListener('click', async () => {
+  sfx.click();
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch {}
+  setTimeout(fitStage, 120);
+}));
 document.querySelectorAll('.wiki-link').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
@@ -489,7 +502,7 @@ document.getElementById('cs-widget').addEventListener('click', () => {
 // 战场 Canvas 脑残互动点击与悬停（支持 PC 鼠标 + 移动端触屏坐标换算）
 const screenWar = document.getElementById('screen-war');
 function toStageCoords(clientX, clientY) {
-  const rect = wrap.getBoundingClientRect();
+  const rect = bgCanvas.getBoundingClientRect();
   return {
     x: ((clientX - rect.left) / rect.width) * 1280,
     y: ((clientY - rect.top) / rect.height) * 720,
