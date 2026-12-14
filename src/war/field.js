@@ -211,7 +211,7 @@ export class Field {
    u.x-=u.sign*17;
    s.emit('burst',u.x,'crash');s.sound('heavy');
    s.say('<东风司机> 前面刹一脚，后面多一层调用栈。');
-   s.record('rear');
+   if(u.team===s.player)s.record('rear');
  }
  impact(car,v){
    if(v.id==='nomod_orphan'){

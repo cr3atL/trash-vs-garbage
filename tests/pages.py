@@ -28,7 +28,8 @@ with sync_playwright() as pw:
         p.keyboard.press('Escape')
         p.click('#pause')
         p.click('#resume')
-        screenshot(p,'online')
+        if p.evaluate("document.fonts.status==='loaded'"):
+            screenshot(p,'online')
         p.click('#btn-war-sleep')
         p.click('#thisIssue')
         assert '50 T' in p.inner_text('#inside')
@@ -41,9 +42,14 @@ with sync_playwright() as pw:
         p.frame_locator('#book').locator('#toc').wait_for(state='visible')
         print('Published site opens, buys, chats, pauses, settles, lists 9 chapters and reads the book',flush=True)
         if version:
-            for name in ['index.html','src/war/street.js','src/war/engine.js','src/controls.js','stage.css','reports.html']:
-                result=p.evaluate("""async path=>{const r=await fetch(path);
-                  return r.ok?await r.text():String(r.status)}""",name+'?v='+version)
+            names=['index.html','src/war/street.js','src/war/engine.js','src/war/referee.js',
+                   'src/war/field.js','src/war/battle.js','src/war/research.js','src/data/accidents.js',
+                   'src/data/discovery.js','src/archive.js','src/data/columns.js','src/controls.js','stage.css','reports.html']
+            files=p.evaluate("""async paths=>Promise.all(paths.map(async path=>{
+                const r=await fetch(path);
+                return r.ok?await r.text():String(r.status);
+            }))""",[name+'?v='+version for name in names])
+            for name,result in zip(names,files):
                 assert result.replace('\r\n','\n')==(root/name).read_text('utf-8-sig'),name
             print('Published files match local sources',version,flush=True)
         assert not errors,errors

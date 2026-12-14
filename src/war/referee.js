@@ -179,8 +179,10 @@ export class Referee {
    if(d.hp<=0){
      d.status='deleted';d.by=by;d.team=team;
      this.s.say('<编辑器> 草稿已删除。回收站也让 Paper 擦了。','green');
-     if(d.damage[this.s.player]>0)this.s.achieve('delete');
-     this.s.record('deleted');
+     if(d.damage[this.s.player]>0){
+       this.s.achieve('delete');
+       this.s.record('deleted');
+     }
    }
    return true;
  }

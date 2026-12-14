@@ -115,6 +115,27 @@ def collection():
             p.locator('#inside [data-story]').nth(idx).click()
             assert '#'+str(64+idx).zfill(3) in assert_text(p)
             p.wait_for_function("document.querySelector('#inside .photo').naturalWidth>0")
+            if 64+idx in (74,77,78,92):
+                p.click('#insert summary')
+            if 64+idx in (77,92):
+                assert not p.is_visible('#realBench')
+                for key,value in [('End',1800),('Home',90)]:
+                    p.locator('#fpsDial').press(key)
+                    assert str(value)+' FPS' in p.inner_text('#adReadout')
+                p.click('#revealTest')
+                assert p.is_visible('#realBench')
+                assert all(s in p.inner_text('#realBench') for s in ['412.0','551.2','1045.8'])
+                if 64+idx==92:
+                    p.locator('#realBench').scroll_into_view_if_needed()
+                    screenshot(p,'calculator')
+            elif 64+idx==74:
+                for text in ('卸货','复制','再装车','运回去'):
+                    assert text==p.inner_text('#parcel')
+                    p.click('#parcel')
+                assert '已签收' in p.inner_text('#waybill')
+            elif 64+idx==78:
+                p.click('#coverHole')
+                assert '无缝世界' in p.inner_text('#cut')
             p.click('#goBack')
         print('Passed all 36 archived issue templates (empty legacy payloads), images, new denominator 112',flush=True)
 

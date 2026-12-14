@@ -3,7 +3,7 @@ import { prefs, save, museum } from './state.js';
 import { accidents, stories } from './data/accidents.js';
 import { pictures, channels } from './data/photos.js';
 import { BLUE_LINKS } from './data/links.js';
-import { DIR_MEMES } from './data/benchmark.js';
+import { DIR_MEMES, BENCHMARK_SERIES } from './data/benchmark.js';
 import { allUnits, spriteOf, byId, bonds, hidden, unlocked } from './war/catalog.js';
 import { reviews, reviewById, parties } from './war/referee.js';
 import { achievements } from './data/discovery.js';
@@ -107,6 +107,52 @@ function wireMedals(back){
   }
 }
 
+// Optional newspaper inserts. Never advance the simulation or award another issue.
+function insert(id,d) {
+  if(id==='consumer'||id==='calculator'){
+    const series=BENCHMARK_SERIES.map((v,i)=>['Horizon','原版','Sodium'][i]+' '+v.avg.toFixed(1)).join('　');
+    return `<details id="insert"><summary>官网帧率计算器</summary>
+      <label>原版 FPS <input id="fpsDial" type="range" min="30" max="600" value="144"></label>
+      <output for="fpsDial" id="adReadout"></output>
+      <button id="revealTest">看实测</button>
+      <p id="realBench" hidden>原文这段 57 秒天坑挂机的平均 FPS<br>${series}。<br>刚才那个进度条接的是宣传部。</p></details>`;
+  }
+  if(id==='freight')return `<details id="insert"><summary>随车附送的回执</summary>
+    <p id="waybill" aria-live="polite">发件人　localhost　　收件人　localhost</p>
+    <button id="parcel">卸货</button></details>`;
+  if(id==='movie')return `<details id="insert"><summary>宣传部的原片</summary>
+    <p id="cut" aria-live="polite">第 ${d.presses} 段　画面右下角少了一块地。</p>
+    <button id="coverHole">拿字幕盖住</button></details>`;
+  return '';
+}
+function wireInsert(d){
+  const slider=$('fpsDial');
+  if(slider){
+    const update=()=>say('adReadout',slider.value+' → '+slider.value*3+' FPS　');
+    slider.oninput=update;
+    update();
+    on('revealTest',()=>{$('realBench').hidden=false;$('revealTest').hidden=true});
+  }
+  if($('parcel')){
+    const route=[
+      ['int[][] 卸完了。隔壁 Java 徒步通过。','复制'],
+      ['数组拷好了，司机说他车里还有一份。','再装车'],
+      ['算完了。收件人问，返回值谁来取？','运回去'],
+      ['已签收。收发双方的进程号一样。','']
+    ];
+    on('parcel',()=>{
+      const [text,next]=route.shift();
+      say('waybill',text);
+      if(next)say('parcel',next);
+      else $('parcel').hidden=true;
+    });
+  }
+  if($('coverHole'))on('coverHole',()=>{
+    say('cut','🚀 地平线——帧率提升到 '+d.fps+' 倍——无缝世界！✨\n剪辑说字幕再往下两行，缝还在。');
+    $('coverHole').hidden=true;
+  });
+}
+
 export function article(id,back) {
   const a=stories[id], d=prefs.found[id];
   if (!d) {
@@ -118,7 +164,8 @@ export function article(id,back) {
   }
   const no=64+accidents.indexOf(a);
   show('垃圾大战争　·　事故战报',`<div class="byline">#${String(no).padStart(3,'0')}　${stamp(d.t)}　${d.player?'Horizon':'CoreSwap'} 供稿</div>
-    <h2>${a.title}</h2>`+documentBody(d,a.copy(d),a.pic)+(id==='editor'?contactSheet(d):'')+row(['goBack','返回'],['font','换字体']),'clipping');
+    <h2>${a.title}</h2>`+documentBody(d,a.copy(d),a.pic)+(id==='editor'?contactSheet(d):insert(id,d))+row(['goBack','返回'],['font','换字体']),'clipping');
+  wireInsert(d);
   on('goBack',back);
   font();
 }
@@ -209,7 +256,7 @@ function ledger(d){
    (d.bonds?.length?'<p>羁绊　'+bonds.filter(c=>d.bonds.includes(c[0])).map(c=>c[1]).join('、')+'</p>':'')+
    (flight?`<p>${escape(flight.unit)} 飞了 ${flight.count} 趟，累计 ${flight.distance} 格，净移 ${flight.net} 格。全军累计 ${d.flight} 格。</p>`:'')+
    (d.charges?`<details><summary>查账 · ${d.seconds} 游戏秒 / ${d.t} 跑分秒</summary>
-     <p>${receipt||'未支出'}<br>回收 ${d.refund} T，击杀 ${d.bounty} T，占点 ${d.captures} 次。技术债 ${d.debt}，重写 ${d.rewrites} 次。</p>
+     <p>${receipt||(!d.spent&&!d.sleep?'人间清醒（财务部版） · 支出 0 T':'未支出')}<br>回收 ${d.refund} T，击杀 ${d.bounty} T，占点 ${d.captures} 次。技术债 ${d.debt}，重写 ${d.rewrites} 次。</p>
      <p>送达 ${d.delivered} 封信，抵达 ${d.crossed} 车，追尾 ${d.rears} 次，对撞 ${d.crashes} 次。实测 ${d.tests} 次，离场 ${d.quit} 人。</p>
      ${history?'<b>基地扣款（最近 60 笔）</b>'+history:''}</details>`:'')+
    (d.chat?.length?`<details><summary>服务器记录 · ${d.chat.length} 行</summary><div class="transcript">${d.chat.map(([msg])=>escape(msg)).join('<br>')}</div></details>`:'');

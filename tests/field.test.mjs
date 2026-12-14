@@ -334,3 +334,46 @@ test('three second news, five second advert and ten second press still expire du
  assert.ok(offer(s,false));assert.equal(s.bank[0],before+25);
  assert.equal(offer(s,false),false);
 });
+
+test('opposing traffic and solo AI deletion leave evidence but no personal awards',()=>{
+ for(const [side,t] of [['trash',0],['garbage',1]]){
+   const s=blank(side),enemy=1-t;
+   const truck=enemy?'vulkan_tank':'customs_truck';
+   const stop=enemy?565:435;
+   s.free(enemy,truck,stop);
+   s.free(enemy,truck,stop+(enemy?105:-105));
+   idleFor(s.w,1.8);
+   assert.equal(s.stats.rears,1);
+   assert.equal(s.accidents.rear,undefined);
+   s.judge.publish();
+   const draft=s.judge.draft;
+   s.judge.damage(enemy,draft.max,'对面代劳');
+   assert.equal(draft.status,'deleted');
+   assert.equal(draft.damage[enemy],draft.max);
+   assert.equal(s.accidents.deleted,undefined);
+   assert.ok(!s.achievements.has('delete'));
+   assert.equal(s.stats.actions,0);
+ }
+});
+
+test('throwing a waiting truck back across customs does not reload or reseal the road',()=>{
+ const s=blank(),w=s.w;
+ for(let i=0;i<7;i++)s.drop(180+i*50,2);
+ const car=s.free(0,'customs_truck',432,{sweep:true,cargo:0});
+ idleFor(w,.2);
+ assert.equal(car.load,4);
+ assert.equal(car.state,'wait');
+ assert.equal(s.files.length,0);
+ assert.ok(s.lock);
+ s.advert('restore');
+ for(let i=0;i<4;i++)s.drop(180+i*50,2);
+ assert.ok(s.field.grab({u:car},car.raw.x,car.raw.y));
+ assert.ok(s.field.release(canvasX(330),300));
+ idleFor(w,2);
+ assert.equal(car.state,'wait');
+ assert.equal(car.load,4);
+ assert.equal(s.lock,0);
+ assert.equal(s.files.length,4);
+ assert.ok(s.dispatch());
+ assert.equal(s.stats.hauled,1024);
+});

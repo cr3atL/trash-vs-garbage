@@ -471,7 +471,11 @@ export class Battle {
       u.x += u.sign * u.speed * dt;
       if ((u.x - 500)*u.sign < -65) return;
       u.state = 'wait';
-      if (u.sweep) {
+      // A queued truck can be thrown back onto the road. Its cargo and
+      // one-time inspection belong to the original order, not each landing.
+      const firstCheck=!u.registered;
+      u.registered=true;
+      if (u.sweep && firstCheck) {
         const index=loads.findLastIndex(load=>load.files<=this.files.length);
         u.load=this.files.length ? index : 0;
         const count=loads[u.load].files;
@@ -489,7 +493,7 @@ export class Battle {
         u.wait+=extra;
         this.say('<海关> 前面 '+extra+' 个虚拟车主在办手续。');
       }
-      if (u.load === 4) {
+      if (u.load === 4 && firstCheck) {
         this.lock = 4;
         this.say('<海关> 这位同志你下次能不能把硬盘也寄过来。');
       }

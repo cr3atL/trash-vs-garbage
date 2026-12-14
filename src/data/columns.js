@@ -8,7 +8,7 @@ export function dispatch(index,r){
     case 0:
       return (t<19?'我点开[编程语言天梯图|晾衣架]的时候，HotSpot 还卡在 99%。':'我把[编程语言天梯图|晾衣架]下载完，HotSpot 已经热完了。')+
        '底下有一条 tuxzz 的勘误。C 和 Fortran 那俩样例存的字符数都不一样。再往下翻，战场上已经修到 '+level+' 级高炉了。'+
-       (rewrites?'我问重写了 '+rewrites+' 次，Profiling 做了几次。对面把天梯图又发了一遍。':'你猜他们打算拿这个炉子编译谁。');
+       (rewrites?'我问重写了 '+rewrites+' 次，Profiling 做了几次。对面把天梯图又发了一遍。':'我问 AOT 不是提前编译吗？司机说没错，昨天就发车了，还在海关。');
     case 1:
       return '事情要从同一个进程里的两位网友说起。一位把话写进硬盘，另一位负责读。'+
        (files?'我拿手指头数了一下，地上还有 '+files+' 份，盘总共 '+capacity+' 格。':'我到现场的时候，地上的文件已经没了。')+
