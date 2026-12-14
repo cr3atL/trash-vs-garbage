@@ -424,7 +424,7 @@ export class Street extends Battle {
       const range=f.idx===3?Math.min(110,35+3*(this.t-f.born)):41;
       if(f.reverted || Math.abs(u.x-f.x)>range) continue;
       if(f.idx===0) raw.ridge=38;
-      if(f.idx===1 && this.t-f.born<1.3) return 0;
+      if(f.idx===1 && this.w.elapsed-f.created<3.9) return 0;
       drag=f.slow>1 && drag===1?f.slow:Math.min(drag,f.slow);
     }
     if(drag<1 && this.lab.disk('hdd'))drag=Math.max(.1,drag*2-1);
@@ -544,6 +544,7 @@ export class Street extends Battle {
     this.winner=reason==='knockout'?sides.indexOf(res.winnerSide):-1;
     if(!this.ranked)return;
     if(timeout || published){
+      this.link('sodium');
       this.stats.beforeSodium??=[...this.hp];
       this.hp[0]=this.hp[1]=0;
       this.say('<Sodium> 1045.8。你俩测完了没？','yellow');

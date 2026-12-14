@@ -517,6 +517,7 @@ export class TrashWarEngine {
 
     // 3. ☕ 点爪哇咖啡杯续杯回血 + 吓晕对面
     if (this.javaCoffee && Math.abs(x - this.javaCoffee.x) <= 58 && Math.abs(y - (this.javaCoffee.y - 28)) <= 62) {
+      this.street.link('java_island');
       this.javaCoffee.clicksLeft -= 1;
       this.javaCoffee.flash = 0.2;
       this.street.credit(this.street.player,45);
@@ -914,6 +915,7 @@ export class TrashWarEngine {
     st.token -= cost;
     st.furnaceLv += 1;
     if(isHuman){this.street.stats.actions++;this.street.spend(cost,'高炉');this.street.level=st.furnaceLv}
+    if(isHuman && st.furnaceLv===4)this.street.link('superstition');
     this.street.lab.check(Number(side==='garbage'));
     sfx.ok();
     this._spawnShockwave(side === 'trash' ? BASE_L_X : BASE_R_X, GROUND_Y - 110, '#ff9800', 130);

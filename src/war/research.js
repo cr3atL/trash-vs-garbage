@@ -145,6 +145,7 @@ export class Research {
    }
    this.owned[team].add(id);
    if(team===s.player) {
+     if(upgradeById[id].kind==='诅咒')s.link('superstition');
      s.emit('collect','upgrades',id);
      s.say('<你> 安装了 '+upgradeById[id].title,'aqua');
    }
