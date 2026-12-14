@@ -86,8 +86,8 @@ function spawnRoguePopup() {
     </div>
     <div class="rogue-body">${ad.body}</div>
     <div class="rogue-choices">
-      <button class="win98-btn rogue-choice-btn js-choice-a">🅰️ ${ad.choiceA.label}</button>
-      <button class="win98-btn rogue-choice-btn js-choice-b">🅱️ ${ad.choiceB.label}</button>
+      <button class="win98-btn rogue-choice-btn js-choice-a">A · ${ad.choiceA.label}</button>
+      <button class="win98-btn rogue-choice-btn js-choice-b">B · ${ad.choiceB.label}</button>
     </div>
   `;
   box.querySelector('.js-pop-dismiss').addEventListener('click', () => {
@@ -125,11 +125,11 @@ function spawnVimPopup() {
     </div>
     <div class="vim-body">
       ${lines}
-      <div style="color:#ff0;margin-top:4px;">&gt; 救命！敲烂键盘也退不出 Vim 了！</div>
+      <div style="color:#ff0;margin-top:4px;">&gt; 敲烂键盘也退不出 Vim 了。</div>
     </div>
-    <div class="vim-status">-- INSERT --  按 ESC 没用，建议直接物理解决</div>
+    <div class="vim-status">-- INSERT --  按 ESC 没用，直接物理解决</div>
     <div class="vim-foot">
-      <button class="vim-power-btn js-vim-power">🔌 拔主机电源强制关机（把 Vim 砸进敌军！）</button>
+      <button class="vim-power-btn js-vim-power">拔电源强退（把窗口砸对面）</button>
     </div>
   `;
   box.querySelector('.js-vim-power').addEventListener('click', () => {
@@ -167,12 +167,12 @@ function showEvidenceModal(evId) {
   const item = EVIDENCE_ITEMS.find(e => e.id === evId);
   if (!item) return;
   const unlocked = store.unlockedEvidence.has(item.id);
-  toastTitle.textContent = `📸 实锤 #${item.num} [${item.side}]：${item.title}`;
+  toastTitle.textContent = `实锤 #${item.num} [${item.side}]：${item.title}`;
   toastBody.innerHTML = `
     <img src="${item.img}" alt="${item.title}" class="toast-ev-img" />
     <p style="font-size:12px;color:#555;margin-bottom:6px;"><em>${item.caption}</em></p>
     <p>${item.summary}</p>
-    <p style="margin-top:8px;font-size:12px;color:${unlocked ? '#1b5e20' : '#b71c1c'};"><strong>${unlocked ? '✅ 已收入屎山实锤簿' : '🔒 获取方式：' + item.how}</strong></p>
+    <p style="margin-top:8px;font-size:12px;color:${unlocked ? '#1b5e20' : '#b71c1c'};"><strong>${unlocked ? '已收进实锤簿' : '获取方式：' + item.how}</strong></p>
   `;
   toastModal.hidden = false;
 }
@@ -181,9 +181,9 @@ function showEvidenceBanner(item, isNew) {
   evidenceToast.innerHTML = `
     <img src="${item.img}" alt="${item.title}" />
     <div class="ev-toast-info">
-      <div class="ev-toast-tag">${isNew ? '🎉 扒出新实锤' : '📸 原文实锤'} #${item.num}/8 [${item.side}]</div>
+      <div class="ev-toast-tag">${isNew ? '新实锤' : '原文实锤'} #${item.num}/8 [${item.side}]</div>
       <div class="ev-toast-title">${item.title}</div>
-      <div class="ev-toast-hint">点击放大看原图与解析 ↗</div>
+      <div class="ev-toast-hint">点开看原图 ↗</div>
     </div>
   `;
   evidenceToast.onclick = () => showEvidenceModal(item.id);
@@ -202,10 +202,10 @@ function showLinkModal(linkId) {
   }
   toastTitle.textContent='蓝字词条 · '+item.text;
   toastBody.innerHTML = `
-    <p><strong>原文锚文本：</strong>${item.text}</p>
+    <p><strong>原文写法：</strong>${item.text}</p>
     <p><strong>实际跳转：</strong>${item.target}</p>
-    <p><strong>玩梗解析：</strong>${item.note}</p>
-    <p style="margin-top:10px;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#0000ee;text-decoration:underline;">打开原文指向的外部词条 ↗</a></p>
+    <p><strong>批注：</strong>${item.note}</p>
+    <p style="margin-top:10px;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#0000ee;text-decoration:underline;">打开外部词条 ↗</a></p>
   `;
   toastModal.hidden = false;
 }
@@ -218,7 +218,7 @@ function renderEvidenceGrid() {
     card.className = `ev-card ${unlocked ? 'unlocked' : ''}`;
     card.innerHTML = `
       <img src="${item.img}" alt="${item.title}" class="ev-thumb" loading="lazy" />
-      <div class="ev-meta">#${item.num} · ${item.side} · ${unlocked ? '✅ 已扒出' : '🔒 未扒出'}</div>
+      <div class="ev-meta">#${item.num} · ${item.side} · ${unlocked ? '已收' : '未收'}</div>
       <div class="ev-name">${item.title}</div>
       <div class="ev-how">${unlocked ? item.caption : item.how}</div>
     `;
@@ -414,7 +414,7 @@ const war = new TrashWarEngine(bgCanvas, {
   onCombo: (combo, bonus) => {
     const el = document.getElementById('combo-badge');
     if (!el) return;
-    el.textContent = `🔥 ${combo}× 破梗连击! (+${bonus} T)`;
+    el.textContent = `${combo}× 连击 (+${bonus} T)`;
     el.hidden = false;
   },
   onActChange: act => {
@@ -434,7 +434,7 @@ const war = new TrashWarEngine(bgCanvas, {
     const me = controlSide === 'trash' ? trash : garbage;
 
     document.getElementById('w-timer').textContent = war.street.mode.freeClock?'∞':String(timeLeft).padStart(2, '0');
-    document.getElementById('w-timer-label').textContent = war.street.judge.publishing?'发布中 · 跑分暂停':overdrive?'🔥 大炼钢暴走':'天坑乱斗 · 3 秒 / 采样';
+    document.getElementById('w-timer-label').textContent = war.street.judge.publishing?'发布中 · 跑分暂停':overdrive?'高炉烧穿了':'天坑乱斗 · 3 秒 / 采样';
     document.getElementById('boss-sec').textContent = war.street.mode.freeClock?'∞':String(timeLeft);
     document.getElementById('w-token').textContent = Math.floor(me.token);
     document.querySelector('.vip-badge').textContent='+'+Math.floor(war.street.economy.production(Number(controlSide==='garbage')))+'/s';
@@ -459,7 +459,7 @@ const war = new TrashWarEngine(bgCanvas, {
         warnBar.hidden = false;
         warnBar.style.borderColor = eventWarning.color;
         document.getElementById('ev-warn-title').textContent = eventWarning.title;
-        document.getElementById('ev-warn-sec').textContent = `${eventWarning.timer.toFixed(1)}s 后降临`;
+        document.getElementById('ev-warn-sec').textContent = `${eventWarning.timer.toFixed(1)}s`;
         document.getElementById('ev-warn-hint').textContent = eventWarning.hint;
         const fill = document.getElementById('ev-warn-fill');
         fill.style.background = eventWarning.color;
@@ -603,25 +603,25 @@ function showResultScreen(res) {
     document.getElementById('res-rank').textContent=mission?success?mission.reward:'目标未完成':war.street.mode.goal||'TRASH VS GARBAGE';
     if(mission)document.querySelector('.result-quote').textContent=[mission.goal,mission.second,mission.third].map((g,i)=>(res.goals[i]?'★ ':'☆ ')+g).join('　');
   } else if (isSleep) {
-    document.getElementById('result-title').textContent = '🛏️ 隐藏真结局：行了各位别浪费 Token 了，洗洗睡吧';
+    document.getElementById('result-title').textContent = '行了各位别浪费 Token 了，洗洗睡吧';
     document.getElementById('result-stamp').textContent = '洗洗睡吧';
-    document.getElementById('res-rank').textContent = 'SSS · 唯一智力超 30';
+    document.getElementById('res-rank').textContent = '智力超过 30';
   } else if (isKO && res.playerWon) {
-    document.getElementById('result-title').textContent = `🏆 ${res.winner} 夺得「今日唯一真屎」`;
-    document.getElementById('result-stamp').textContent = '唯一真屎';
-    document.getElementById('res-rank').textContent = `S · 屎王之王 (破梗 ${res.clicksOnGags || 0} 次)`;
+    document.getElementById('result-title').textContent = `${res.winner} 赢了，但没完全赢`;
+    document.getElementById('result-stamp').textContent = '都是垃圾';
+    document.getElementById('res-rank').textContent = `拆家成功（跟原版比呢）`;
   } else if (isKO && war.playerSide==='watch') {
     document.getElementById('result-title').textContent=res.winner+' 赢了。你坐着看完了。';
     document.getElementById('result-stamp').textContent='围观';
     document.getElementById('res-rank').textContent='场外指导';
   } else if (isKO) {
-    document.getElementById('result-title').textContent = `💀 当场塌房！${res.winner} 先拆了你，钠又拆了它。`;
+    document.getElementById('result-title').textContent = `${res.winner} 先拆了你，钠又拆了它`;
     document.getElementById('result-stamp').textContent = '当场塌房';
-    document.getElementById('res-rank').textContent = `B · 被另一坨屎打爆`;
+    document.getElementById('res-rank').textContent = '被另一坨屎拆了';
   } else {
-    document.getElementById('result-title').textContent = `💥 57s Benchmark 测完：两边全打不过原版 (551) 和 Sodium (1045)，双双处刑`;
+    document.getElementById('result-title').textContent = '57 秒测完：两边全打不过原版 (551.2) 和 Sodium (1045.8)';
     document.getElementById('result-stamp').textContent = '两款屎';
-    document.getElementById('res-rank').textContent = store.token >= 7000 ? 'A · 菜鸡互啄' : 'C · 封建迷信跳大神';
+    document.getElementById('res-rank').textContent = store.token >= 7000 ? '两败俱伤' : '封建迷信跳大神';
   }
   const evEl = document.getElementById('res-ev');
   if (evEl) evEl.textContent = `${store.unlockedEvidence.size} / ${EVIDENCE_ITEMS.length}`;

@@ -18,41 +18,41 @@ const BENCH_TOTAL_SEC = 57.0;
 const BENCH_TIME_SCALE = 3.0; // 3 秒现实时间走 1 秒 Benchmark 采样（总计 171 秒）
 
 const JIT_TAUNTS = [
-  'JIT 预热完了，你 AI 糊的静态代码怎么比原版还慢？',
-  'Vanilla OpenGL 551 FPS 路过顺手抽一耳光',
+  'JIT 热好了，你溜溜梅糊的静态代码怎么比原版还慢',
+  '原版 OpenGL 551.2 路过顺手抽一耳光',
   '换个语言并不能带来质的飞跃，纯属跳大神',
-  '没有 PGO 的垃圾 Rust 代码吃我一炮！',
+  '没 PGO 的铁锈代码吃我一炮',
 ];
 
 const EVENT_DEFS = {
   customs_gate: {
-    title: '🚧 突发事件：JNI 海关查验 9.8MB！',
-    hint: '道闸即将降落在中线 👉 准备好猛点道闸 3 下暴力掰断冲关！',
+    title: '海关查验：9.8MB int[][]',
+    hint: '中线要落闸了。点三下拆掉，不然两边一起排队。',
     color: '#ff9800',
   },
   fake_sticker: {
-    title: '🤡 突发事件：Horizon 贴上 3× 虚标贴纸！',
-    hint: '对面即将贴出「✨ 3× FPS」减伤贴纸 👉 点它当场撕皮让他社死！',
+    title: 'Horizon 贴出 3× 贴纸',
+    hint: '对面贴了张「3× FPS」减伤纸，点一下撕掉。',
     color: '#00e5ff',
   },
   jingwei_rain: {
-    title: '🐦 突发事件：精卫填海 blocks.json 空投雨！',
-    hint: '「万物终归向海 何必衔木石来」👉 狂点天上/地上的黄金空投箱反炸敌军！',
+    title: '精卫填海：blocks.json 空投',
+    hint: '点掉天上或地上的 blocks.json，顺手反砸对面。',
     color: '#6edd83',
   },
   drift_car: {
-    title: '🏎️ 突发事件：版本漂🏎移失控跑车来袭！',
-    hint: '「我他妈漂你十三姨夫！」👉 点一下跑车车头拉手刹，撞飞对面一整排！',
+    title: '版本漂🏎移失控',
+    hint: '我他妈漂你十三姨夫。点车头拉手刹，让它撞对面。',
     color: '#b45cff',
   },
   java_coffee: {
-    title: '☕ 突发事件：爪哇咖啡杯（恐 Java 狂犬病）！',
-    hint: '中线即将刷出爪哇咖啡杯 👉 猛点 3 下给全军续杯回血 + 吓晕对面！',
+    title: '爪哇咖啡杯（恐 Java 狂犬病）',
+    hint: '点三下给己方回血，顺便把对面吓晕。',
     color: '#ffd73c',
   },
   vim_trap: {
-    title: '⌨️ 突发事件：不会退出 Vim 终端卡死！',
-    hint: '黑屏 Vim 弹窗即将出现 👉 点大红按钮「🔌 拔电源」把它砸进敌军！',
+    title: '不会退出 Vim',
+    hint: '黑屏弹出来直接点拔电源，把窗口砸到对面脸上。',
     color: '#00ff66',
   },
 };
@@ -316,8 +316,8 @@ export class TrashWarEngine {
 
     if (actId === 2) {
       this.cutin = {
-        title: '🔍 第 2 幕：源码扒皮期！',
-        sub: '突发事件全面升级！注意顶部黄色预警条，按提示狂点机关拿连击+实锤！',
+        title: '第 2 幕 · 源码扒皮',
+        sub: '同进程往硬盘拉 JSON。中线落闸、贴纸和空投随时冒出来。',
         color: '#e8231f',
         timer: 2.3,
       };
@@ -328,13 +328,13 @@ export class TrashWarEngine {
       this.jitTurret.active = true;
       this.glitchTimer = 0.6;
       this.cutin = {
-        title: '☕ 第 3 幕：原版 OpenGL (551 FPS) 碾压！',
-        sub: '天降丝滑 60 FPS【原版 Java JIT 炮台】抽耳光 · Horizon 小兵卡成 5 FPS PPT！',
+        title: '第 3 幕 · 原版 OpenGL 551.2 反超',
+        sub: 'HotSpot 热完了，原版开始抽耳光。Horizon 小兵慢慢掉帧。',
         color: '#d9772b',
         timer: 2.4,
       };
       sfx.superMove();
-      this.cb.onDanmaku?.('原版 OpenGL 551 FPS 亲自下场抽耳光，Horizon 小兵已经卡成 PPT 了');
+      this.cb.onDanmaku?.('原版 OpenGL 551.2 预热完成，开始抽耳光');
     } else if (actId === 4) {
       this.overdrive = true;
       if(this.street.mode.freeClock){
@@ -343,13 +343,13 @@ export class TrashWarEngine {
         return;
       }
       this.cutin = {
-        title: '🔥 第 4 幕：Sodium 1045 FPS 赶来清场！',
-        sub: '双倍产钱 · 冷却减半 · 趁 57s 测完前拆掉对面基地拿【今日唯一真屎】！',
+        title: '第 4 幕 · Sodium 1045.8 还有九秒',
+        sub: '周限翻倍，冷却减半。测完前拆不掉对面就一起收工。',
         color: '#4b864b',
         timer: 2.2,
       };
       sfx.superMove();
-      this.cb.onDanmaku?.('距离 Sodium 五个高射炮轰杀只剩最后 9 秒 Benchmark，速拆对面拿唯一真屎！');
+      this.cb.onDanmaku?.('还有九个跑分秒，钠已经在路上了');
     }
   }
 
@@ -358,7 +358,7 @@ export class TrashWarEngine {
     if (!this.allowsInput()) return false;
     if (this.eunuchCd > 0) {
       sfx.err();
-      this.cb.onFloat?.(`传话太监还在写 JSON 圣旨（冷却 ${Math.ceil(this.eunuchCd)}s）`, 1050, 420, '#f66');
+      this.cb.onFloat?.(`传话太监还在序列化（剩 ${Math.ceil(this.eunuchCd)}s）`, 1050, 420, '#f66');
       return false;
     }
     this.eunuchCd = 12.0;
@@ -375,7 +375,7 @@ export class TrashWarEngine {
     });
     sfx.customerService();
     this._spawnShockwave(mySide === 'trash' ? BASE_L_X + 70 : BASE_R_X - 70, GROUND_Y - 88, '#ffd73c', 75);
-    this.cb.onFloat?.('🙇 传话太监起驾！奉旨甩出 worldHeight.json 圣旨！', 640, 260, '#ffd73c');
+    this.cb.onFloat?.('传话太监甩出 worldHeight.json', 640, 260, '#ffd73c');
     this._unlockEvidence('disk_json');
     this._syncHud();
     return true;
@@ -482,7 +482,7 @@ export class TrashWarEngine {
       this._spawnShockwave(this.driftCar.x, this.driftCar.y - 20, '#b45cff', 130);
       this._spawnCodeShards(this.driftCar.x, this.driftCar.y - 20, 5);
       sfx.heavy();
-      this.cb.onFloat?.('🏎️ 拉手刹漂移改道！全速撞飞对面！+100 Token', this.driftCar.x, this.driftCar.y - 80, '#fd97ff');
+      this.cb.onFloat?.('拉手刹改道，撞对面去了 +100 T', this.driftCar.x, this.driftCar.y - 80, '#fd97ff');
       this._registerGagHit(this.driftCar.x, this.driftCar.y - 30);
       this._unlockEvidence('readme_mei');
       this._syncHud();
@@ -506,9 +506,9 @@ export class TrashWarEngine {
           const t = enemies[0];
           this.street.damage(t.road,95,{team:this.street.player});
           t.hitFlash = 0.25;
-          this._spawnDamageNum(t.x, t.y - 50, '-95 精卫反砸!', '#6edd83', 16);
+          this._spawnDamageNum(t.x, t.y - 50, '-95 精卫反砸', '#6edd83', 16);
         }
-        this._spawnDamageNum(jd.x, jd.y - 20, '+55 T 精卫空投!', '#ff0', 17);
+        this._spawnDamageNum(jd.x, jd.y - 20, '+55 T 退货', '#ff0', 17);
         this._registerGagHit(jd.x, jd.y);
         this._unlockEvidence('blocks_json');
         this._syncHud();
@@ -530,7 +530,7 @@ export class TrashWarEngine {
       this._spawnShockwave(this.javaCoffee.x, this.javaCoffee.y - 20, '#ffd73c', 150);
       this._spawnParticles(this.javaCoffee.x, this.javaCoffee.y - 25, '#ffd73c', 10, 'spark');
       sfx.ok();
-      this._spawnDamageNum(this.javaCoffee.x, this.javaCoffee.y - 60, '☕ 全军回血+85 吓晕敌军!', '#ffd73c', 16);
+      this._spawnDamageNum(this.javaCoffee.x, this.javaCoffee.y - 60, '回血 +85，对面晕了', '#ffd73c', 16);
       this._registerGagHit(this.javaCoffee.x, this.javaCoffee.y - 30);
       if (this.javaCoffee.clicksLeft <= 0) {
         this.javaCoffee = null;
@@ -554,15 +554,15 @@ export class TrashWarEngine {
         sfx.heavy();
         this._spawnShockwave(640, 390, '#ff0', 180);
         this._spawnParticles(640, 370, '#ff0', 20, 'emoji');
-        this.cb.onFloat?.('🚧 海关道闸掰断！全军冲关加速 +120 Token！', 640, 300, '#0f0');
-        this.cb.onDanmaku?.('暴力冲关成功！再也不用搬 9.8MB int[][] 交关税了');
+        this.cb.onFloat?.('海关道闸拆了 +120 T', 640, 300, '#0f0');
+        this.cb.onDanmaku?.('道闸拆了，今天过海关暂时免税');
         this.street.link('customs');
         this._unlockEvidence('jni_customs');
         this._registerGagHit(640, 350);
       } else {
         this.street.stats.actions++;
         sfx.hit(1);
-        this._spawnDamageNum(640, 330, `砸道闸！剩 ${this.customsGate.hp} 下`, '#ff0', 18);
+        this._spawnDamageNum(640, 330, `拆闸 剩 ${this.customsGate.hp} 下`, '#ff0', 18);
       }
       this._syncHud();
       return true;
@@ -581,8 +581,8 @@ export class TrashWarEngine {
       this._spawnShockwave(BASE_R_X, GROUND_Y - 220, '#0ff', 140);
       this._spawnCodeShards(BASE_R_X, GROUND_Y - 220, 5);
       sfx.collect();
-      this.cb.onFloat?.('🤡 撕掉基地 3× 虚标！实测 412 FPS！+90 Token', BASE_R_X - 110, GROUND_Y - 250, '#0ff');
-      this.cb.onDanmaku?.('3× the frame rate 贴纸被当场撕碎，Horizon 全员开始掉帧卡顿！');
+      this.cb.onFloat?.('撕掉 3× 贴纸，实测 412 FPS +90 T', BASE_R_X - 110, GROUND_Y - 250, '#0ff');
+      this.cb.onDanmaku?.('3× 贴纸撕掉了，Horizon 恢复出厂 412 FPS');
       this._unlockEvidence('horizon_412');
       this._registerGagHit(BASE_R_X, GROUND_Y - 220);
       this._syncHud();
@@ -608,7 +608,7 @@ export class TrashWarEngine {
         this._spawnParticles(ux, uy - 30, '#0ff', 14, 'spark');
         this._spawnCodeShards(ux, uy - 30, 4);
         sfx.collect();
-        this._spawnDamageNum(ux, uy - sz - 24, '🤡 撕皮! -120 +80 T', '#0ff', 17);
+        this._spawnDamageNum(ux, uy - sz - 24, '撕贴纸 -120 +80 T', '#0ff', 17);
         this._unlockEvidence('horizon_412');
         this._registerGagHit(ux, uy - 40);
         this._syncHud();
@@ -627,7 +627,7 @@ export class TrashWarEngine {
         sfx.collect();
         this._spawnShockwave(pd.x, GROUND_Y + 6, '#6edd83', 70);
         this._spawnParticles(pd.x, GROUND_Y + 6, '#6edd83', 10, 'spark');
-        this._spawnDamageNum(pd.x, GROUND_Y - 20, `🗑️ 删 ${pd.name} +40 T`, '#6edd83', 15);
+        this._spawnDamageNum(pd.x, GROUND_Y - 20, `删 ${pd.name} +40 T`, '#6edd83', 15);
         this.street.link('json');
         this._unlockEvidence(pd.name === 'blocks.json' ? 'blocks_json' : 'disk_json');
         this._registerGagHit(pd.x, GROUND_Y);
@@ -676,7 +676,7 @@ export class TrashWarEngine {
       : (enemySide === 'garbage' ? BASE_R_X - 90 : BASE_L_X + 90);
     this.vimBombs.push({ side: mySide, x: targetX, y: -60, vy: 660 });
     sfx.superMove();
-    this.cb.onFloat?.('🔌 拔电源强制关机！把 Vim 窗口当砖头砸过去！', targetX, 180, '#0f0');
+    this.cb.onFloat?.('拔电源强退，把 Vim 砸过去了', targetX, 180, '#0f0');
     this.street.link('vim');
     this._unlockEvidence('bad_chunk_gif');
     this._registerGagHit(targetX, 260);
@@ -699,36 +699,36 @@ export class TrashWarEngine {
       case 'delayed_lojban':
         this.delayedSpawns.push({ side: mySide, spec: TRASH_UNITS[2], delay: 4.0 });
         this.delayedSpawns.push({ side: mySide, spec: TRASH_UNITS[2], delay: 4.4 });
-        this.cb.onFloat?.('✉️ 逻辑语纸质信已寄出！4 秒后空降 2 名邮差', 640, 220, '#91c3ff');
+        this.cb.onFloat?.('逻辑语信已寄出，4 秒后到两邮差', 640, 220, '#91c3ff');
         this._unlockEvidence('dir_tree');
         break;
       case 'direct_200':
         this.street.credit(this.street.player,200);
-        this.cb.onFloat?.('直接开口要到 +200 Token！（弹窗骂你不配用 Rust）', 640, 220, '#ff0');
+        this.cb.onFloat?.('直接开口要到 +200 T（不配用 Rust）', 640, 220, '#ff0');
         this._unlockEvidence('dir_tree');
         break;
       case 'readme_rage':
         me.rageTimer = Math.max(me.rageTimer, 4.5);
         enemy.energy = Math.min(100, enemy.energy + 25);
-        this.cb.onFloat?.('🤓 README 拉踩成功！我军狂暴 4.5s（敌怒气+25%）', 640, 220, '#ff6600');
+        this.cb.onFloat?.('README 拉踩生效，狂暴 4.5s（敌怒气 +25%）', 640, 220, '#ff6600');
         this._unlockEvidence('readme_mei');
         break;
       case 'english_250':
         this.street.credit(this.street.player,250);
         me.clownHatTimer = 10.0;
-        this.cb.onFloat?.('🤡 English / English！+250 Token 全员戴小丑帽', 640, 220, '#0ff');
+        this.cb.onFloat?.('English / English，+250 T 全员戴小丑帽', 640, 220, '#0ff');
         this._unlockEvidence('readme_mei');
         break;
       case 'errata_heal':
         me.cds = me.cds.map(() => 0);
         me.hp = Math.min(me.maxHp, me.hp + 200);
-        this.cb.onFloat?.('📊 虚心勘误！清全部兵种 CD + 基地回血 200', 640, 220, '#0f0');
+        this.cb.onFloat?.('老实勘误：清 CD + 基地回血 200', 640, 220, '#0f0');
         this._unlockEvidence('ladder_myth');
         break;
       case 'stubborn_c':
         this.street.credit(this.street.player,300);
         for (const u of this.units) if (u.side === mySide && u.hp>0 && !u.spec.ghost) u.hp = Math.min(u.hp,Math.max(10, Math.round(u.hp * 0.8)));
-        this.cb.onFloat?.('硬吹 C 光速！+300 Token，但我军血量 -20%', 640, 220, '#ff8f75');
+        this.cb.onFloat?.('嘴硬 C 光速：+300 T，我军掉 20% 血', 640, 220, '#ff8f75');
         this._unlockEvidence('ladder_myth');
         break;
       case 'clean_all_json': {
@@ -737,39 +737,39 @@ export class TrashWarEngine {
         this.street.files=[];
         this.street.credit(this.street.player,180 + cnt * 20);
         me.energy = Math.min(100, me.energy + 30);
-        this.cb.onFloat?.(`🧹 清空 C 盘 ${cnt} 坨 JSON！+${180 + cnt * 20} Token +30%怒气`, 640, 220, '#6edd83');
+        this.cb.onFloat?.(`清掉 ${cnt} 份 JSON，+${180 + cnt * 20} T 怒气 +30%`, 640, 220, '#6edd83');
         this._unlockEvidence('blocks_json');
         break;
       }
       case 'dump_enemy_json':
         for (let i = 0; i < 3; i++) this._dropJsonPuddle(enemySide === 'garbage' ? 760 + i * 70 : 340 + i * 70, mySide);
         for (const u of this.units) if (u.side === enemySide) u.slowTimer = Math.max(u.slowTimer, 4.0);
-        this.cb.onFloat?.('💩 给对面塞了 3 坨 worldHeight.json！敌军减速 4s', 640, 220, '#ff9800');
+        this.cb.onFloat?.('往对面塞了 3 份 worldHeight.json，减速 4s', 640, 220, '#ff9800');
         this._unlockEvidence('blocks_json');
         break;
       case 'afk_pit':
         this.street.credit(this.street.player,240);
         this.baseFakeSticker = false;
         for (const u of this.units) u.hasFakeSticker = false;
-        this.cb.onFloat?.('🧱 天坑挂机白嫖 +240 Token + 撕光场上 3× 贴纸！', 640, 220, '#0ff');
+        this.cb.onFloat?.('天坑挂机 +240 T，场上 3× 贴纸已撕光', 640, 220, '#0ff');
         this._unlockEvidence('horizon_412');
         break;
       case 'fake_hype':
         me.speedBoostTimer = Math.max(me.speedBoostTimer, 4.5);
         this.extraHorizonLagTimer = Math.max(this.extraHorizonLagTimer, 7.0);
         this.glitchTimer = 0.5;
-        this.cb.onFloat?.('🤡 强行吹 3×！我军加速，Horizon 小兵卡成 4 FPS PPT！', 640, 220, '#c9a6ff');
+        this.cb.onFloat?.('强行吹 3×：我军加速，Horizon 卡成 4 FPS', 640, 220, '#c9a6ff');
         this._unlockEvidence('horizon_412');
         break;
       case 'free_titan_mini':
         this.street.free(this.street.player,'cpp_titan');
-        this.cb.onFloat?.('🤖 操逼逼桥巨像免费空降！', 640, 220, '#ff0');
+        this.cb.onFloat?.('空降 1 个操逼逼桥巨像', 640, 220, '#ff0');
         this._unlockEvidence('dir_tree');
         break;
       case 'readme_heal':
         this.street.credit(this.street.player,280);
         for (const u of this.units) if (u.side === mySide && u.hp>0) u.hp = Math.min(u.maxHp, u.hp + 120);
-        this.cb.onFloat?.('📂 读我。妈的！+280 Token + 全军回血 120', 640, 220, '#0f0');
+        this.cb.onFloat?.('读我。妈的 +280 T，全军回血 120', 640, 220, '#0f0');
         this._unlockEvidence('dir_tree');
         break;
       case 'mini_meteors':
@@ -779,29 +779,29 @@ export class TrashWarEngine {
             x: (enemySide === 'garbage' ? 680 : 220) + i * 80,
             y: -40 - i * 45,
             vy: 590,
-            label: ['你在生成三小', '空洞!', 'blocks.json'][i % 3],
+            label: ['你在生成三小', '空洞', 'blocks.json'][i % 3],
           });
         }
-        this.cb.onFloat?.('☄️ 嘴硬成功！天降 5 颗逐位一致破洞陨石！', 640, 220, '#ff4433');
+        this.cb.onFloat?.('嘴硬是特性，砸下 5 颗乱码陨石', 640, 220, '#ff4433');
         this._unlockEvidence('bad_chunk_gif');
         break;
       case 'delete_video':
         this.street.credit(this.street.player,260);
         me.hp = Math.min(me.maxHp, me.hp + 250);
-        this.cb.onFloat?.('🎬 连夜删视频保住脸皮！+260 Token + 基地回血 250', 640, 220, '#6edd83');
+        this.cb.onFloat?.('连夜删视频 +260 T，基地回血 250', 640, 220, '#6edd83');
         this._unlockEvidence('bad_chunk_gif');
         break;
       case 'believe_jit':
         me.energy = Math.min(100, me.energy + 45);
         me.rageTimer = Math.max(me.rageTimer, 4.0);
-        this.cb.onFloat?.('☕ 相信 JIT！怒气 +45% + 全军狂暴 4s', 640, 220, '#ffd73c');
+        this.cb.onFloat?.('信 JIT：怒气 +45%，全军狂暴 4s', 640, 220, '#ffd73c');
         this._unlockEvidence('ladder_myth');
         break;
       case 'free_furnace':
         if (me.furnaceLv < 5) me.furnaceLv += 1;
         else this.street.credit(this.street.player,320);
         this.street.lab.check(this.street.player);
-        this.cb.onFloat?.(`🔥 大炼钢土高炉免费升至 Lv.${me.furnaceLv}！`, 640, 220, '#ff9800');
+        this.cb.onFloat?.(`土高炉白升到 Lv.${me.furnaceLv}`, 640, 220, '#ff9800');
         this._unlockEvidence('ladder_myth');
         break;
       default:
@@ -895,8 +895,8 @@ export class TrashWarEngine {
       this._spawnShockwave(startX, startY - 30, spec.border || '#ff0', 130);
       this._spawnCodeShards(startX, startY - 40, 5);
       sfx.bossSpawn(side);
-      this.cb.onFloat?.(`🤡 丑角巨像出场：${spec.name}!!`, side === 'trash' ? 280 : 940, 260, '#ff0');
-      this.cb.onDanmaku?.(side === 'trash' ? '操逼逼桥巨像出来了，看一眼一普朗克时间内直接精尽人亡' : '降临派旷世神作登场，结果走两步就开始掉帧');
+      this.cb.onFloat?.(`巨像进场：${spec.name}`, side === 'trash' ? 280 : 940, 260, '#ff0');
+      this.cb.onDanmaku?.(side === 'trash' ? '操逼逼桥出来了，准备把一个进程敲成两个' : '降临派神作进场，走两步就开始掉帧');
       if (isHuman && spec.id === 'cpp_titan') this._unlockEvidence('dir_tree');
     } else if (isHuman) {
       sfx.click();
@@ -920,8 +920,8 @@ export class TrashWarEngine {
     this.street.lab.check(Number(side==='garbage'));
     sfx.ok();
     this._spawnShockwave(side === 'trash' ? BASE_L_X : BASE_R_X, GROUND_Y - 110, '#ff9800', 130);
-    this.cb.onFloat?.(`🔥 大炼钢土高炉 Lv.${st.furnaceLv}！废铁产速暴涨！`, side === 'trash' ? 220 : 1020, 240, '#ff9800');
-    if (isHuman) this.cb.onDanmaku?.(`大炼钢土高炉升到 Lv.${st.furnaceLv} 了，别他妈浪费 Token 炼废铁了`);
+    this.cb.onFloat?.(`土高炉 Lv.${st.furnaceLv}，主要产品是热`, side === 'trash' ? 220 : 1020, 240, '#ff9800');
+    if (isHuman) this.cb.onDanmaku?.(`高炉升到 Lv.${st.furnaceLv} 了，别他妈浪费 Token 炼废铁了`);
     this._syncHud();
   }
 
@@ -931,7 +931,7 @@ export class TrashWarEngine {
     if (st.energy < 100) {
       if (isHuman) {
         sfx.err();
-        this.cb.onFloat?.('基地怒气未满 100%！', 640, 280, '#f66');
+        this.cb.onFloat?.('怒气还没满 100%', 640, 280, '#f66');
       }
       return;
     }
@@ -943,7 +943,7 @@ export class TrashWarEngine {
 
     if (side === 'trash') {
       this.flashColor = '#ff3322';
-      this.cutin = { title: '💩 你在生成三小！', sub: 'CoreSwap 逐位一致 10-20 倍：熵池堪比不会退出 Vim 拉屎出的文件', color: '#e8231f', timer: 1.6 };
+      this.cutin = { title: '你在生成三小', sub: '逐位一致 10–20 倍：熵池堪比不会退出 Vim 拉出来的文件', color: '#e8231f', timer: 1.6 };
       this.cb.onDanmaku?.('你在生成三小？这生成速度和质量你是怎么绷住并发出来的');
       for (let i = 0; i < 10; i++) {
         this.meteors.push({
@@ -959,14 +959,14 @@ export class TrashWarEngine {
       this.flashColor = '#7b5cff';
       this.glitchTimer = 0.75;
       st.fakeHpTimer = 4.5;
-      this.cutin = { title: '🤡 降临派的旷世神作！', sub: '社媒吹得天花乱坠 · 虚标 9999 FPS（天坑乱斗实测 412.0 FPS）', color: '#7b5cff', timer: 1.6 };
+      this.cutin = { title: '降临派的旷世神作', sub: '宣传 9999 FPS，其余部分因不利于宣传已裁去（实测 412.0）', color: '#7b5cff', timer: 1.6 };
       this.laserFx = { side: 'garbage', timer: 1.0 };
       this.cb.onDanmaku?.('网上的野狗对 Java 的歧视具象化了，仿佛用 Rust 重写一遍就是质的飞跃');
       for (const u of this.units) {
         if (u.side === 'trash' && this.street.damage(u.road,190,{team:1})) {
           u.knockVx = -260;
           u.hitFlash = 0.3;
-          this._spawnDamageNum(u.x, u.y - 50, '-190 虚标光柱!', '#c9a6ff', 17);
+          this._spawnDamageNum(u.x, u.y - 50, '-190 虚标光柱', '#c9a6ff', 17);
         }
       }
       this._damageBase('trash',220,'虚标光柱');
@@ -991,8 +991,8 @@ export class TrashWarEngine {
     this.flashColor = '#ff0';
     this._spawnShockwave(side === 'trash' ? BASE_R_X : BASE_L_X, GROUND_Y - 120, '#ff0', 220);
     this.cutin = {
-      title: '💀 我来证明作者可能认识爱泼斯坦',
-      sub: '爱泼斯坦→安德鲁王子→伊丽莎白二世→裕仁→1941 访日的作者(汪精卫) · 敌攻防减半',
+      title: '我来证明作者可能认识爱泼斯坦',
+      sub: '爱泼斯坦 → 安德鲁 → 伊丽莎白二世 → 裕仁 → 1941 访日的作者 · 敌攻防减半',
       color: '#c99a1e',
       timer: 2.0,
     };
@@ -1022,10 +1022,10 @@ export class TrashWarEngine {
     this.sodiumY = -200;
 
     if (reason === 'knockout') {
-      const wName = winnerSide === 'trash' ? 'CoreSwap (硬盘拉屎派)' : 'Horizon (412 FPS 神作)';
+      const wName = winnerSide === 'trash' ? 'CoreSwap' : 'Horizon';
       this.cutin = {
-        title: `🏆 今日唯一真屎诞生：${wName}！`,
-        sub: '……但 Sodium (1045.8 FPS) 路过顺手补了一炮：赢了也是坨屎！',
+        title: `${wName} 赢了，但没完全赢`,
+        sub: 'Sodium 1045.8 顺手路过补了一炮：跟原版比呢？',
         color: '#ff9800',
         timer: 2.4,
       };
@@ -1037,8 +1037,8 @@ export class TrashWarEngine {
       this.cutin={title:'TRASH VS GARBAGE',sub:'两边同时归零。钠白跑了一趟。',color:'#ffd73c',timer:2.4};
     } else {
       this.cutin = {
-        title: '💥 57s Benchmark 测完：两边全打不过 Sodium！',
-        sub: 'JIT 一发力直接五个高射炮轮流轰杀至渣 · 原版 551.2 / Sodium 1045.8 FPS',
+        title: '57 秒测完：两边全打不过 Sodium',
+        sub: 'JIT 发力拉出五个高射炮 · 原版 551.2 / Sodium 1045.8 FPS',
         color: '#4b864b',
         timer: 2.4,
       };
@@ -1189,7 +1189,7 @@ export class TrashWarEngine {
         for (const u of this.units) if (u.side === enemySide) u.slowTimer = Math.max(u.slowTimer, 3.0);
         this._spawnShockwave(targetBaseX, GROUND_Y - 90, '#ffd73c', 150);
         this._spawnCodeShards(targetBaseX, GROUND_Y - 90, 6);
-        this._spawnDamageNum(targetBaseX, GROUND_Y - 150, '📜 圣旨糊脸 -125!', '#ffd73c', 20);
+        this._spawnDamageNum(targetBaseX, GROUND_Y - 150, '世界高度 -125', '#ffd73c', 20);
         this.shake = 0.28;
         sfx.heavy();
         this.eunuchScrolls.splice(i, 1);
@@ -1226,7 +1226,7 @@ export class TrashWarEngine {
           if(!street.damage(u.road,dmg,dc.hijackedSide?{team:street.player}:null))continue;
           u.knockVx = Math.sign(dc.vx) * 290;
           u.hitFlash = 0.3;
-          this._spawnDamageNum(u.x, u.y - 50, `🏎️ 漂移撞飞 -${dmg}!`, '#fd97ff', 17);
+          this._spawnDamageNum(u.x, u.y - 50, `版本漂移 -${dmg}`, '#fd97ff', 17);
           this._spawnCodeShards(u.x, u.y - 20, 2);
           sfx.hit(1);
         }
@@ -1247,7 +1247,7 @@ export class TrashWarEngine {
       ds.delay -= dt;
       if (ds.delay <= 0) {
         street.free(Number(ds.side==='garbage'),ds.spec.id);
-        this.cb.onFloat?.('✉️ 逻辑语纸质信终于寄到了！免费邮差参战！', ds.side === 'trash' ? 240 : 1020, 300, '#91c3ff');
+        this.cb.onFloat?.('逻辑语信寄到了，邮差进场', ds.side === 'trash' ? 240 : 1020, 300, '#91c3ff');
         this.delayedSpawns.splice(i, 1);
       }
     }
@@ -1296,7 +1296,7 @@ export class TrashWarEngine {
           target.knockVx = (target.side === 'trash' ? -1 : 1) * 140;
           this.jitTurret.beam = { tx: target.x, ty: target.y - target.spec.size * 0.6, timer: 0.45 };
           this._spawnShockwave(target.x, target.y - 30, '#ffd73c', 110);
-          this._spawnDamageNum(target.x, target.y - 75, '☕ JIT 抽耳光 -145!', '#ffd73c', 18);
+          this._spawnDamageNum(target.x, target.y - 75, 'JIT -145', '#ffd73c', 18);
           sfx.heavy();
           const msg = JIT_TAUNTS[Math.floor(Math.random() * JIT_TAUNTS.length)];
           this.cb.onDanmaku?.(msg);
@@ -1350,7 +1350,7 @@ export class TrashWarEngine {
             this._spawnDamageNum(u.x, u.y - 50, '-220 :q!!', '#0f0', 18);
           }
         }
-        this.cb.onFloat?.('💥 :q! Vim 砖头砸死一片！', vb.x, GROUND_Y - 95, '#0f0');
+        this.cb.onFloat?.(':q! Vim 砸中一片', vb.x, GROUND_Y - 95, '#0f0');
         this.vimBombs.splice(i, 1);
       }
     }
@@ -1731,7 +1731,7 @@ export class TrashWarEngine {
       ctx.fillText(this.street.judge.translated?fileAlias[this.street.files.find(f=>f.id===pd.fileId)?.idx]||pd.name:pd.name,0,0);
       ctx.fillStyle = '#d00';
       ctx.font = 'bold 9px "Microsoft YaHei", sans-serif';
-      ctx.fillText('👆 点我删屎 +40', 0, 10);
+      ctx.fillText('点删 +40', 0, 10);
       ctx.restore();
     }
 
@@ -1757,9 +1757,9 @@ export class TrashWarEngine {
       ctx.fillText('blocks.json', 0, -3);
       ctx.fillStyle = '#b71c1c';
       ctx.font = 'bold 10px "Microsoft YaHei", sans-serif';
-      ctx.fillText('点爆反炸! +55', 0, 12);
+      ctx.fillText('点掉反砸 +55', 0, 12);
       ctx.restore();
-      this._drawClickArrow(ctx, jd.x, jd.y - 26, '点爆空投!', t);
+      this._drawClickArrow(ctx, jd.x, jd.y - 26, '点掉退货', t);
     }
 
     // ☕ 爪哇咖啡杯
@@ -1777,9 +1777,9 @@ export class TrashWarEngine {
       ctx.fillRect(-52, 2, 104, 18);
       ctx.fillStyle = '#ffd73c';
       ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
-      ctx.fillText(`爪哇续杯 (${jc.clicksLeft}下)`, 0, 15);
+      ctx.fillText(`爪哇咖啡 (${jc.clicksLeft}下)`, 0, 15);
       ctx.restore();
-      this._drawClickArrow(ctx, jc.x, jc.y - 54, '点我续杯回血!', t);
+      this._drawClickArrow(ctx, jc.x, jc.y - 54, '点三下回血', t);
     }
 
     // 🚧 中线 JNI 海关安检道闸
@@ -1817,9 +1817,9 @@ export class TrashWarEngine {
       ctx.fillText('🏎️', 0, -14);
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
-      ctx.fillText(dc.hijackedSide ? '已改道撞敌军!' : '版本漂🏎移!', 0, -2);
+      ctx.fillText(dc.hijackedSide ? '已改道' : '版本漂🏎移', 0, -2);
       ctx.restore();
-      if (!dc.hijackedSide) this._drawClickArrow(ctx, dc.x, dc.y - 48, '点车头拉手刹!', t);
+      if (!dc.hijackedSide) this._drawClickArrow(ctx, dc.x, dc.y - 48, '点车头改道', t);
     }
 
     // 📜 传话太监圣旨飞弹
@@ -1873,7 +1873,7 @@ export class TrashWarEngine {
       ctx.fillText('VIM :q! :wq', vb.x, vb.y - 6);
       ctx.fillStyle = '#ff0';
       ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
-      ctx.fillText('🔌 拔电源砸死你', vb.x, vb.y + 16);
+      ctx.fillText('拔电源砸过去', vb.x, vb.y + 16);
     }
     if (this.laserFx) {
       ctx.fillStyle = 'rgba(180, 92, 255, 0.45)';
@@ -2004,8 +2004,8 @@ export class TrashWarEngine {
       ctx.textAlign = 'center';
       ctx.fillText(
         this.finishReason === 'knockout'
-          ? '🏆 唯一真屎已诞生，但 Sodium 顺手一炮：赢了也是坨屎'
-          : '五个高射炮轮流轰杀至渣 · 行了别浪费 Token 洗洗睡吧',
+          ? '打赢了隔壁，但 Sodium 顺手补了一炮：赢了也是坨屎'
+          : '五个高射炮轮流清场 · 行了各位别浪费 Token，洗洗睡吧',
         640, 431
       );
     }
@@ -2104,7 +2104,7 @@ export class TrashWarEngine {
     ctx.fillText('☕ Vanilla OpenGL · 551 FPS', 0, -4);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
-    ctx.fillText('JIT 已预热 (丝滑60FPS抽耳光)', 0, 14);
+    ctx.fillText('JIT 已热完（顺手抽耳光）', 0, 14);
     ctx.restore();
   }
 
@@ -2138,7 +2138,7 @@ export class TrashWarEngine {
     if (st.debuffTimer > 0) {
       ctx.fillStyle = '#ff0';
       ctx.font = 'bold 16px SimSun, serif';
-      ctx.fillText('💀 舆论塌房!', 0, -270 + Math.sin(t * 10) * 4);
+      ctx.fillText('舆论塌房', 0, -270 + Math.sin(t * 10) * 4);
     }
     ctx.restore();
   }
@@ -2185,17 +2185,17 @@ export class TrashWarEngine {
       ctx.fillText('✨ 3× FRAME RATE', 0, -4);
       ctx.fillStyle = '#d00';
       ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
-      ctx.fillText('👆 点我撕掉虚标!', 0, 16);
+      ctx.fillText('点一下撕掉', 0, 16);
       ctx.restore();
     }
 
     if (st.debuffTimer > 0) {
       ctx.fillStyle = '#ff0';
       ctx.font = 'bold 16px SimSun, serif';
-      ctx.fillText('💀 舆论塌房!', 0, -278 + Math.sin(t * 10) * 4);
+      ctx.fillText('舆论塌房', 0, -278 + Math.sin(t * 10) * 4);
     }
     ctx.restore();
-    if (this.baseFakeSticker) this._drawClickArrow(ctx, BASE_R_X, GROUND_Y - 262, '点撕 3× 虚标!', t);
+    if (this.baseFakeSticker) this._drawClickArrow(ctx, BASE_R_X, GROUND_Y - 262, '撕掉 3×', t);
   }
 
   _drawUnit(ctx, u, t) {
@@ -2257,7 +2257,7 @@ export class TrashWarEngine {
       ctx.fillStyle = '#0ff';
       ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('😵 社死/眩晕', 0, -drawSz - 24);
+      ctx.fillText('卡住了', 0, -drawSz - 24);
     } else if (this.customsGate && Math.abs(u.x - 640) < 46) {
       ctx.fillStyle = '#ff0';
       ctx.font = 'bold 10px Consolas, monospace';
@@ -2299,12 +2299,12 @@ export class TrashWarEngine {
       ctx.fillText('✨ 3× FPS', 0, -2);
       ctx.fillStyle = '#d00';
       ctx.font = 'bold 9px "Microsoft YaHei", sans-serif';
-      ctx.fillText('点我撕皮!', 0, 10);
+      ctx.fillText('点一下撕掉', 0, 10);
       ctx.restore();
     }
 
     ctx.restore();
-    if (u.hasFakeSticker) this._drawClickArrow(ctx, ux, uy - drawSz - 24, '点撕 3× 贴纸!', t);
+    if (u.hasFakeSticker) this._drawClickArrow(ctx, ux, uy - drawSz - 24, '撕掉 3×', t);
   }
 
   _drawBgBenchmark(ctx) {
