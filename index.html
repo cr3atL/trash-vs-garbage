@@ -2,10 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>TRASH vs GARBAGE：垃圾大战争 — 别他妈重写了</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261214f" />
+  <link rel="stylesheet" href="stage.css">
 </head>
 <body>
   <div id="stage" class="full-stage">
@@ -20,7 +21,7 @@
       <div id="watermark" class="watermark">未注册版 无损音频 5.5 UNREGISTERED</div>
 
       <!-- 顶部跑马灯 -->
-      <div id="marquee-bar">
+      <div id="marquee-bar" tabindex="0" aria-label="顶部公告，聚焦暂停">
         <div id="marquee-track">
           温馨提示：相信换个语言就能带来质的飞跃纯粹是封建迷信跳大神只能说 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
           【大炼钢战报】公园 2026 年狗屁通 6 与无损音频 5.5 释放，当个创世神社区爆发编程史上比较少有的丑角表演 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -52,7 +53,9 @@
       <!-- ==================== 1. 标题页 ==================== -->
       <section id="screen-title" class="screen">
         <div class="hud-right-tools" style="top:38px;">
-          <button class="win98-btn js-open-codex">读我。妈的 (<span class="js-codex-cnt">4</span>/38)</button>
+          <button class="win98-btn js-fullscreen-btn">⛶ 全屏</button>
+          <button class="win98-btn js-open-guide">📖 读我。妈的</button>
+          <button class="win98-btn js-open-codex">💩 屎山实锤 (<span class="js-ev-cnt">0</span>/8)</button>
           <button class="win98-btn js-sound-btn">声音:开</button>
         </div>
         <div class="title-center">
@@ -61,7 +64,7 @@
             <span class="arcade-vs">⚡VS⚡</span>
             <span class="arcade-blue">GARBAGE</span>
           </div>
-          <h1 class="main-title">别他妈重写了</h1>
+          <h1 class="main-title"><button id="chooseSide" aria-label="别他妈重写了，选边开战">别他妈重写了</button></h1>
           <div class="sub-title">评价 Core Swap 和 Horizon 两款屎</div>
           <div class="title-links-row">
             公园 2026 ·
@@ -71,6 +74,12 @@
           </div>
 
           <button id="btn-war-trash-big" class="start-prompt">▶ 点击开始这场两款屎的别样大战</button>
+          <div class="entry-row">
+            <button class="win98-btn" id="btn-decks">组卡</button>
+            <button class="win98-btn" id="btn-campaign">原文战役</button>
+            <button class="win98-btn" id="btn-modes">更多模式</button>
+            <button class="win98-btn" id="btn-tutorial">入职教学</button>
+          </div>
 
           <div class="title-mode-panel">
             <div class="mode-group">
@@ -83,10 +92,15 @@
             </div>
             <div class="mode-group">
               <div class="mode-title">📖 附赠：原文逐段拷打</div>
-              <button class="win98-btn" id="btn-start-campaign">公园 2026 全 9 关（含六度分隔/海关）</button>
+              <div class="issueShelf"><button class="win98-btn" id="cases">档案馆 (<span id="total"></span>)</button>
+              <button class="win98-btn" id="read">战报合订本</button>
+              <button class="win98-btn" id="newspaper">小报 (24)</button></div>
             </div>
           </div>
         </div>
+        <div class="extras"><button class="win98-btn sm" id="album">烂图鉴</button>
+            <button class="win98-btn sm" id="credit">素材出处</button><label><input type="checkbox" id="hard"> 困难　让对面也看看源码</label></div>
+          <div id="target" hidden></div>
         <div class="ver-text">版本号 v26.3 final final2 逐位一致版 · 全局 Token: <span class="js-token-val">8000</span></div>
         <a class="credit-link" href="https://cubk.cn/articles/stop-rewriting-minecraft-stuff-with-llm" target="_blank" rel="noopener">由 浙江碳铼砹科技有限公司 开发</a>
       </section>
@@ -106,9 +120,9 @@
           </div>
 
           <div class="timer-box">
-            <div class="timer-label" id="w-timer-label">天坑乱斗</div>
+            <div class="timer-label" id="w-timer-label">天坑乱斗 · 3s/帧</div>
             <div class="timer-val" id="w-timer">57</div>
-            <div class="timer-unit">秒</div>
+            <div class="timer-unit">Benchmark 剩秒</div>
           </div>
 
           <div class="hp-side right">
@@ -125,11 +139,11 @@
         <!-- 左上角：战场 Token 钱包 + 场地切换 -->
         <div class="hud-left-meta" style="top:122px;">
           <div class="coin-row">
-            <span class="coin-icon">🪙</span>
+            <span class="coin-icon" aria-label="Token">T</span>
             <span class="coin-val" id="w-token">350</span>
             <span class="vip-badge">周限0</span>
           </div>
-          <div class="compiler-warn">warning: unused variable: `JIT`</div>
+          <div id="channelLine" class="compiler-warn">warning: unused variable: `JIT`</div>
           <div class="stage-switcher">
             战场：
             <button class="win98-btn sm stage-btn active" data-stage="pit">天坑乱斗</button>
@@ -140,10 +154,49 @@
 
         <!-- 右上角工具栏 -->
         <div class="hud-right-tools" style="top:122px;">
-          <button class="win98-btn js-open-codex">图鉴(<span class="js-codex-cnt">4</span>/38)</button>
+          <button class="win98-btn js-fullscreen-btn">⛶ 全屏</button>
+          <button class="win98-btn js-open-guide">📖 读我。妈的</button>
+          <button class="win98-btn js-open-codex">💩 屎山实锤(<span class="js-ev-cnt">0</span>/8)</button>
           <button class="win98-btn js-sound-btn">声音:开</button>
           <button class="win98-btn" id="btn-war-sleep">洗洗睡吧</button>
           <button class="win98-btn js-back-title">返回标题</button>
+        </div>
+
+        <!-- 顶部小剧场字幕条（一眼看懂文章在骂啥） -->
+        <div id="war-act-bar" class="war-act-bar">
+          <span class="war-act-badge" id="war-act-badge">第 1 幕 · 社媒吹牛期 (0s–15s)</span>
+          <span class="war-act-text" id="war-act-text">公园 2026：CoreSwap 吹 20 倍速，Horizon 吹 3× 帧率（实测第 1 秒就被原版按着打）</span>
+        </div>
+
+        <!-- 实时原文 57s 三方 FPS 对比条 -->
+        <div id="live-fps-bar" class="live-fps-bar">
+          <span>📊 天坑第 <strong id="live-sec">0</strong>s 实测：</span>
+          <span class="lf-h">Horizon <strong id="lf-horizon">368</strong> FPS</span>
+          <span class="lf-sep">vs</span>
+          <span class="lf-v">原版 OpenGL <strong id="lf-vanilla">478</strong> FPS</span>
+          <span class="lf-sep">vs</span>
+          <span class="lf-s">Sodium <strong id="lf-sodium">1103</strong> FPS</span>
+        </div>
+
+        <!-- 突发事件 2.6 秒预警引导条（提前预告，绝不突兀！） -->
+        <div id="event-warning-bar" class="event-warning-bar" hidden>
+          <div class="ev-warn-top">
+            <span id="ev-warn-title">🚧 突发事件预警</span>
+            <span id="ev-warn-sec">2.5s</span>
+          </div>
+          <div class="ev-warn-hint" id="ev-warn-hint">准备狂点机关！</div>
+          <div class="ev-warn-track"><div class="ev-warn-fill" id="ev-warn-fill"></div></div>
+        </div>
+
+        <!-- 街机破梗连击徽章 -->
+        <div id="combo-badge" class="combo-badge" hidden>🔥 2× 破梗连击!</div>
+
+        <!-- 扒出实锤原图快报卡（不挡操作，点它看大图） -->
+        <div id="evidence-toast" class="evidence-toast" hidden></div>
+
+        <!-- C 盘爆满警告条 -->
+        <div id="disk-full-warn" class="disk-full-warn" hidden>
+          JSON ≥ 4 · 下单冷却 +25%
         </div>
 
         <!-- 浮动文字层 -->
@@ -153,6 +206,34 @@
         <div id="popup-ad-layer"></div>
 
         <!-- 底部暴兵指挥台（模仿《猫咪大战争》+ Win98 山寨风） -->
+        <div id="danmaku" aria-hidden="true"></div>
+        <div id="log" aria-live="polite"></div>
+        <div id="judge" aria-label="cubk 绷不住值"><b id="expression"></b><div><div id="meter"><i></i><i></i></div><span id="feeling"></span></div></div>
+        <div id="mission"></div><div id="station"></div>
+        <div id="battle-tools">
+          <button id="moreMode" class="win98-btn" hidden></button>
+          <button id="chatBtn" class="win98-btn">T 聊天</button>
+          <button id="recycle" class="win98-btn" title="点这里再点己方单位，或把它拖到这里">回收</button>
+          <button id="targetSkill" class="win98-btn" title="指定逐位一致的落点" hidden>瞄准 E</button>
+          <button id="cancelAim" class="win98-btn" hidden>取消</button>
+        </div>
+        <div id="urgent">
+          <button class="win98-btn" id="skipLesson" hidden>跳过教学</button>
+          <button class="win98-btn" id="closeGit" hidden>关闭 GitHub</button>
+          <button class="win98-btn" id="focusDraft" hidden></button>
+        </div>
+        <div id="review" hidden></div>
+        <div id="editor" hidden><b>blog.md</b><span></span><button id="publishButton" title="切换我方攻击目标">发布</button></div>
+        <form id="chat" hidden autocomplete="off"><div id="history"></div><div><input id="message" aria-label="本地聊天" maxlength="90" placeholder="本地聊天"><button type="submit">发送</button><button type="button" id="hideChat">收起</button></div></form><div id="wire" hidden></div>
+        <aside id="junk" hidden><header><b id="junkTitle"></b><button id="decline" title="关闭，赔 25 T" aria-label="关闭广告，领取 25 T">×</button></header><p id="junkText"></p><button id="accept"></button></aside>
+        <div id="fieldNote" role="status"></div>
+        <div id="network"><button id="wall">背景·自动</button><button id="density">弹幕疯</button><button id="pause">暂停</button><button id="openFiles">战报</button></div>
+        <div id="dispatcher">
+          <button id="moving">免费叫车</button><button id="turbo">免费提速</button><button id="cross">× 封路</button>
+          <button id="dispatch">G 放车</button><button id="print">P 打印</button><button id="special">M</button>
+          <button id="skill0"></button><button id="skill1"></button><button id="skill2"></button>
+          <span id="supply"></span>
+        </div>
         <div class="war-command-bar">
           <div class="war-skill-col">
             <button class="win98-btn war-skill-btn" id="btn-upgrade-furnace">
@@ -164,7 +245,7 @@
               <small id="super-en-txt">怒气 30% / 100%</small>
             </button>
             <button class="win98-btn war-skill-btn sixdeg-btn" id="btn-cast-sixdeg">
-              <div>💀 [R] 证明作者认识爱泼斯坦</div>
+              <div title="证明作者认识爱泼斯坦">💀 [R] 六度分隔</div>
               <small id="sixdeg-txt">限 1 次 · 六度分隔链到汪精卫</small>
             </button>
           </div>
@@ -172,10 +253,10 @@
           <div class="unit-deck" id="unit-deck"></div>
 
           <div class="war-right-mini">
-            <div id="cs-widget" class="cs-widget" title="点击咨询传话太监">
+            <div tabindex="0" role="button" id="cs-widget" class="cs-widget ready" title="点击或按 F 键：免费雇传话太监甩 worldHeight.json 圣旨砸对面基地！">
               <div class="cs-bubble" id="cs-bubble" hidden>已为您序列化成 JSON，请到硬盘查收。</div>
               <div class="cs-avatar"><img src="assets/sprites/eunuch.svg" alt="传话太监" style="width:46px;height:46px;display:block;" /><span class="cs-dot"></span></div>
-              <div class="cs-label">在线客服</div>
+              <div class="cs-label" id="cs-label">🙇 传话[F]</div>
             </div>
             <div class="boss-countdown">距离五个高射炮轰杀 <span id="boss-sec">57</span>s</div>
           </div>
@@ -183,22 +264,7 @@
       </section>
 
       <!-- ==================== 3. 剧情闯关界面 ==================== -->
-      <section id="screen-campaign" class="screen">
-        <div class="hud-left-meta" style="top:34px;">
-          <div class="coin-row">
-            <span class="coin-icon">🪙</span>
-            <span class="coin-val js-token-val">8000</span>
-            <span class="vip-badge">周限0</span>
-          </div>
-          <div class="compiler-warn">warning: unused variable: `PGO`</div>
-        </div>
-        <div class="hud-right-tools" style="top:40px;">
-          <button class="win98-btn js-open-codex">图鉴 (<span class="js-codex-cnt">4</span>/38)</button>
-          <button class="win98-btn js-sound-btn">声音:开</button>
-          <button class="win98-btn js-back-title">返回标题</button>
-        </div>
-        <div id="campaign-mount"></div>
-      </section>
+
 
       <!-- ==================== 4. 结算页 ==================== -->
       <section id="screen-result" class="screen">
@@ -221,27 +287,60 @@
               </div>
               <p class="result-quote">「行了各位别浪费 Token 了，洗洗睡吧，用另一种语言重写 Minecraft 的任何东西都无法带来质的飞跃。」</p>
               <div class="result-stats">
-                <div><span>剩余全局 Token</span><strong class="neon-green" id="res-token">8000</strong></div>
-                <div><span>蓝字图鉴</span><strong class="neon-yellow" id="res-links">4 / 38</strong></div>
+                <div><span>屎山实锤</span><strong class="neon-green" id="res-ev">0 / 8</strong></div>
+                <div><span>蓝字黑话</span><strong class="neon-yellow" id="res-links">4 / 38</strong></div>
                 <div><span>综合评级</span><strong class="arcade-red-sm" id="res-rank">S · 未浪费 Token</strong></div>
               </div>
             </div>
           </div>
+          <div id="headlines" hidden></div>
           <div class="result-btns">
-            <button class="win98-btn" id="btn-rematch">再来一局大战争</button>
-            <button class="win98-btn js-open-codex">查看图鉴「读我。妈的」</button>
-            <button class="win98-btn js-back-title">洗洗睡吧 (返回标题)</button>
+            <button class="win98-btn" id="campaignNext" hidden>下一关</button><button class="win98-btn" id="campaignList" hidden>选关</button><button class="win98-btn" id="thisIssue">本局战报</button>
+            <button class="win98-btn" id="btn-rematch">再来一局</button>
+            <button class="win98-btn" id="switchSide">换一边</button>
+            <button class="win98-btn" id="hardAgain">挑战困难</button>
+            <button class="win98-btn js-open-codex">💩 屎山实锤簿</button>
+            <button class="win98-btn js-open-guide">📖 读我。妈的</button>
+            <button class="win98-btn js-back-title">返回标题</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 弹窗：读我。妈的（38 蓝字图鉴） ==================== -->
+      <!-- ==================== 弹窗：读我。妈的（新手背景与玩法引导） ==================== -->
+      <div id="guide-modal" class="guide-modal" hidden>
+        <div class="guide-window">
+          <div class="guide-win-head">
+            <span>📖 读我。妈的（README.md）— 没看过原文先看这个！</span>
+            <button class="win98-btn sm" id="guide-close">×</button>
+          </div>
+          <div class="guide-tabs" id="guide-tabs"></div>
+          <div class="guide-content" id="guide-content"></div>
+          <div class="guide-foot">
+            <label class="guide-check">
+              <input type="checkbox" id="guide-no-auto" />
+              关闭两边的首次操作提示
+            </label>
+            <div class="guide-nav-btns">
+              <button class="win98-btn" id="guide-prev">← 上一页</button>
+              <button class="win98-btn" id="guide-next">下一页 →</button>
+              <button class="win98-btn guide-go-btn" id="guide-go">看懂了，开炼！▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 弹窗：屎山实锤簿（8 大原图实锤 + 38 蓝字黑话） ==================== -->
       <div id="codex-modal" class="codex-modal" hidden>
         <div class="codex-header">
-          <div class="codex-title">读 我 。 妈 的</div>
-          <div class="codex-sub">原文 38 个指鹿为马蓝字超链接图鉴 · 点击卡片跳转原词条 · 点空白处或按 ESC 关闭</div>
+          <div class="codex-title">💩 屎 山 实 锤 簿 <small>WgDiag · 外挂诊断👨‍⚕️</small></div>
+          <div class="codex-sub">收集原文 8 大实锤原图/GIF 与 38 个指鹿为马蓝字词条 · 点卡片看大图解析 · 点空白处或按 ESC 关闭</div>
+          <div class="codex-tab-row">
+            <button class="win98-btn codex-tab active" data-tab="evidence">📸 8 大原文实锤 (<span class="js-ev-cnt">0</span>/8)</button>
+            <button class="win98-btn codex-tab" data-tab="links">🔗 38 个指鹿为马蓝字 (<span class="js-codex-cnt">4</span>/38)</button>
+          </div>
         </div>
-        <div class="codex-grid" id="codex-grid"></div>
+        <div class="evidence-grid" id="evidence-grid"></div>
+        <div class="codex-grid" id="codex-grid" hidden></div>
       </div>
 
       <!-- ==================== 弹窗：蓝字百科气泡 ==================== -->
@@ -257,6 +356,21 @@
     </div>
   </div>
 
-  <script type="module" src="src/app.js"></script>
+  <!-- 移动端竖屏提示遮罩（放在 #wrap 外避免 transform 干扰 fixed） -->
+  <div id="rotate-overlay" class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱↻</div>
+      <div class="rotate-title">请把手机横过来玩！</div>
+      <div class="rotate-sub">竖屏玩不了一普朗克时间，把屏幕转成横屏才能看清两坨屎互殴与 57s Benchmark 折线图。</div>
+      <button class="win98-btn" id="btn-dismiss-rotate" style="margin-top:14px;">我头铁，非要竖屏凑合看</button>
+    </div>
+  </div>
+
+  <span id="visits" hidden></span><canvas id="memepic" width="1280" height="720" hidden></canvas><span id="mark" hidden></span>
+  <dialog id="popup" aria-labelledby="popTitle"><div class="popHead"><span id="popTitle"></span><button id="close" aria-label="关闭窗口">× 返回</button></div><div id="inside"></div></dialog>
+<span id="saveState" hidden>浏览器没让存档，进度只留到关页。</span>
+<audio id="printer" preload="none" src="snd/print.mp3"></audio>
+
+  <script type="module" src="src/app.js?v=20261214f"></script>
 </body>
 </html>

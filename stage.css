@@ -1,0 +1,227 @@
+/* Keep the original 720-line stage. The middle column shares the two clocks. */
+.entry-row{display:flex;gap:9px;margin-top:12px}
+.entry-row button{min-width:115px}
+#screen-war{touch-action:none}
+#screen-war .hp-side{flex:1;min-width:0}
+#screen-war .timer-box{width:282px;height:90px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:1px 12px 44px}
+.timer-box .timer-val{grid-row:1/3;grid-column:2}
+.timer-box .timer-label,.timer-box .timer-unit{text-align:left;font:15px/1 Pixel,var(--font)}
+#judge{position:absolute;left:50%;transform:translateX(-50%);top:76px;width:262px;height:42px;display:flex;align-items:center;gap:8px;z-index:7}
+#judge b{font:21px/36px Pixel,var(--num);width:60px;height:36px;background:#fff7be;color:#211905;text-align:center;white-space:nowrap}
+#judge>div{flex:1;min-width:0}
+#meter{display:flex;background:#333;height:13px;border:1px solid #ddd}
+#meter i{background:#ff4c39}
+#meter i+i{background:#4181ff;margin-left:auto}
+#feeling{display:block;margin-top:3px;font:14px/1.15 Pixel,var(--font);color:#ffed56;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#screen-war .hud-right-tools button{padding:5px 6px}
+#battle-tools,#urgent{position:absolute;display:flex;gap:4px;z-index:23;top:158px;right:282px}
+#battle-tools button,#urgent button{font:bold 14px/1.25 var(--song);padding:3px 7px}
+#urgent{top:260px;right:auto;left:50%;transform:translateX(-50%)}
+#urgent button,#cancelAim,#moreMode,#recycle.receiving{background:#ffe842;color:#790000}
+#recycle.receiving{outline:4px solid lime}
+#screen-war #mission,#station{position:absolute;z-index:12;top:217px;left:50%;transform:translateX(-50%);font:17px/1.2 Pixel,var(--font);padding:3px 10px;background:#10101aeb;color:#ffef87;pointer-events:none;white-space:nowrap}
+#screen-war #mission:empty{display:none}
+#station{top:302px;font-size:15px;color:#f7f5f0;border-bottom:3px solid #bbb;background:#10101ada}
+#station[data-team="0"]{border-color:#ff5b45}
+#station[data-team="1"]{border-color:#74abff}
+#station::after{position:absolute;content:'';height:3px;background:#ffec58;top:0;left:0;width:var(--cap)}
+#screen-war:has(#ev-warn-title):has(.event-warning-bar:not([hidden])) #mission{top:245px}
+#screen-war .unit-icon,.folder span,.pickSide button{position:relative}
+.unit-icon i,.folder i{position:absolute;font-style:normal;font-size:21px;right:15%;bottom:0}
+.unit-card.teach{outline:4px solid #ffec37;background:#fff7a1}
+.unit-card.teach::after,.unit-card.locked::after{content:'▼';position:absolute;top:-17px;font:bold 24px/1 var(--num);color:#ffed32;text-shadow:2px 2px #000;left:45%}
+.unit-card.locked::after{content:'ERROR';font-size:16px;color:#fff;background:#a30000;left:10%;top:26px;width:80%}
+#screen-war .unit-card.disabled{opacity:.78}
+#screen-war .unit-cd-mask{bottom:28px;font-size:24px;color:#ffff44;text-shadow:2px 2px #111}
+#screen-war .unit-cost{font-size:15px}
+#screen-war #disk-full-warn{top:224px;left:18px;transform:none;font:14px Pixel,var(--font);padding:3px 7px;animation:none}
+#screen-war .evidence-toast{top:194px;width:262px;padding:4px;border-width:2px}
+#screen-war:has(#junk:not([hidden])) .evidence-toast{display:none}
+#screen-war .rogue-popup,#screen-war .vim-popup{top:191px!important;left:16px!important;width:323px;max-height:176px;overflow:auto}
+#screen-war .rogue-popup button{white-space:normal}
+#screen-war .rogue-body{font-size:13px;padding:4px}
+#screen-war .vim-popup{max-height:208px}
+#screen-war:has(.rogue-popup,.vim-popup) #log{visibility:hidden}
+#screen-war #log{top:auto;bottom:342px;font:16px/1.2 Pixel,var(--font);max-width:346px;transition:opacity .5s}
+#log div{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log.faded{opacity:.17}
+:is(#log,#history) .green{color:#65ff86}
+:is(#log,#history) .red{color:#ff706a}
+#history .yellow{color:#ffeb41}
+#history .aqua{color:#4fe8f4}
+#chat{position:absolute;z-index:41;left:18px;bottom:224px;width:min(630px,78%);background:#050508ef;color:#fff;padding:9px;font:19px/1.35 Pixel,var(--font);touch-action:pan-y}
+#chat #history{max-height:224px;overflow:auto;overflow-wrap:anywhere;margin-bottom:6px}
+#chat>div:last-child{display:flex;gap:4px}
+#chat input{font:inherit;color:white;flex:1;min-width:0;border:1px solid #eee;background:#222;padding:5px}
+#chat button{font:inherit;padding:0 12px}
+#review{display:flex;align-items:center;position:absolute;left:50%;top:185px;transform:translateX(-50%);z-index:42;background:#fff9d9;color:#171717;padding:8px;border:3px double #181818;box-shadow:5px 5px #0008;width:610px;font:18px/1.25 Pixel,var(--font);gap:14px;pointer-events:none}
+#review img{width:190px;height:118px;object-fit:cover}
+#review span,#review b,#review small{display:block}
+#review b{font-size:26px;margin:4px 0;color:#981508}
+#editor{position:absolute;top:302px;left:50%;transform:translateX(-50%);z-index:19;background:#ddd;border:3px outset #fff;color:#141414;padding:4px;width:158px;font:bold 16px var(--num)}
+#editor span{float:right;color:#a10000}
+#editor button{display:block;width:100%;border:2px outset #fff;cursor:pointer;background:linear-gradient(90deg,#ffdd46 var(--life),#aaa var(--life));font:bold 18px var(--font);margin-top:3px}
+#screen-war.spectating :is(.unit-card,.cs-widget){pointer-events:none;opacity:.6}
+#screen-war.spectating .cs-widget{visibility:hidden}
+#popup.installer{width:min(820px,96vw);background:#c8c8c8;border:3px outset #eee;padding:3px}
+#popup.installer .popHead{background:linear-gradient(90deg,#02077b,#126aca);color:white;padding:5px 8px;font:18px/1 Pixel,var(--font);z-index:3}
+#popup.installer #inside{background:#cdcdcd;padding:12px}
+#popup.installer #inside button{white-space:normal;min-width:0;overflow-wrap:anywhere;font-family:var(--font);padding:7px}
+#popup.installer button[aria-pressed=true]{background:#080980;color:white}
+.pickSide,.upgradeGrid,.chapters,.folder,.slots,.proofs{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pickSide button,.upgradeGrid button,.chapters button,.folder button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+#popup .pickSide button{background:#faebdf;border-top:5px solid #df321b}
+#popup .pickSide button+button{background:#e4efff;border-top-color:#2a62d9}
+.pickSide img{height:78px;align-self:center}
+.pickSide b,.upgradeGrid b{font:700 20px/1.2 var(--font)}
+.pickSide span,.upgradeGrid span,.chapters span{font:16px/1.4 Pixel,var(--font)}
+#popup .pickSide button:hover,#popup .chapters button:not(:disabled):hover,#popup .upgradeGrid button:hover{background:#fff8a8}
+.upgradeGrid,.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+#popup .upgradeGrid button,#popup .chapters button{padding:14px!important;background:#fffef7}
+#popup .upgradeGrid .cursed{background:#ffdfd8}
+#popup .upgradeGrid .cursed small{color:#a21100}
+#popup .upgradeGrid button{min-height:156px}
+.chapters em{margin-top:auto;color:#805103;font-style:normal}
+#popup .chapters button:disabled{background:#bababa;color:#494949}
+.folder,.slots{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:white;border:2px inset #fff;padding:4px}
+.folder{overflow:auto;max-height:min(44svh,360px)}
+.folder span{width:60px;height:38px}
+.folder i{font-size:17px;right:0}
+.folder img{height:38px}
+#popup #inside .folder button{align-items:center;text-align:center;gap:2px;background:white;border:1px solid transparent;box-shadow:none;font:13px/1.15 var(--font);padding:4px}
+#popup #inside .folder button[aria-pressed=true]{color:white;background:#000180}
+#popup #inside .folder button[aria-pressed=true] small{color:#ffff88}
+#popup #inside .folder button:hover{border-color:#020773}
+.folder button.locked{filter:grayscale(1);opacity:.7}
+.disk-tabs,.toolset{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px}
+.inspect,.installed{padding:5px;font:16px/1.4 Pixel,var(--font)}
+.inspect{background:#fffbd8}
+.installed{display:flex;justify-content:space-between;align-items:center}
+#popup .slots{background:#bfbfbf}
+.proofs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proofs img{width:100%;max-height:140px;object-fit:contain}
+#popup .proofs a{font:14px var(--font)}
+#screen-war .win98-btn:focus-visible,.unit-card:focus-visible,#cs-widget:focus-visible{outline:3px dashed yellow}
+@media(max-height:490px){
+  #popup.installer #inside{padding:7px}
+  #popup .chapters button{padding:7px!important;gap:2px}
+  #popup .folder{max-height:34svh}
+  #popup .inspect,#popup .installed{font-size:14px;padding:2px}
+  #popup.installer #inside .row{padding-top:6px}
+  .popHead{padding-top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  #wrap *{animation:none!important;transition:none!important}
+  #marquee-track{transform:none!important}
+  #danmaku .still{left:3%;max-width:94%;overflow:hidden}
+}
+
+#screen-war .war-command-bar{bottom:4px;height:166px}
+#screen-war #dispatcher{bottom:170px;padding:2px 6px}
+#screen-war #dispatcher button{min-height:35px;font-size:15px}
+#screen-war .unit-desc{font-size:11px}
+#screen-war #wire{top:328px}
+#screen-war:has(#junk:not([hidden])) #wire{top:352px}
+#screen-war #danmaku{height:83px}
+#screen-war #log{max-width:385px}
+@media (max-height:490px){
+ #popup.installer #inside{padding:6px}
+ #popup.deckEditor{max-height:98svh}
+ #popup .folder{max-height:calc(98svh - 225px);min-height:70px}
+ #popup.installer #inside .disk-tabs button,#popup.installer #inside .slots button,#popup.installer #inside .installed button{padding:4px 7px}
+ #popup.installer #inside .row{padding-bottom:0}
+ #popup .disk-tabs{margin-bottom:3px}
+ #popup .inspect,#popup .installed{line-height:1.2}
+ #screen-title .win98-btn{font-size:18px;min-height:42px}
+ #screen-title .entry-row button{min-width:140px}
+ #screen-title .title-mode-panel{margin-top:9px}
+ #screen-title .mode-group .win98-btn{font-size:16px}
+ #screen-war .unit-desc{display:none}
+ #screen-war .unit-name{font-size:16px}
+ #screen-war .unit-cost{font-size:20px}
+ #screen-war .unit-sprite{max-height:58px;width:60px;height:58px}
+ #screen-war .unit-icon{height:58px}
+ #screen-war #dispatcher button{font-size:18px}
+ #network button,#battle-tools button,#urgent button{font-size:17px;padding:6px 8px}
+ #screen-war .hud-right-tools button{font-size:15px}
+ #network,#battle-tools{top:161px}
+ #battle-tools{right:352px}
+ #screen-war #log{font-size:19px}
+ #screen-war #fieldNote{font-size:19px}
+ #screen-war .hud-left-meta .stage-btn{font-size:16px}
+ #screen-war #junk #decline{padding:5px 9px;font-size:18px}
+ #screen-war #junk #accept{font-size:17px;padding:6px 8px}
+ #screen-war #junk{font-size:18px;width:272px}
+ #screen-war #station{font-size:18px}
+ .result-panel .win98-btn{min-height:42px}
+}
+@media(max-height:490px) and (max-aspect-ratio:2/1){
+ #screen-war .hud-right-tools button{font-size:13px}
+ #network button,#battle-tools button,#urgent button{font-size:15px}
+ #battle-tools{right:308px}
+ #screen-war #dispatcher button{font-size:15px}
+}
+#chooseSide{all:unset;cursor:pointer}
+#chooseSide:focus-visible{outline:3px dashed #ffed30}
+#screen-war:has(#cancelAim:not([hidden])) #targetSkill,#screen-war:has(#cancelAim:not([hidden])) #recycle:not(.receiving){display:none}
+#screen-war:has(#review:not([hidden])) :is(#urgent,#editor,#station,#mission,#fieldNote){visibility:hidden}
+#screen-war #station{top:285px}
+#screen-war #editor{top:277px;padding:3px;width:182px}
+#screen-war #editor button{display:inline-block;width:100%;margin-top:2px}
+#screen-war:has(#editor:not([hidden])) #urgent{top:252px}
+#screen-war .rogue-popup,#screen-war .vim-popup{touch-action:pan-y}
+#screen-war .unit-card.teach{box-shadow:0 0 12px #ffe500 inset}
+#bg-canvas.stage-clip{background:center/100% 100% no-repeat url('images/QQ20261127-213637.gif')}
+#screen-war .coin-icon{font:bold 20px/24px var(--num);background:#ffde52;color:#774600;border:2px solid #a46114;outline:2px solid #ffe999;width:28px;height:28px;text-align:center;box-shadow:inset 1px 1px #fff}
+#wrap.reading #danmaku span{animation-play-state:paused}
+#screen-war #wire{max-width:380px}
+#screen-war .compiler-warn{max-width:218px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#screen-war .unit-cd-mask{overflow:hidden}
+@media(max-height:490px){
+  .result-panel{width:1190px;padding:14px 18px}
+  .result-panel .result-title{font-size:33px}
+  .result-panel .win98-btn{font-size:18px;min-height:50px}
+  .result-panel .result-quote,.result-panel .chart-head{font-size:18px;line-height:1.3}
+  .result-panel .result-stats,.result-panel .chart-legend{font-size:16px}
+  .result-panel .result-stats>div{white-space:normal}
+  .result-panel .meme-wrap{width:244px}
+  #screen-war .war-skill-btn{font-size:16px}
+  #screen-war .war-skill-btn small{font-size:12px}
+  #screen-war #review{top:205px;width:696px;font-size:21px}
+  #screen-war #review img{width:214px}
+  #screen-war #log{max-width:400px}
+  #screen-war #supply{font-size:16px}
+  #screen-war #dispatcher button{min-height:40px}
+  #screen-war #battle-tools:has(#moreMode:not([hidden])){right:340px}
+}
+#screen-war .war-command-bar,#screen-war .unit-deck{grid-template-rows:minmax(0,1fr)}
+#screen-war .war-skill-col{gap:4px;min-height:0}
+#screen-war .war-skill-btn{min-height:0;line-height:1.1;padding:2px 8px;white-space:nowrap}
+#screen-war .war-skill-btn small{margin-top:1px}
+#screen-war .war-right-mini{min-height:0}
+#screen-war .rogue-popup,#screen-war .vim-popup{top:223px!important;width:350px;max-height:162px}
+#screen-war .rogue-choices{padding:2px 6px 5px}
+#screen-war .rogue-head{padding:2px 5px}
+#screen-war .rogue-choice-btn{padding:4px 6px}
+#screen-war .rogue-body{line-height:1.23}
+#screen-war .vim-popup{max-height:202px}
+@media(max-height:490px){
+  #screen-war .rogue-head,#screen-war .rogue-body,#screen-war .rogue-choice-btn{font-size:15px}
+  #screen-war .rogue-popup{width:384px;max-height:176px}
+  #screen-war .js-pop-dismiss{font-size:20px;padding:2px 10px}
+  #screen-war .unit-name{line-height:1.1}
+  #screen-war .unit-card{min-width:0}
+}
+#screen-war .rogue-choice-btn{line-height:1.15;min-height:28px}
+#screen-war .rogue-choices{gap:3px}
+#screen-war .rogue-popup{max-height:184px}
+#screen-war .vim-body{min-height:0;line-height:1.25;padding:6px 8px}
+#screen-war .vim-foot{padding:5px 8px}
+#screen-war .vim-power-btn{padding:5px 9px}
+#screen-war #urgent{top:246px}
+#screen-war:has(#editor:not([hidden])) #urgent{top:239px}
+#screen-war:has(#moreMode:not([hidden])) #battle-tools{right:280px}
+@media(max-height:490px){
+ #screen-war:has(#moreMode:not([hidden])) #battle-tools{right:344px}
+ #screen-war:has(#moreMode:not([hidden])) #battle-tools button{font-size:15px;padding:5px 6px}
+}

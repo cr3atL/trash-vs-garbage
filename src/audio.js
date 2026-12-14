@@ -12,8 +12,25 @@ class LaomushiAudio {
     this.buffers = new Map();
     this.loading = false;
     this.lastPlayed = new Map();
+    this.nodes=new Set();
+    this.timers=new Set();
   }
 
+  stop(){
+    for(const timer of this.timers)clearTimeout(timer);
+    this.timers.clear();
+    for(const node of this.nodes)try{node.stop()}catch{}
+    this.nodes.clear();this.lastPlayed.clear();
+  }
+  later(fn,ms){
+    if(!this.enabled)return;
+    const timer=setTimeout(()=>{this.timers.delete(timer);fn()},ms);
+    this.timers.add(timer);
+  }
+  track(node){
+    this.nodes.add(node);
+    node.onended=()=>this.nodes.delete(node);
+  }
   _ensure() {
     if (!this.enabled) return null;
     if (!this.ctx) {
@@ -63,6 +80,7 @@ class LaomushiAudio {
     gain.gain.value = vol;
     src.connect(gain);
     gain.connect(ctx.destination);
+    this.track(src);
     src.start(0);
     return true;
   }
@@ -80,6 +98,7 @@ class LaomushiAudio {
     gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
     osc.connect(gain);
     gain.connect(ctx.destination);
+    this.track(osc);
     osc.start(now);
     osc.stop(now + dur);
   }
@@ -130,16 +149,16 @@ class LaomushiAudio {
   }
   superMove() {
     this.play('thunder', { vol: 0.85, gap: 0.5 });
-    setTimeout(() => this.play('yohoho', { vol: 0.75, gap: 0.5 }), 180);
+    this.later(() => this.play('yohoho', { vol: 0.75, gap: 0.5 }), 180);
   }
   sixDegrees() {
     this.play('bahaha', { vol: 0.85, gap: 0.3 });
-    setTimeout(() => this.play('thunder', { vol: 0.7, gap: 0.3 }), 120);
+    this.later(() => this.play('thunder', { vol: 0.7, gap: 0.3 }), 120);
   }
   sodiumCrash() {
     this.play('thunder', { vol: 0.9, gap: 0.2 });
-    setTimeout(() => this.play('diulei', { vol: 0.85, gap: 0.2 }), 220);
-    setTimeout(() => this.play('scream1', { vol: 0.8, gap: 0.2 }), 520);
+    this.later(() => this.play('diulei', { vol: 0.85, gap: 0.2 }), 220);
+    this.later(() => this.play('scream1', { vol: 0.8, gap: 0.2 }), 520);
   }
 }
 

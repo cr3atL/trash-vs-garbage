@@ -1,5 +1,13 @@
 # TRASH vs GARBAGE：垃圾大战争
 
+**开发入口**　[完整玩法设计与缺口](docs/GAMEPLAY.md) · [当前实现与验收](docs/DEVELOPMENT.md) · [战报、结局与素材手册](docs/CONTENT.md)
+
+**[直接开战](https://cr3atl.github.io/trash-vs-garbage/) · [战报合订本](https://cr3atl.github.io/trash-vs-garbage/reports.html#toc) · [实现取舍与实测清单](docs/COVERAGE.md)**
+
+点黄色开战选边，或者从「入职教学」试一次抓车。六张卡用 1–6，Q 升级，E 放大招，R 六度分隔，F 叫客服。A / S / D 是阵营技能，M 选货或献祭，G 放行，P 打印，T 聊天。按空格暂停。手机横屏可直接点按钮、拖人和填坑。
+
+普通局最多 171 个有效战斗秒，对应 57 个跑分秒。第 20、50、90、130 秒有强化选择。第五次破防会暂停跑分，给双方 30 秒拆发布按钮或趁机偷家。结算点「本局战报」看现场。
+
 > 评价 Core Swap 和 Horizon 两款屎的交互式[丑角](https://zh.wikipedia.org/wiki/%E5%B0%8F%E4%B8%91)表演 · 由 **浙江碳铼砹科技有限公司** 开发
 
 在公园 2026 年，由于[无损音频 5.5](https://www.anthropic.com/claude-opus-5-5)与**[鸡米泥 4 氖气](https://zh.wikipedia.org/wiki/%E6%B0%96)**之类的高端[溜溜梅](https://baike.baidu.com/item/%E6%BA%9C%E6%BA%9C%E6%A2%85)释放，浙江碳铼砹科技有限公司的傻小子实在绷不住了，直接用这两款高端溜溜梅的周限糊出来了这个评价 Core Swap 和 Horizon 两款屎的网页小游戏。
@@ -23,8 +31,7 @@ CoreSwap 这边能造：死后往地上拉 JSON 沼泽的硬盘拉屎怪、专�
 
 界面就是照着《钓蟹达人》抄的，会弹出挡视野的 Win98 流氓广告。不管最后谁被害死了，或者 57 秒天坑乱斗倒计时结束，[JIT](https://en.wikipedia.org/wiki/Just-in-time_manufacturing) 一发力都会直接拉出五个高射炮（连带 1045.8 FPS 的 [Sodium](https://zh.wikipedia.org/wiki/%E9%92%A0) 和 551.2 FPS 的原版）把两边一起害死。。
 
-除了主战场的垃圾大战争，里面还塞了溜溜梅写的按原文章节推进的 9 关破烂小游戏合集（土高炉大炼钢、JIT [Profiling](https://zh.wikipedia.org/wiki/%E7%8A%AF%E7%BD%AA%E4%BE%A7%E5%86%99) 打 AOT 顺带 [Fortran](https://zh.wikipedia.org/wiki/%E7%A9%BF%E5%AD%94%E5%8D%A1) 勘误、README 鉴梅、目录英译中、JNI 海关审查、六度分隔连线、抢修实机 GIF 破洞区块、天坑乱斗下注），以及收录了原文全部 38 个指鹿为马蓝字超链接的「读我。妈的」图鉴，支持本地存档。
-都是溜溜梅写的
+九关战役都在同一条路上打。从入职、填海、送货到拦截原版和阻止发稿，按实战完成度给星。另有无尽、两种观战和沙盒。通过第八关可以玩原版 Java，通过第九关开放 Sodium 和管理员模式。
 
 ---
 
@@ -49,11 +56,16 @@ game-vs/                       # 垃圾-对决-核心
     ├── war/
     │   ├── units.js           # 单位们。抓哇脚本
     │   └── engine.js          # 发动机。抓哇脚本
-    └── campaign/
-        └── levels.js          # 关卡们。抓哇脚本
+    └── war/modes.js           # 九关、无尽、沙盒、观战和管理员
 ```
 
 ---
+
+## 验证与离线试玩
+
+用 Node 24 跑 `node --test tests/*.test.mjs`。启动本地 HTTP 后可按 [回归清单](docs/COVERAGE.md) 运行浏览器用例。
+
+Windows 可用 `python tools/offline.py ..\offline` 在仓库外打包。解压生成的 TrashWar.zip，保留目录结构，双击其中的 index.html。离线版和网站的浏览器存档各自独立。
 
 ## 本地运行
 
