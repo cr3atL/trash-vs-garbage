@@ -53,6 +53,7 @@ def media():
         click('#close')
         click('#btn-war-trash')
         ev('W.aiTimerGarbage=1e6; W.nextEventTimer=1e6')
+        assert ev("!W.imgs.gif.src && !performance.getEntriesByType('resource').some(r=>r.name.endsWith('.gif'))")
         key('6')
         key('5')
         key('f')
@@ -63,7 +64,10 @@ def media():
         for k in ['bilibili','steel','pit']:
             click(f'[data-stage="{k}"]')
             assert ev('W.stage')==k
-            p.wait_for_timeout(130)
+            if k=='bilibili':
+                p.wait_for_function("W.canvas.classList.contains('stage-clip') && W.imgs.gif.complete")
+            else:
+                p.wait_for_function("!W.canvas.classList.contains('stage-clip')")
             assert ev("W.canvas.classList.contains('stage-clip')")== (k=='bilibili')
         assert ev(f"JSON.parse(localStorage.getItem('{ARCHIVE}')).photos")==['cat']
         click('#wall')
@@ -137,11 +141,39 @@ def book():
         print('Passed #057–063, #058 #060 #062 interactions and 24 shorts in-place',flush=True)
 
 
+def unavailable_clip():
+    with game() as p:
+        attempts=[]
+        def unavailable(route):
+            attempts.append(route.request.url)
+            route.abort()
+        p.route('**/images/*.gif',unavailable)
+        p.click('#btn-war-trash')
+        p.evaluate("""()=>{
+            window.fallbackDraws=0;
+            const draw=W.ctx.drawImage;
+            W.ctx.drawImage=function(img,...args){
+                if(img===W.imgs.meme)fallbackDraws++;
+                return draw.call(this,img,...args);
+            };
+            S.judge.intervene('chunk');
+        }""")
+        p.wait_for_function('!!W.imgs.gif.src && W.imgs.gif.complete && !W.imgs.gif.naturalWidth')
+        p.click('[data-stage="bilibili"]')
+        p.wait_for_function('fallbackDraws>3')
+        assert not p.evaluate("W.canvas.classList.contains('stage-clip')")
+        assert len(attempts)==1
+        p.keyboard.press('1')
+        assert p.evaluate('S.stats.spent')==50
+        print('Passed on-demand chunk recording, failed request, live fallback without a retry loop',flush=True)
+
+
 def reduced():
     with game(667,375,touch=True,reduced=True,offline=True) as p:
         p.tap('#btn-war-garbage')
         assert p.evaluate('W.reduced')
         p.tap('[data-stage="bilibili"]')
+        p.wait_for_function('W.imgs.gif.naturalWidth>0 && W.imgs.gif.complete')
         p.wait_for_selector('#danmaku .still')
         assert not p.evaluate("W.canvas.classList.contains('stage-clip')")
         p.tap('[data-stage="pit"]')
@@ -156,3 +188,4 @@ if __name__=='__main__':
     media()
     book()
     reduced()
+    unavailable_clip()

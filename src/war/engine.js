@@ -76,9 +76,10 @@ export class TrashWarEngine {
   _loadImages() {
     const map = {
       meme: 'images/AD854B239581B01A86C052AF62B1B8DB.webp',
-      gif: 'images/QQ20261127-213637.gif',
       horizon: 'images/image-9.webp',
     };
+    // The 13.9 MB recording used to compete with the font and book on startup.
+    this.imgs.gif = new Image();
     for (const [k, src] of Object.entries(map)) {
       const im = new Image();
       im.src = src;
@@ -1676,10 +1677,14 @@ export class TrashWarEngine {
 
     // 1. 背景图
     const broken=this.street.judge.active.some(a=>a.id==='chunk')&&!this.reduced&&!this.cb.pinned?.();
-    const clip=broken||this.stage==='bilibili';
-    const moving=clip && !this.reduced && !!this.imgs.gif.naturalWidth;
+    const clip=broken||this.stage==='bilibili',gif=this.imgs.gif;
+    if(clip&&!gif.src)gif.src='images/QQ20261127-213637.gif';
+    const ready=clip && gif.complete && gif.naturalWidth>0;
+    const moving=ready && !this.reduced;
     this.canvas.classList?.toggle('stage-clip',moving);
-    const bgImg = broken?this.imgs.gif:this.stage==='pit' && this.cb.background?.(ctx) ? null : this.stage === 'bilibili' ? this.imgs.gif : this.stage === 'steel' ? this.imgs.horizon : this.imgs.meme;
+    // Keep the existing backdrop while the clip downloads or if it is unavailable.
+    const bgImg = ready ? gif : this.stage==='pit' && this.cb.background?.(ctx) ? null :
+      this.stage === 'steel' ? this.imgs.horizon : this.imgs.meme;
     if (bgImg && bgImg.complete && bgImg.naturalWidth) {
       ctx.imageSmoothingEnabled = false;
       if(!moving)ctx.drawImage(bgImg, 0, 0, STAGE_W, 720);

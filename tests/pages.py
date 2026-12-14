@@ -3,6 +3,7 @@ from browser_support import CHANNEL, screenshot
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys
+from time import monotonic
 
 site='https://cr3atl.github.io/trash-vs-garbage/'
 version=sys.argv[1] if len(sys.argv)>1 else ''
@@ -15,8 +16,11 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:errors.append(str(e)[:160]))
     p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
     try:
+        start=monotonic()
         p.goto(site,wait_until='domcontentloaded',timeout=60000)
         assert p.locator('#btn-campaign').count()==1,'Pages still serves the previous build'
+        print('DOM ready after %.2f s'%(monotonic()-start),flush=True)
+        assert not p.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('.gif'))")
         p.click('#btn-war-trash')
         p.keyboard.press('1')
         p.wait_for_selector('#unit-deck button')
@@ -38,8 +42,10 @@ with sync_playwright() as pw:
         p.click('#btn-campaign')
         assert p.locator('[data-level]').count()==9
         p.click('#close')
+        start=monotonic()
         p.click('#read')
-        p.frame_locator('#book').locator('#toc').wait_for(state='visible')
+        p.frame_locator('#book').locator('#toc').wait_for(state='visible',timeout=60000)
+        print('Book visible after %.2f s'%(monotonic()-start),flush=True)
         print('Published site opens, buys, chats, pauses, settles, lists 9 chapters and reads the book',flush=True)
         if version:
             names=['index.html','src/war/street.js','src/war/engine.js','src/war/referee.js',
