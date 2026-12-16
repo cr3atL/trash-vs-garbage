@@ -1,0 +1,10 @@
+{
+  "modes": ["normal","campaign","watch","director","endless","sandbox","admin","java","sodium"],
+  "chapters": [1,2,3,4,5,6,7,8,9],
+  "found": ["crash","free","paper","cars","dad","jam","sea","hundred","hope","jni","freight","eco","decoys","consumer","movie","half","sodium","idle","empty","stalled","streak","editor","sleep","pure","peace","receiver","mysql","deadlock","calculator","manual","vanilla","rear","airmail","void","deleted","publish"],
+  "roster": ["json_bug","eunuch","lojban","customs_truck","jingwei","cpp_titan","everest","stall","paper","smoker","registry","debug","rust_crab","fake3x","opus_gunner","nomod_orphan","vulkan_tank","advent_titan","believer","star","media","swap","laptop","plum","father","jensen","worker","vim","tuxzz","sodium"],
+  "events": ["突然火了","作者决定重构","原版更新了","合并了一个 PR","DeepSeek 降价","cubk 正在撰写文章"],
+  "photos": ["meme","queue","cat","monkey","fire","snail","cables","ducks","electronics","face","llama","overload","bike","pc","truck","printer","phone","abacus","floppy","claw","mouse","test","chart","directory","horizon"],
+  "endings": ["eco","freight","hope","decoys","sea","jni","consumer","idle","sodium","half"],
+  "bugs": [0,1,2,3,4]
+}

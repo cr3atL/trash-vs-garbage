@@ -226,6 +226,7 @@ function tip(s){
   if(stories[prefs.track]) return '▶ '+stories[prefs.track].task;
   if(s.player<0) return '观战　你是唯一一个不烧周限的。';
   if(s.ranked&&!war.guided.order)return '先随便点一个下面的傻逼。';
+  if(s.field.physics && !s.stats.detached && war.elapsed<16)return '拖住抡，松手扔。右键拖零件，触屏长按再拖。';
   if(s.lock) return '封路 '+Math.ceil(s.lock)+'s　点「开闸」放车。';
   if(s.queue().length) return '排队　红 '+s.queue(0).length+'　蓝 '+s.queue(1).length+'　免费提速两边都走。';
   if(s.runners.length) return '原版来了，派真人拦，或按 P 打印。';

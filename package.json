@@ -1,0 +1,22 @@
+{
+  "name": "trash-vs-garbage",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:build": "tsc --noEmit && vite build && node --test tests/build/*.test.mjs",
+    "test:build:browser": "vite build && python -B tests/build/browser.py"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  }
+}

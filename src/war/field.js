@@ -1,3 +1,4 @@
+import { StreetPhysics } from './street-physics.js';
 import { loads } from './units.js';
 import { clamp } from '../dom.js';
 
@@ -20,6 +21,9 @@ export class Field {
    this.holding=null;
    this.bumps=new Set();
    this.aim=null;
+ }
+ enablePhysics(resources){
+   if(!this.physics)this.physics=new StreetPhysics(this.s,resources);
  }
  open(x,duration=10,item,permanent=false){
    const time=this.s.w.elapsed;
@@ -55,8 +59,12 @@ export class Field {
    this.mountains.splice(this.mountains.indexOf(m),1);
    this.flying.push({from:m.x,to:x,start:this.s.w.elapsed,team:m.team});
  }
- at(x,y){
+ at(x,y,peel=false){
    const s=this.s;
+   if(this.physics&&!s.w.tutorial){
+     const object=this.physics.at(x,y,peel);
+     if(object && (peel || object.rig?.part || y<467 || !s.fileAt(x,y)))return object;
+   }
    if(s.lab.combo(s.player,'mountain')||s.w.mode==='sandbox'){
      const m=this.mountains.find(m=>Math.abs(x-canvasX(m.x))<48 && y>=330 && y<435);
      if(m)return {m};
@@ -71,9 +79,13 @@ export class Field {
    }
    return found?{u:found}:f?{f}:null;
  }
- grab(obj,x,y){
+ grab(obj,x,y,now=performance.now(),peel=false){
    const s=this.s,w=s.w,u=obj?.u;
    if(!obj || this.holding || !w.canMove || w.phase!=='war')return false;
+   if(this.physics&&!w.tutorial&&(obj.rig||obj.gate)){
+     return this.physics.take(obj,x,y,now,peel);
+   }
+   if(peel)return false;
    if(u){
      if(!grounded(u))return false;
      if(w.tutorial==='throw' && u.id!=='customs_truck')return false;
@@ -88,6 +100,7 @@ export class Field {
    return true;
  }
  cancel(){
+   if(this.physics?.hand)this.physics.letGo(0,true);
    if(this.holding?.u)this.holding.u.held=false;
    this.holding=null;this.aim=null;
  }
@@ -98,9 +111,10 @@ export class Field {
    if(this.s.w.freeMove||this.s.w.tutorial==='throw')max=900;
    return clamp(roadX(x),Math.max(78,u.x-max),Math.min(922,u.x+max));
  }
- release(x,y,recycle=false){
+ release(x,y,recycle=false,now=performance.now()){
    const h=this.holding,s=this.s,w=s.w;
    if(!h)return false;
+   if(h.rig)return this.physics.letGo(now,false,recycle);
    const target=this.landing(x);
    this.cancel();
    if(recycle && h.u) return s.economy.recycle(h.u);
@@ -177,7 +191,7 @@ export class Field {
  }
  movement(u,dt){
    if(u.held)return true;
-   if(u.flight){this.fly(u,dt);return true}
+   if(u.flight){if(!u.flight.physical)this.fly(u,dt);return true}
    if(u.fall){
      u.fall.time+=dt;
      u.raw.ridge=-Math.pow(u.fall.time,2)*600;
@@ -262,6 +276,7 @@ export class Field {
    return true;
  }
  tick(dt){
+   this.physics?.advance(dt);
    const s=this.s,time=s.w.elapsed;
    this.smokeClouds=this.smokeClouds.filter(c=>c.end>time);
    this.mountains=this.mountains.filter(m=>m.end>time);

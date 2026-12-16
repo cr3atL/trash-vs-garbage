@@ -64,7 +64,7 @@ export function drawStreet(ctx,s){
     label(c.text,x,425,'#fff');
   }
   const h=s.field.holding,aim=s.field.aim;
-  if(h || aim&&!aim.recycle){
+  if(h&&!h.rig || aim&&!aim.recycle){
     const x=h?lane(s.field.landing(h.x)):aim.x;
     const radius=aim?.radius || (h?.u?Math.round(44*weight(h.u)**.5):42);
     ctx.fillStyle='#fff74f38';ctx.fillRect(x-radius,362,radius*2,108);

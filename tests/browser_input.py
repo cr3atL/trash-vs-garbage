@@ -21,7 +21,7 @@ def check_controls(p, selectors):
 def inputs(width, height, touch):
     with game(width,height,touch=touch) as p:
         tap,ev,key,wait=p.tap if touch else p.click,p.evaluate,p.keyboard.press,p.wait_for_timeout
-        tap('#btn-war-trash-big')
+        tap('#chooseSide')
         tap('[data-side="0"]')
         ev("W.aiTimerGarbage=Infinity")
         assert not p.is_visible('#guide-modal')

@@ -1,0 +1,146 @@
+#field-intro, #field-intro * { box-sizing: border-box; }
+#field-intro {
+  --side: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --end: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  margin: auto;
+  width: min(852px, 100vw - 2 * var(--side));
+  height: min(92dvh, 940px);
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--end));
+  overflow: hidden;
+  padding: 3px;
+  background: #c5c5c5;
+  color: #111;
+  color-scheme: light;
+  border: 2px solid;
+  border-color: white #303030 #303030 white;
+  box-shadow: 1px 1px #000, 5px 6px 0 #0008;
+  font: 16px/1.45 "Microsoft YaHei", "PingFang SC", sans-serif;
+  user-select: text;
+}
+#field-intro[open] { display: flex; flex-direction: column; }
+#field-intro [hidden] { display: none !important; }
+#field-intro::backdrop { background: #0008; }
+#field-intro :is(header, footer, label) {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  user-select: none;
+}
+#field-intro header {
+  padding: 4px 5px 4px 12px;
+  color: white;
+  background: linear-gradient(90deg, #000080, #1064ba);
+}
+#field-intro h1 {
+  margin: 0 auto 0 0;
+  font: bold 21px/1.3 SimSun, "Songti SC", serif;
+}
+#field-intro button {
+  appearance: none;
+  padding: 4px 10px;
+  font: bold 17px/1.2 SimSun, "Songti SC", sans-serif;
+  background: #c5c5c5;
+  color: black;
+  cursor: pointer;
+  border: 2px solid;
+  border-color: #fff #303030 #303030 #fff;
+  border-radius: 0;
+  box-shadow: 1px 1px #111;
+  touch-action: manipulation;
+}
+#field-intro button:active { border-color: #303030 #fff #fff #303030; }
+#field-intro button:focus-visible { outline: 1px dotted black; outline-offset: -5px; }
+#field-intro header [data-intro-close] {
+  position: relative;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  font: bold 23px/1 Arial, sans-serif;
+}
+#field-intro header [data-intro-close]::after { content: ""; position: absolute; inset: -6px; }
+#field-intro [data-intro-collapse] { font-size: 15px; min-height: 32px; }
+
+/* Only the article scrolls, including when a figure is enlarged. */
+#field-intro [data-intro-body] {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 22px clamp(22px, 3.2vw, 48px) 30px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 2px inset #eee;
+  outline: none;
+  font-size: 18px;
+  line-height: 1.72;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#field-intro p { margin: 0 0 .85em; }
+#field-intro h2 { font-size: 1.45em; line-height: 1.35; margin: 1.25em 0 .65em; }
+#field-intro a[href] { color: #0000ee; text-decoration: underline; text-underline-offset: 2px; }
+#field-intro strong.red { color: #c2140e; }
+#field-intro strong.blue { color: #124abb; }
+#field-intro strong a[href] { color: inherit; }
+#field-intro a[href]:hover { color: #c00; }
+#field-intro a:focus-visible { outline: 2px solid #1064ba; outline-offset: 2px; }
+#field-intro figure { margin: 1em 0 1.2em; text-align: center; }
+#field-intro [data-zoom] {
+  display: block;
+  margin: auto;
+  width: fit-content;
+  max-width: 100%;
+  cursor: zoom-in;
+  touch-action: auto;
+}
+#field-intro figure img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: min(44dvh, 390px);
+  height: auto;
+}
+#field-intro [data-zoom][aria-expanded="true"] {
+  width: 100%;
+  cursor: zoom-out;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+#field-intro [data-zoom][aria-expanded="true"] img {
+  max-width: none;
+  max-height: none;
+  min-width: 100%;
+}
+#field-intro figcaption { margin-top: 6px; font-size: .83em; line-height: 1.48; color: #484848; }
+
+#field-intro footer { padding: 8px 12px; }
+#field-intro label { cursor: pointer; min-height: 42px; }
+#field-intro label:has(:disabled) { color: #545454; cursor: default; }
+#field-intro #intro-skip { width: 19px; height: 19px; margin: 0; accent-color: #000080; }
+#field-intro #intro-error { color: #8b0a0a; font-size: 14px; }
+#field-intro footer button { margin-left: auto; min-width: 112px; min-height: 42px; background: #ffe24b; }
+#field-intro footer button:hover { background: #ffef7a; }
+@media (max-height: 500px) {
+  #field-intro {
+    --end: max(8px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+    width: min(788px, 100vw - 2 * var(--side));
+    height: calc(100dvh - 2 * var(--end));
+  }
+  #field-intro [data-intro-body] { padding: 12px 22px 18px; font-size: 17px; line-height: 1.5; }
+  #field-intro p { margin-bottom: .68em; }
+  #field-intro figure { margin: .65em 0; }
+  #field-intro footer { padding: 4px 10px; }
+}
+@media (max-width: 540px) {
+  #field-intro {
+    --side: max(7px, env(safe-area-inset-left), env(safe-area-inset-right));
+    height: calc(100dvh - 2 * var(--end));
+  }
+  #field-intro [data-intro-body] { padding: 14px; font-size: 17px; line-height: 1.6; }
+  #field-intro footer { flex-wrap: wrap; gap: 4px; padding: 5px 7px; font-size: 14px; }
+  #field-intro footer button { min-width: 86px; }
+  #field-intro #intro-error { order: 1; width: 100%; }
+}

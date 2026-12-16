@@ -466,6 +466,23 @@ export class TrashWarEngine {
     return false;
   }
 
+  breakGate() {
+    if(!this.customsGate)return;
+    const mySt=this.sides[this.getControlSide()];
+    this.customsGate = null;
+    if(this.street.player<0)return;
+    this.street.credit(this.street.player,120);
+    mySt.speedBoostTimer = Math.max(mySt.speedBoostTimer, 3.8);
+    sfx.heavy();
+    this._spawnShockwave(640, 390, '#ff0', 180);
+    this._spawnParticles(640, 370, '#ff0', 20, 'emoji');
+    this.cb.onFloat?.('海关道闸拆了 +120 T', 640, 300, '#0f0');
+    this.cb.onDanmaku?.('道闸拆了，今天过海关暂时免税');
+    this.street.link('customs');
+    this._unlockEvidence('jni_customs');
+    this._registerGagHit(640, 350);
+  }
+
   handleCanvasClick(x, y) {
     if (!this.allowsInput()) return false;
     const mySide = this.getControlSide();
@@ -548,17 +565,7 @@ export class TrashWarEngine {
       this._spawnParticles(640, 380, '#ff3322', 12, 'spark');
       this._spawnCodeShards(640, 360, 4);
       if (this.customsGate.hp <= 0) {
-        this.customsGate = null;
-        this.street.credit(this.street.player,120);
-        mySt.speedBoostTimer = Math.max(mySt.speedBoostTimer, 3.8);
-        sfx.heavy();
-        this._spawnShockwave(640, 390, '#ff0', 180);
-        this._spawnParticles(640, 370, '#ff0', 20, 'emoji');
-        this.cb.onFloat?.('海关道闸拆了 +120 T', 640, 300, '#0f0');
-        this.cb.onDanmaku?.('道闸拆了，今天过海关暂时免税');
-        this.street.link('customs');
-        this._unlockEvidence('jni_customs');
-        this._registerGagHit(640, 350);
+        this.breakGate();
       } else {
         this.street.stats.actions++;
         sfx.hit(1);
@@ -1795,12 +1802,13 @@ export class TrashWarEngine {
       if(u.spec.ghost || u.ridge){
         ctx.save();
         if(u.spec.ghost) ctx.globalAlpha=.28;
-        if(u.ridge) ctx.translate(0,-u.ridge);
+        if(u.ridge&&(!u.road.rig||this.tutorial||u.road.flight&&!u.road.flight.physical)) ctx.translate(0,-u.ridge);
         this._drawUnit(ctx,u,t);
         ctx.restore();
       } else this._drawUnit(ctx,u,t);
     }
     drawStreet(ctx,this.street);
+    this.street.field.physics?.drawLoose(ctx);
 
     // 🏎️ 版本漂移失控跑车
     if (this.driftCar) {
@@ -2200,48 +2208,54 @@ export class TrashWarEngine {
 
   _drawUnit(ctx, u, t) {
     const h=u.road.held?this.street.field.holding:null;
-    const ux=h?.x??u.renderX??u.x;
-    const uy=h?h.y+u.spec.size*.65:u.renderY??u.y;
+    const scripted=this.tutorial||u.road.flight&&!u.road.flight.physical||h&&!h.rig;
+    const physics=u.road.rig&&!scripted?this.street.field.physics:null;
+    const rig=physics?.drawUnit(ctx,u.road);
+    const ux=rig?.x??h?.x??u.renderX??u.x;
+    const uy=rig?rig.y+rig.height:h?h.y+u.spec.size*.65:u.renderY??u.y;
     const hop = u.renderHop ?? 0;
     const lunge = (u.renderAtkAnim ?? 0) > 0 ? u.dir * 12 : 0;
     const sz = u.spec.size;
-    const drawSz = sz * 1.48;
+    const drawSz = rig?rig.height*2:sz*1.48;
 
     ctx.save();
-    ctx.translate(ux + lunge, uy - hop);
-    if(h)ctx.scale(1.15,1.15);
-    if(!this.reduced){
-      if(u.road.rotation)ctx.rotate(u.road.rotation);
-      else if(u.road.wheelie>this.elapsed)ctx.rotate(-.32*u.dir);
+    if(rig)ctx.translate(ux,uy);
+    else{
+      ctx.translate(ux + lunge, uy - hop);
+      if(h)ctx.scale(1.15,1.15);
+      if(!this.reduced){
+        if(u.road.rotation)ctx.rotate(u.road.rotation);
+        else if(u.road.wheelie>this.elapsed)ctx.rotate(-.32*u.dir);
+      }
+      if (u.hitFlash > 0) ctx.filter = 'brightness(2.2)';
+
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath(); ctx.ellipse(0, hop, sz * 0.52, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+      const sp = this.sprites?.[u.spec.id];
+      if (!h && !u.spec.ghost && u.side === 'garbage' && Math.abs(u.x - ux) > 2.5 && sp && sp.complete && sp.naturalWidth) {
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.translate(u.x - ux, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(sp, -drawSz / 2, -drawSz, drawSz, drawSz);
+        ctx.restore();
+      }
+
+      if (sp && sp.complete && sp.naturalWidth) {
+        ctx.save();
+        if (u.side === 'garbage') ctx.scale(-1, 1);
+        ctx.drawImage(sp, -drawSz / 2, -drawSz, drawSz, drawSz);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = u.spec.color;
+        ctx.strokeStyle = u.spec.border;
+        ctx.lineWidth = u.spec.boss ? 4 : 2.5;
+        ctx.fillRect(-sz / 2, -sz, sz, sz);
+        ctx.strokeRect(-sz / 2, -sz, sz, sz);
+      }
+
     }
-    if (u.hitFlash > 0) ctx.filter = 'brightness(2.2)';
-
-    ctx.fillStyle = 'rgba(0,0,0,0.38)';
-    ctx.beginPath(); ctx.ellipse(0, hop, sz * 0.52, 7, 0, 0, Math.PI * 2); ctx.fill();
-
-    const sp = this.sprites?.[u.spec.id];
-    if (!h && !u.spec.ghost && u.side === 'garbage' && Math.abs(u.x - ux) > 2.5 && sp && sp.complete && sp.naturalWidth) {
-      ctx.save();
-      ctx.globalAlpha = 0.28;
-      ctx.translate(u.x - ux, 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(sp, -drawSz / 2, -drawSz, drawSz, drawSz);
-      ctx.restore();
-    }
-
-    if (sp && sp.complete && sp.naturalWidth) {
-      ctx.save();
-      if (u.side === 'garbage') ctx.scale(-1, 1);
-      ctx.drawImage(sp, -drawSz / 2, -drawSz, drawSz, drawSz);
-      ctx.restore();
-    } else {
-      ctx.fillStyle = u.spec.color;
-      ctx.strokeStyle = u.spec.border;
-      ctx.lineWidth = u.spec.boss ? 4 : 2.5;
-      ctx.fillRect(-sz / 2, -sz, sz, sz);
-      ctx.strokeRect(-sz / 2, -sz, sz, sz);
-    }
-
     if(u.spec.ghost){ctx.restore();return}
     if(u.spec.sprite){
       ctx.font='22px sans-serif';ctx.textAlign='center';

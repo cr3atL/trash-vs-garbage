@@ -53,6 +53,8 @@ export class Street extends Battle {
       flight:0,rears:0,crashes:0,crossed:0,delivered:0,voids:0,filled:0,friendly:0,turbos:0,charges:{},hits:[],choices:[],installations:[]});
     if(this.player>=0 && !w.chapter && w.mode!=='sandbox') this.spawn(1,4,820);
     this.mode.init();
+    if(w.workshop)this.field.enablePhysics(w.workshop);
+    else if(w.workshopError)this.hint('拆装素材加载失败，仍可出兵和投掷。');
   }
   get advertised(){return this.economy?.multiplier??3}
   get delay(){
@@ -402,7 +404,11 @@ export class Street extends Battle {
         this.judge.damage(u.team,Math.round(u.damage*2.2),u.name);
         u.removed='delivered';u.dead=true;return true;
       }
-      if(!raw.stunTimer)this.drive(u,dt);
+      if(!raw.stunTimer){
+        // Paperwork runs on the match clock. Missing wheels slow driving only.
+        const pace=u.rig&&u.state!=='wait'?this.field.physics.driveFactor(u.rig):1;
+        this.drive(u,dt*pace);
+      }
       if(before!=='wait'&&u.state==='wait'){
         if(exempt)this.accelerate(u);
         else this.teach('queue','看见那辆卡车了吗？它正在进行一次函数调用。');

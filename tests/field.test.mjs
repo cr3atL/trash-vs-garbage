@@ -1,379 +1,241 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {quiet,seed,idleFor,run} from './stage-fixture.mjs';
-import {canvasX,weight} from '../src/war/field.js';
-import {attackStats,fight} from '../src/war/combat.js';
-import {intervene,offer} from '../src/war/incidents.js';
-import {store} from '../src/state.js';
+import {make,kit,step,place,actor,until} from './field-support.mjs';
+import {HZ} from '../src/war/arena/rounds.js';
+import {FieldCamera} from '../src/war/arena/camera.js';
+import {FieldArchive,RECORD_KEY} from '../src/war/arena/chronicle.js';
+import {widgets} from '../src/war/arena/desk.js';
+import {FLOOR} from '../src/war/arena/bodies.js';
+import {at,item,launch} from '../src/war/arena/objects.js';
+import {wearMount} from '../src/war/arena/attachments.js';
 
-function blank(side='trash'){
- const w=quiet(side),s=w.street;
- w.nextEventTimer=1e5;
- for(const u of s.units){u.dead=true;u.removed='test'}
- run(w,.1);
- return s;
-}
-test.beforeEach(()=>seed(41));
-
-test('convoy, gate, one paid dispatch, unescorted loss and 114 MB wheelie are separate',()=>{
- const s=blank(),w=s.w;
- const a=s.free(0,'customs_truck',435,{cargo:3}),b=s.free(0,'customs_truck',330);
- idleFor(w,1.8);
- assert.equal(s.stats.rears,1);
- assert.ok(s.accidents.rear && !s.accidents.crash);
- assert.equal(s.queue(0).length,2);
- w.spawnCustomsGate();
- const wait=a.wait;
- idleFor(w,.5);
- assert.equal(a.wait,wait);
- assert.equal(s.dispatch(),false);
- assert.equal(s.advert('turbo'),false);
- for(let i=0;i<3;i++)w.handleCanvasClick(640,400);
- assert.ok(!w.customsGate);
- s.bank[0]=2;
- assert.equal(s.dispatch(),false);
- s.bank[0]=290;
- s.advert('cross');assert.equal(s.dispatch(),false);s.advert('restore');
- const cost=s.dispatchCost;
- assert.ok(s.dispatch());assert.equal(s.stats.spent,cost);
- assert.equal(s.stats.charges['海关插队'],cost);
- assert.equal(b.state,'wait');
- assert.ok(a.wheelie>w.elapsed && s.stats.hauled===114);
- assert.equal(s.rpcSteps,2);
- const damage=s.preview(1,Math.floor(235*1.2*.38));
- idleFor(w,2.5);
- assert.equal(s.stats.crossed,1);
- assert.equal(s.stats.strikes,damage);
- assert.equal(s.stats.rears,1);
+test('89 independent equipment slots can all be peeled, refitted and worn out',()=>{
+  let count=0;
+  const w=make();
+  for(const id of Object.keys(kit.roster)){
+    const b=actor(w,id);
+    const original=w.bodies.size;
+    for(const m of b.parts){
+      const hp=m.hp;
+      assert(hp>=2 && hp<=4);
+      assert(!wearMount(m,120,m.limit-1,m.limit));
+      assert(wearMount(m,120,m.limit*3,m.limit));
+      assert(m.hp>0);
+      assert(!wearMount(m,121,m.limit*3,m.limit));
+      assert(b.parts.every(other=>other===m || other.hp===other.maxHp));
+      const part=w.drop(m);
+      assert.equal(part,w.drop(m));
+      assert.equal(w.bodies.size,original+1);
+      assert.equal(m.loose,part);
+      assert(w.hold(part,part.x,part.y,0,true));
+      w.release(100,true);
+      assert(w.attach(part,true));
+      assert.equal(m.hp,hp);
+      assert(!wearMount(m,w.tick+59,m.limit*2,m.limit));
+      assert.equal(m.loose,null);
+      assert.equal(w.bodies.size,original);
+      count++;
+    }
+  }
+  assert.equal(count,89);
 });
 
-test('head-on impact from free turbo stops both and gives 5+5, neither pays twice',()=>{
- const s=blank(),w=s.w;
- const a=s.free(0,'customs_truck',434),b=s.free(1,'vulkan_tank',566);
- const orphan=s.free(1,'nomod_orphan',493);
- idleFor(w,.2);
- assert.equal(s.queue().length,2);
- assert.ok(s.advert('turbo'));
- assert.equal(s.advert('turbo'),false);
- idleFor(w,.3);
- assert.equal(s.stats.crashes,1);
- assert.equal(s.stats.rears,0);
- assert.ok(a.dead && b.dead && s.accidents.crash);
- assert.deepEqual(s.judge.causes.find(c=>c[0]==='两车相撞').slice(1),[5,5]);
- assert.ok(Math.abs(orphan.raw.knockVx)>0);
- assert.equal(s.stats.hauled,9.8);
- assert.equal(s.stats.crossed,0);
+test('camera excludes DPR, pan, wheel, and input frame count from a throw',()=>{
+  const velocities=[];
+  for(const zoom of [1,1.4,2.5])for(const points of [2,4,8]){
+    const w=make(),c=new FieldCamera(1366,768);
+    const b=place(w,w.truck,850,370),cursor=c.screen(b.x,b.y);
+    c.change(zoom,cursor.x,cursor.y,w);
+    assert(w.grab(b.x,b.y,0));
+    w.hand.velocityScale=c.zoom;
+    assert.equal(c.change(.9,0,0,w),false);
+    for(let i=1;i<=points;i++){
+      const q=c.world(cursor.x+i*64/points,cursor.y+i*16/points);
+      w.move(q.x,q.y,64*i/points);
+      step(w,8/points);
+    }
+    w.release(64);
+    velocities.push(b.vx);
+    assert(!w.hand && b.vx>0 && b.vy>0);
+  }
+  assert(Math.max(...velocities)/Math.min(...velocities)<1.10);
 });
 
-test('20 seconds of continuous queue, no premature jam or repeated countdown',()=>{
- const s=blank(),w=s.w;
- s.free(0,'customs_truck',435);
- s.lock=29;
- idleFor(w,19.9);
- assert.ok(!s.accidents.jam);
- idleFor(w,.3);
- assert.ok(s.accidents.jam);
- assert.equal(s.traffic>20,true);
+test('only a real package and the one actual cat sign, both directions, even when quiet',()=>{
+  const w=make(),cat=w.cat;
+  w.jobs.hide();
+  assert(!w.jobs.label);
+  const fake=item(w,'clone',w.truck.x+30,w.truck.y,38,28);
+  step(w);
+  assert(!w.session.receipt);
+  assert(at(w,fake));
+  const box=w.drop(w.parcel);
+  place(w,box,865,200);
+  place(w,cat,w.truck.x,w.truck.y-55);
+  step(w);
+  assert(!w.session.receipt);
+  place(w,cat,box.x+12,box.y+10);
+  step(w,2);
+  assert.equal(w.session.receipt.contact,box.id);
+  assert(w.jobs.signed);
+  assert.equal(w.jobs.done,1);
+  assert.equal(w.jobs.notice,null);
+  assert.equal(w.book.counts.receipt,1);
+  const other=make();
+  assert(other.grab(other.cat.x,other.cat.y,0));
+  other.move(other.truck.x+110,other.truck.y-60,55);
+  step(other,2);
+  assert.equal(other.session.receipt?.recipient,other.cat.id);
+  assert(other.archive.stamps.has('reverse'));
+  assert(other.book.log.some(x=>x.type==='reverse'));
 });
 
-test('encounters alter movement, cooldown, target and survivor chat in the running engine',()=>{
- const s=blank(),w=s.w;
- const clerk=s.free(0,'eunuch',250);
- s.free(1,'opus_gunner',299);
- const clown=s.free(1,'fake3x',501);
- const wall=s.free(1,'vulkan_tank',712);
- s.drop(716,1);
- s.free(0,'jingwei',820);
- const orphan=s.free(1,'nomod_orphan',872);
- idleFor(w,.1);
- assert.ok(clerk.backward>w.elapsed);
- assert.ok(clown.revealed && !clown.raw.evadesLeft);
- assert.ok(wall.raw.stunTimer>0 && orphan.raw.stunTimer>0);
- assert.ok(s.log.some(([m])=>m.includes('打不开背包')));
- const b=blank();
- const dog=b.free(1,'rust_crab',500);
- b.free(0,'cpp_titan',470);
- const java=b.free(0,'paper',400);
- fight(b.w,dog.raw,.05);
- assert.ok(dog.rabid);
- java.dead=true;
- fight(b.w,dog.raw,.05);
- assert.ok(!dog.rabid);
- const c=blank();
- const man=c.free(0,'lojban',425),reader=c.free(1,'believer',520);
- man.raw.atkTimer=0;idleFor(c.w,.45);
- assert.equal(c.stats.delivered,1);
- assert.equal(reader.raw.stunTimer,0); // first delivery is absorbed by a ghost
- idleFor(c.w,3);
- assert.ok(reader.raw.stunTimer>2);
- assert.ok(c.log.some(([m])=>m.includes('思考一下')));
+test('skip has no cost, invalid tasks retire, restoring the exact slot completes the current job',()=>{
+  const w=make();
+  const [a,b]=w.truck.parts.filter(m=>m.key==='rim');
+  const left=w.drop(a),right=w.drop(b);
+  let job=w.jobs.skip();
+  assert.equal(job.id,left.id);
+  w.jobs.hide();w.jobs.resume();
+  assert(w.attach(right,true));
+  assert.equal(w.jobs.done,0);
+  assert(w.attach(left,true));
+  assert.equal(w.jobs.done,1);
+  assert(w.archive.stamps.has('fix'));
+  assert.equal(w.jobs.current,null);
+  assert(w.jobs.notice);
+  assert(!w.session.receipt);
+  w.jobs.choose();
+  assert(w.jobs.current===null);
 });
 
-test('ground support is re-evaluated when deleted, airborne and held units do not fall',()=>{
- const s=blank(),w=s.w,f=s.field;
- f.open(525,14);
- s.drop(525,0);
- const u=s.free(1,'nomod_orphan',525);
- idleFor(w,1.5);
- assert.ok(!u.dead && !u.fall);
- assert.ok(f.grab({u},u.raw.x,333));
- s.files.length=0;
- idleFor(w,.65);
- assert.ok(!u.dead && !u.fall);
- f.cancel();
- idleFor(w,.6);
- assert.ok(u.dead && s.accidents.void);
- assert.equal(s.stats.voids,1);
- assert.ok(s.log.some(([v])=>v.includes('掉出了这个世界')));
- const v=s.free(0,'jingwei',525);
- s.drop(220,2);
- idleFor(w,.1);
- assert.ok(!v.dead && !f.gaps.length);
- assert.equal(s.stats.filled,1);
+test('same vehicle transports both actual cores, simultaneous damage produces one result, grip survives',()=>{
+  const w=make();
+  for(const side of ['trash','garbage']){
+    const part=w.drop(w.bases[side].core);
+    place(w,part,w.truck.x+(side==='trash'?48:-48),w.truck.y-102);
+    assert(w.build.join(part,w.truck));
+    assert.equal(w.build.carrier(side),w.truck);
+    assert(w.build.hasExit(side));
+    w.session.rounds.cores[side].hp=1;
+  }
+  assert(w.archive.stamps.has('both'));
+  assert(!w.build.join(w.truck,w.build.core('trash')));
+  const box=item(w,'blocks',w.truck.x+275,w.truck.y,133,85,{mass:8});
+  assert(w.hold(box,box.x,box.y,0));
+  w.move(w.truck.x+22,w.truck.y,74);
+  step(w);
+  assert.equal(w.session.rounds.lastResult?.winner,'draw');
+  assert.equal(w.book.wins.draw,1);
+  assert.equal(w.hand.b,box);
+  assert.equal(w.book.issues.filter(s=>s.kind==='result').length,1);
+  assert.equal(w.build.carrier('trash'),w.build.carrier('garbage'));
+  w.release(90,true);
 });
 
-test('weight limits actual endpoints, throw grace, data files and heavy pushing',()=>{
- const s=blank(),f=s.field;
- const car=s.free(0,'customs_truck',200,{cargo:4}),light=s.free(0,'paper',200);
- const reach=u=>{f.grab({u},230,420);const to=f.landing(1170);f.cancel();return to};
- assert.ok(weight(car)>weight(light) && reach(car)<reach(light));
- f.grab({u:light},280,300);f.release(canvasX(600),250);
- assert.ok(!f.grab({u:car},230,300));
- idleFor(s.w,1.1);
- assert.equal(s.stats.lastFlight.distance,400);
- assert.equal(s.stats.lastFlight.net,400);
- assert.equal(s.stats.throws,1);
- assert.equal(s.stats.actions,1);
- assert.ok(!light.flight);
+test('same physical deck can be taken away and returned, only a real repair counts',()=>{
+  const w=make(),d=item(w,'bridge',916,FLOOR-9,236,25);
+  assert(w.build.bridge(d));
+  assert(!w.pit.filled);
+  assert(w.hold(d,d.x,d.y,0));
+  assert(!w.pit.deck);
+  assert.equal(w.jobs.skip()?.kind,'bridge');
+  w.move(740,FLOOR-152,30);step(w,3);
+  w.release(35,true);
+  assert.equal(w.jobs.done,0);
+  place(w,d,916,FLOOR-11);
+  assert(w.build.bridge(d));
+  assert.equal(w.jobs.done,1);
+  assert.equal(w.pit.deck,d);
+  assert(!w.remove(d));
 });
 
-test('JSON collection thresholds use current capacity, historical writing and one full alarm',()=>{
- for(const compressed of [false,true]){
-   const s=blank();
-   if(compressed){s.drop(201,2);s.lab.grant(0,'zip')}
-   const cap=compressed?40:20;
-   while(s.files.length<cap*.8-1)s.drop(250,2);
-   assert.ok(!s.accidents.sea && s.jsonReady);
-   s.drop(250,2);
-   assert.ok(s.accidents.sea);
-   assert.equal(s.accidents.sea.coverage,80);
-   while(s.files.length<cap)s.drop(250,2);
-   assert.equal(s.economy.production(0),0);
-   assert.equal(new Set(s.files.map(f=>f.cell)).size,cap);
-   s.files.pop();
-   assert.ok(s.economy.production(0)>0);
-   s.drop(620,2);
-   assert.equal(s.judge.causes.filter(c=>c[0]==='磁盘首次满载').length,1);
-   while(s.stats.files<99)s.drop(630,2);
-   assert.ok(!s.accidents.hundred);s.drop(640,2);assert.ok(s.accidents.hundred);
-   while(s.stats.files<200)s.drop(715,2);
-   assert.ok(!s.accidents.mysql);s.drop(720,2);assert.ok(s.accidents.mysql);
-   assert.equal(s.files.length,cap);
- }
+test('a discarded pause button stops just one vehicle, not the free-standing UI',()=>{
+  const w=make(),b=w.desk.create('pause',w.truck.x,510);
+  assert(w.build.join(b,w.truck));
+  assert.equal(w.truck.pausedBy,b);
+  assert(w.archive.stamps.has('wrong'));
+  assert(!w.desk.replace('pause',true));
+  w.desk.restore();
+  assert(w.desk.slots.pause.available);
+  assert(at(w,b) && b.link.parent===w.truck);
+  assert(w.build.unlink(b));
+  assert(!w.truck.pausedBy);
 });
 
-test('recycling and bounty are capped by actual balance, copies never mint paid goods',()=>{
- const s=blank();
- const a=s.free(0,'paper'),b=s.free(1,'fake3x');
- assert.ok(!s.economy.recycle(b));
- assert.equal(s.economy.recycle(a),true);
- assert.equal(s.economy.recycle(a),false);
- assert.equal(s.stats.refund,0);
- assert.ok(s.w.spawnUnit('trash',2,true));
- const paid=s.real(0)[0];
- assert.equal(paid.paid,130);
- s.bank[0]=9992;
- assert.ok(s.economy.recycle(paid));
- assert.equal(s.stats.refund,7);
- assert.equal(s.bank[0],9999);
- s.mods.add(5);s.bank[1]=398;
- assert.equal(s.refund(1,35),2);
- assert.equal(s.bank[1],400);
- s.bank[0]=123;
- const killer=s.free(0,'debug');
- b.paid=100;
- s.damage(b,1e5,killer);
- s.lost(b.raw);s.lost(b.raw);
- assert.equal(s.stats.bounty,35);
- assert.equal(s.bank[0],158);
+test('1000 requests split the screen action and the live body, occupied copies remain load-bearing',()=>{
+  const w=make();step(w,2);
+  const base=w.physics.getBodyCount();
+  for(let i=0;i<1000;i++){
+    const key=Object.keys(widgets)[i%6];
+    const b=w.desk.create(key,790,350);
+    assert(b);
+    assert(w.desk.replace(key));
+    assert(w.desk.slots[key].pieces.length<=4);
+  }
+  assert.equal(w.physics.getBodyCount(),base+24);
+  for(const b of w.desk.slots.red.pieces)assert(w.build.join(b,w.bases.trash));
+  assert(!w.desk.create('red',780,150));
+  assert(!w.desk.replace('red',true));
+  assert(w.desk.slots.red.available);
+  w.desk.restore();
+  assert(w.desk.slots.red.pieces.every(b=>at(w,b)&&b.link.parent===w.bases.trash));
+  assert(w.desk.replace('service',true));
+  assert.equal(w.physics.getBodyCount(),base+23);
 });
 
-test('five station effects, contested denial and rotation use real troops',()=>{
- const s=blank(),w=s.w,e=s.economy;
- const u=s.free(0,'paper',500);
- const pay=e.production(0);
- e.capture(1.41);
- assert.ok(e.owns(0,0));
- assert.equal(e.production(0),pay+18);
- const v=s.free(1,'rust_crab',540);
- e.capture(.3);
- assert.ok(e.station.contested && !e.owns(0,0));
- assert.equal(e.production(0),pay);
- v.x=805;
- e.capture(.1);
- assert.ok(e.owns(0,0));
- w.elapsed=32;e.capture(1.5);e.capture(7);
- assert.ok(e.owns(0,1) && s.real(0).some(n=>n.id==='believer'));
- const base=attackStats(s,u);
- w.elapsed=64;e.capture(1.5);
- assert.ok(attackStats(s,u).interval<base.interval);
- w.elapsed=96;e.capture(1.5);
- assert.ok(attackStats(s,u).dmg>base.dmg);
- const other=s.bank[1];
- w.elapsed=128;e.capture(1.5);
- assert.equal(s.bank[1],other-8);
- assert.equal(s.stats.captures,5);
- u.dead=true;v.x=500;
- for(const unit of s.real(0))unit.dead=true;
- e.capture(3);
- assert.equal(e.owns(1,4),true);
- assert.equal(s.stats.charges['过路税'],8);
+for(const personal of [false,true])test((personal?'personal':'direct')+' file resolves one real hit, one launch and an independent UI',()=>{
+  const log=[];
+  const w=make({emit:(k,e)=>log.push({k,...e})});
+  const file=w.desk.send(personal);
+  assert(file);
+  assert.equal(w.desk.cooldown,12);
+  assert(!w.desk.send(!personal));
+  assert(w.desk.replace('service'));
+  assert(until(w,()=>file.post.used,10*HZ));
+  const hits=log.filter(e=>e.k==='core-hit' && e.by===file.id);
+  assert.equal(hits.length,1);
+  assert.equal(hits[0].side,'garbage');
+  assert.equal(log.filter(e=>e.k==='file-hit').length,1);
+  assert.equal(log.filter(e=>e.k==='service').length,Number(personal));
+  assert(w.desk.cooldown>0 && !w.desk.parcels.has(file));
 });
 
-test('furnaces output, automatic workers and real scrap, hidden units have battle effects',()=>{
- const s=blank(),w=s.w,e=s.economy;
- s.bank[0]=9999;
- for(const rate of [32,55,78,202,248]){
-   assert.equal(e.production(0),rate);
-   w.upgradeFurnace('trash',true);
- }
- assert.equal(w.sides.trash.furnaceLv,5);
- assert.equal(s.stats.spent,1800);
- assert.ok(store.unlockedLinks.has('superstition'));
- idleFor(w,8.2);
- assert.ok(s.real(0).some(u=>u.id==='lojban'));
- assert.ok(s.real(0).some(u=>u.id==='json_bug'));
- assert.equal(e.scrap[0],2);
- const pulse=id=>{const u=s.free(0,id,600);u.age=8;s.tactics.pulse(u);return u};
- const start=s.bank[0]=10;
- pulse('father');assert.equal(s.bank[0],start+20);
- pulse('worker');assert.equal(e.scrap[0],0);
- s.drop(605,0);
- const gpu=pulse('jensen');assert.ok(gpu.boost>w.elapsed);
- const target=s.free(1,'fake3x',645);
- pulse('vim');assert.ok(target.rooted>w.elapsed);
- const ghosts=s.ghosts;
- pulse('tuxzz');assert.equal(s.ghosts,ghosts-1);
- const sodium=s.free(0,'sodium',522);
- const pal=s.free(0,'eunuch',495);
- pal.raw.atkTimer=0;fight(w,pal.raw,.01);
- assert.ok(sodium.life<sodium.hp);
+test('an occupied clerk does not spend the cooldown and an intercepted delivery can hit its sender',()=>{
+  const w=make();
+  const c=w.desk.create('service',620,302);
+  assert(w.hold(c,c.x,c.y,0));
+  assert(!w.desk.send(true));
+  assert.equal(w.desk.cooldown,0);
+  const f=w.desk.send();
+  assert(f);
+  w.release(0,true);
+  assert(w.hold(f,f.x,f.y,50));
+  assert(f.post.intercepted);
+  const home=w.bases.trash;
+  w.move(home.x+210,home.y-28,100);
+  step(w,8);
+  assert(!f.post.used);
+  w.release(220,true);
+  launch(w,f,-990,-70);
+  assert(until(w,()=>f.post.used,80));
+  assert(w.archive.stamps.has('fileBack'));
 });
 
-test('paid slot is reserved before a third-order copy; recursion and free units respect the cap',()=>{
- const s=blank(),w=s.w;
- for(let i=0;i<47;i++)assert.ok(s.free(0,'paper'));
- s.lab.grant(0,'copy');s.lab.count[0]=2;
- assert.ok(w.spawnUnit('trash',0,true));
- assert.equal(s.real(0).length,48);
- assert.equal(s.real(0).filter(u=>u.paid).length,1);
- assert.ok(!s.free(0,'paper'));
- assert.ok(!w.spawnUnit('trash',1,true));
- assert.equal(s.stats.spent,50);
- assert.equal(s.ability(0,0),false);
- assert.equal(s.advert('moving'),false);
- for(let i=0;i<60;i++)s.free(1,'fake3x');
- assert.equal(s.real(1).length,48);assert.equal(s.ghosts,40);
- assert.ok(w.units.length<=136);
-});
-
-test('cross-pool convoy rebounds stop and one pixel descendants retire',()=>{
- for(const combo of ['fleet','rust']){
-   const s=blank('garbage'),w=s.w;
-   s.lab.grant(1,'borrow',{slot:1,unit:'eunuch'});
-   if(combo==='fleet'){
-     w.sides.garbage.furnaceLv=4;
-     for(const key of ['drift','duty'])assert.ok(s.lab.grant(1,key));
-     assert.ok(s.lab.combo(1,'fleet'));
-     const v=s.free(1,'vulkan_tank',569);
-     idleFor(w,18.5);
-     assert.equal(v.bounces,5);
-     assert.ok(v.dead);
-     assert.equal(s.stats.crossed,0);
-   }else{
-     for(const key of ['blood','recur','bit'])assert.ok(s.lab.grant(1,key));
-     assert.ok(s.lab.combo(1,'rust'));
-     s.free(1,'rust_crab',518);
-     let smallest=100;
-     for(let i=0;i<8;i++){
-       const live=s.real(1);
-       assert.ok(live.length<=48 && s.ghosts<=40);
-       for(const v of live){
-         smallest=Math.min(smallest,v.raw.spec.size);
-         s.damage(v,1e6);
-       }
-       run(w,.1);
-     }
-     assert.equal(smallest,1);
-     assert.equal(s.real(1).length,0);
-   }
- }
-});
-
-test('three second news, five second advert and ten second press still expire during the writing clock',()=>{
- const s=blank(),w=s.w;
- s.nextEvent=5;
- w.benchSec=9.98;s.nextSecond=10;
- idleFor(w,.1);
- assert.ok(s.notice);
- assert.ok(intervene(s));assert.ok(!intervene(s));
- s.judge.publish();
- const bench=w.benchSec;
- idleFor(w,3);
- assert.equal(s.notice,null);
- assert.ok(s.news && s.press>9.5);
- s.ad={id:0,until:w.elapsed+5};
- idleFor(w,5.2);
- assert.equal(s.ad,null);
- idleFor(w,5.1);
- assert.ok(s.accidents.editor.clipping.length>=3);
- assert.equal(w.benchSec,bench);
- assert.ok(s.judge.draft.remaining>15);
- s.ad={id:0,until:w.elapsed+5};
- const before=s.bank[0];
- assert.ok(offer(s,false));assert.equal(s.bank[0],before+25);
- assert.equal(offer(s,false),false);
-});
-
-test('opposing traffic and solo AI deletion leave evidence but no personal awards',()=>{
- for(const [side,t] of [['trash',0],['garbage',1]]){
-   const s=blank(side),enemy=1-t;
-   const truck=enemy?'vulkan_tank':'customs_truck';
-   const stop=enemy?565:435;
-   s.free(enemy,truck,stop);
-   s.free(enemy,truck,stop+(enemy?105:-105));
-   idleFor(s.w,1.8);
-   assert.equal(s.stats.rears,1);
-   assert.equal(s.accidents.rear,undefined);
-   s.judge.publish();
-   const draft=s.judge.draft;
-   s.judge.damage(enemy,draft.max,'对面代劳');
-   assert.equal(draft.status,'deleted');
-   assert.equal(draft.damage[enemy],draft.max);
-   assert.equal(s.accidents.deleted,undefined);
-   assert.ok(!s.achievements.has('delete'));
-   assert.equal(s.stats.actions,0);
- }
-});
-
-test('throwing a waiting truck back across customs does not reload or reseal the road',()=>{
- const s=blank(),w=s.w;
- for(let i=0;i<7;i++)s.drop(180+i*50,2);
- const car=s.free(0,'customs_truck',432,{sweep:true,cargo:0});
- idleFor(w,.2);
- assert.equal(car.load,4);
- assert.equal(car.state,'wait');
- assert.equal(s.files.length,0);
- assert.ok(s.lock);
- s.advert('restore');
- for(let i=0;i<4;i++)s.drop(180+i*50,2);
- assert.ok(s.field.grab({u:car},car.raw.x,car.raw.y));
- assert.ok(s.field.release(canvasX(330),300));
- idleFor(w,2);
- assert.equal(car.state,'wait');
- assert.equal(car.load,4);
- assert.equal(s.lock,0);
- assert.equal(s.files.length,4);
- assert.ok(s.dispatch());
- assert.equal(s.stats.hauled,1024);
+test('archive tolerates missing, malformed and blocked storage and never writes original keys',()=>{
+  for(const raw of ['{','[]',null,'{"seen":[1,"other","snail"],"flags":{"volume":43}}']){
+    let data;
+    const a=new FieldArchive({getItem:()=>raw,setItem(k,v){assert.equal(k,RECORD_KEY);data=JSON.parse(v)}},kit);
+    const w=make({archive:a});
+    w.jobs.hide();step(w,15);
+    const first=w.book.finish();
+    assert.equal(w.book.finish(),first);
+    assert(a.save() && data.total===1);
+    assert(!a.seen.has('other'));
+    assert(data.shelf.every(s=>s.title && s.body && !/undefined|null|\{/.test(s.body)));
+    assert(data.flags.volume>=0 && data.flags.volume<=1);
+  }
+  const a=new FieldArchive({getItem(){throw Error()},setItem(){throw Error()}},kit);
+  const w=make({archive:a});w.book.finish();
+  assert(!a.save() && a.offline && a.shelf.length===1);
 });

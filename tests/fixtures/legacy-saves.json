@@ -1,0 +1,11 @@
+{
+  "clean": {},
+  "legacy": {
+    "cubk_stop_rewriting_save_v1": "{\"token\":3210,\"clearedLevels\":[1,3],\"guideDismissed\":true}",
+    "trash-vs-garbage:archive-v2": "{\"version\":2,\"runs\":9,\"stars\":{\"1\":3},\"found\":{\"sleep\":{\"t\":20}},\"events\":[\"有人在写文章\"],\"photos\":[\"snail\"],\"last\":{\"run\":9,\"hp\":[10,20]}}"
+  },
+  "damaged": {
+    "cubk_stop_rewriting_save_v1": "{\"token\":",
+    "trash-vs-garbage:archive-v2": "{\"version\":3,\"runs\":-3,\"stars\":{\"1\":8},\"found\":{\"missing\":{}},\"photos\":[\"cat\",\"cat\",null,\"missing\"],\"history\":[null,{\"hp\":[1]}]}"
+  }
+}

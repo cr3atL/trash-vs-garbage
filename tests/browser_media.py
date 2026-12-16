@@ -35,7 +35,11 @@ def media():
         ev(AUDIO)
         assert p.inner_text('.loading-pct')=='99%'
         p.wait_for_selector('#screen-title.active')
-        assert p.locator('#marquee-track').text_content().count('【')==12
+        click('#field-intro footer [data-intro-close]')
+        # The 2c2244e title separates announcements with non-breaking spaces.
+        track=p.locator('#marquee-track').text_content()
+        notices=[item.strip() for item in track.split('\xa0'*6) if item.strip()]
+        assert len(notices)==len(set(notices))==13, notices
         click('#screen-title .js-fullscreen-btn')
         p.wait_for_function('!!document.fullscreenElement')
         click('#screen-title .js-fullscreen-btn')

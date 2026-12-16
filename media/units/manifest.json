@@ -1,0 +1,2190 @@
+{
+  "width": 520,
+  "height": 400,
+  "units": [
+    {
+      "id": "json_bug",
+      "name": "硬盘拉屎 JSON",
+      "team": "trash",
+      "desc": "临死前又保存了一遍。",
+      "base": "base/json_bug.png",
+      "full": "assembled/json_bug.png",
+      "sources": [
+        "sneak-2",
+        "open-disk",
+        "eye-4"
+      ],
+      "parts": [
+        {
+          "key": "backup",
+          "x": 124,
+          "y": 346,
+          "w": 198,
+          "h": 71.47,
+          "angle": -4,
+          "mirror": false,
+          "name": "config.json.bak"
+        },
+        {
+          "key": "height",
+          "x": 152,
+          "y": 284,
+          "w": 216,
+          "h": 77.97,
+          "angle": -13,
+          "mirror": false,
+          "name": "worldHeight.json"
+        },
+        {
+          "key": "blocks",
+          "x": 178,
+          "y": 220,
+          "w": 216,
+          "h": 77.97,
+          "angle": -22,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "number": 1,
+      "credits": [
+        "sneak-2",
+        "open-disk",
+        "eye-4",
+        "paper"
+      ]
+    },
+    {
+      "id": "eunuch",
+      "name": "传话太监",
+      "team": "trash",
+      "desc": "我说收到。他说收到。我说收到。",
+      "base": "base/eunuch.png",
+      "full": "assembled/eunuch.png",
+      "sources": [
+        "goose"
+      ],
+      "parts": [
+        {
+          "key": "horn",
+          "x": 354,
+          "y": 146,
+          "w": 112,
+          "h": 208.86,
+          "angle": -67,
+          "mirror": false,
+          "name": "喊话器"
+        },
+        {
+          "key": "arrow",
+          "x": 138,
+          "y": 262,
+          "w": 212,
+          "h": 159.28,
+          "angle": -6,
+          "mirror": false,
+          "name": "传令箭头"
+        }
+      ],
+      "number": 2,
+      "credits": [
+        "goose",
+        "cone-4",
+        "wd-1"
+      ]
+    },
+    {
+      "id": "lojban",
+      "name": "逻辑语邮差",
+      "team": "trash",
+      "desc": "寄过去是你的。寄回来还是你的，运费另计。",
+      "base": "base/lojban.png",
+      "full": "assembled/lojban.png",
+      "sources": [
+        "pigeon"
+      ],
+      "parts": [
+        {
+          "key": "bag",
+          "x": 360,
+          "y": 240,
+          "w": 170,
+          "h": 166.11,
+          "angle": 12,
+          "mirror": false,
+          "name": "邮差包"
+        },
+        {
+          "key": "mail",
+          "x": 144,
+          "y": 216,
+          "w": 224,
+          "h": 162.91,
+          "angle": 23,
+          "mirror": false,
+          "name": "到付信封"
+        }
+      ],
+      "number": 3,
+      "credits": [
+        "pigeon",
+        "mail-2",
+        "air-1"
+      ]
+    },
+    {
+      "id": "customs_truck",
+      "name": "JNI 重卡",
+      "team": "trash",
+      "desc": "本人签收。纸板上写着本人。",
+      "base": "base/customs_truck.png",
+      "full": "assembled/customs_truck.png",
+      "sources": [
+        "hand2-0",
+        "van-0"
+      ],
+      "parts": [
+        {
+          "key": "driver",
+          "x": 232,
+          "y": 152,
+          "w": 90,
+          "h": 92,
+          "angle": 4,
+          "mirror": false,
+          "name": "重卡司机"
+        },
+        {
+          "key": "door",
+          "x": 244,
+          "y": 224,
+          "w": 80,
+          "h": 86,
+          "angle": -1,
+          "mirror": false,
+          "name": "重卡车门"
+        },
+        {
+          "key": "bed",
+          "x": 384,
+          "y": 208,
+          "w": 236,
+          "h": 114,
+          "angle": 0,
+          "mirror": false,
+          "name": "车厢"
+        },
+        {
+          "key": "parcel",
+          "x": 378,
+          "y": 130,
+          "w": 186,
+          "h": 146.71,
+          "angle": 10,
+          "mirror": false,
+          "name": "9.8 MB"
+        },
+        {
+          "key": "rim",
+          "x": 174,
+          "y": 286,
+          "w": 94,
+          "h": 92.61,
+          "angle": 0,
+          "mirror": false,
+          "name": "前轮"
+        },
+        {
+          "key": "rim",
+          "x": 408,
+          "y": 284,
+          "w": 98,
+          "h": 96.55,
+          "angle": 0,
+          "mirror": false,
+          "name": "后轮"
+        }
+      ],
+      "number": 4,
+      "credits": [
+        "hand2-0",
+        "van-0",
+        "pack-2",
+        "box-0"
+      ]
+    },
+    {
+      "id": "jingwei",
+      "name": "精卫填海哥",
+      "team": "trash",
+      "desc": "前面缺一块桥板。他回头看了看刚修好的桥。",
+      "base": "base/jingwei.png",
+      "full": "assembled/jingwei.png",
+      "sources": [
+        "crow-0"
+      ],
+      "parts": [
+        {
+          "key": "helmet",
+          "x": 336,
+          "y": 60,
+          "w": 142,
+          "h": 88,
+          "angle": -3,
+          "mirror": false,
+          "name": "安全帽"
+        },
+        {
+          "key": "blocks",
+          "x": 426,
+          "y": 202,
+          "w": 178,
+          "h": 64.25,
+          "angle": 60,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "number": 5,
+      "credits": [
+        "crow-0",
+        "cap-1",
+        "paper"
+      ]
+    },
+    {
+      "id": "cpp_titan",
+      "name": "操逼逼桥巨像",
+      "team": "trash",
+      "desc": "他躺下以后通车了。",
+      "base": "base/cpp_titan.png",
+      "full": "assembled/cpp_titan.png",
+      "sources": [
+        "sneak-2",
+        "glove-0",
+        "old-pcs",
+        "eye-4"
+      ],
+      "parts": [
+        {
+          "key": "bridge",
+          "x": 254,
+          "y": 86,
+          "w": 474,
+          "h": 166.46,
+          "angle": -4,
+          "mirror": false,
+          "name": "桥面"
+        },
+        {
+          "key": "blocks",
+          "x": 292,
+          "y": 284,
+          "w": 200,
+          "h": 72.19,
+          "angle": 8,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "number": 6,
+      "credits": [
+        "sneak-2",
+        "glove-0",
+        "old-pcs",
+        "eye-4",
+        "bridge-2",
+        "paper"
+      ]
+    },
+    {
+      "id": "everest",
+      "name": "珠穆朗玛峰",
+      "team": "trash",
+      "desc": "测量结果出来了，堵车。",
+      "base": "base/everest.png",
+      "full": "assembled/everest.png",
+      "sources": [
+        "everest",
+        "rat-1"
+      ],
+      "parts": [
+        {
+          "key": "ruler",
+          "x": 324,
+          "y": 132,
+          "w": 102,
+          "h": 219.73,
+          "angle": 4,
+          "mirror": false,
+          "name": "测绘标杆"
+        },
+        {
+          "key": "helmet",
+          "x": 190,
+          "y": 80,
+          "w": 80,
+          "h": 46,
+          "angle": -6,
+          "mirror": false,
+          "name": "安全帽"
+        }
+      ],
+      "number": 7,
+      "credits": [
+        "everest",
+        "rat-1",
+        "cap-1"
+      ]
+    },
+    {
+      "id": "stall",
+      "name": "摊位表",
+      "team": "trash",
+      "desc": "前车一走，计时员也走了。",
+      "base": "base/stall.png",
+      "full": "assembled/stall.png",
+      "sources": [
+        "sneak-2",
+        "watch-2"
+      ],
+      "parts": [
+        {
+          "key": "tape",
+          "x": 162,
+          "y": 254,
+          "w": 260,
+          "h": 200,
+          "angle": 0,
+          "mirror": false,
+          "name": "卷尺"
+        }
+      ],
+      "number": 8,
+      "credits": [
+        "sneak-2",
+        "watch-2",
+        "tape-3"
+      ]
+    },
+    {
+      "id": "paper",
+      "name": "Paper 卫生纸",
+      "team": "trash",
+      "desc": "备份已吸收。",
+      "base": "base/paper.png",
+      "full": "assembled/paper.png",
+      "sources": [
+        "roll",
+        "eye-4",
+        "teeth"
+      ],
+      "parts": [
+        {
+          "key": "paper",
+          "x": 356,
+          "y": 266,
+          "w": 158,
+          "h": 208,
+          "angle": -10,
+          "mirror": false,
+          "name": "连续纸"
+        },
+        {
+          "key": "blocks",
+          "x": 194,
+          "y": 312,
+          "w": 202,
+          "h": 72.91,
+          "angle": 15,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "number": 9,
+      "credits": [
+        "roll",
+        "eye-4",
+        "teeth",
+        "paper"
+      ]
+    },
+    {
+      "id": "smoker",
+      "name": "冒烟测试员",
+      "team": "trash",
+      "desc": "冒烟测试通过。确实冒烟。",
+      "base": "base/smoker.png",
+      "full": "assembled/smoker.png",
+      "sources": [
+        "frog",
+        "glove-0"
+      ],
+      "parts": [
+        {
+          "key": "smoke",
+          "x": 344,
+          "y": 190,
+          "w": 266,
+          "h": 342,
+          "angle": 5,
+          "mirror": false,
+          "name": "冒烟机箱"
+        },
+        {
+          "key": "pass",
+          "x": 358,
+          "y": 318,
+          "w": 182,
+          "h": 96.64,
+          "angle": -9,
+          "mirror": false,
+          "name": "测试通过"
+        }
+      ],
+      "number": 10,
+      "credits": [
+        "frog",
+        "glove-0",
+        "smoke-3",
+        "old-pcs",
+        "dusty-pc"
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "blocks.json 注册员",
+      "team": "trash",
+      "desc": "注册成功。本人卡在路障外面。",
+      "base": "base/registry.png",
+      "full": "assembled/registry.png",
+      "sources": [
+        "block-2",
+        "eye-4"
+      ],
+      "parts": [
+        {
+          "key": "stamp",
+          "x": 288,
+          "y": 132,
+          "w": 202,
+          "h": 206,
+          "angle": 19,
+          "mirror": false,
+          "name": "注册章"
+        },
+        {
+          "key": "block",
+          "x": 370,
+          "y": 332,
+          "w": 210,
+          "h": 88.16,
+          "angle": 5,
+          "mirror": false,
+          "name": "注册砖"
+        }
+      ],
+      "number": 11,
+      "credits": [
+        "block-2",
+        "eye-4",
+        "ink-6"
+      ]
+    },
+    {
+      "id": "debug",
+      "name": "外挂诊断",
+      "team": "trash",
+      "desc": "左轮没问题了。它已经不会转了。",
+      "base": "base/debug.png",
+      "full": "assembled/debug.png",
+      "sources": [
+        "duck"
+      ],
+      "parts": [
+        {
+          "key": "glasses",
+          "x": 238,
+          "y": 144,
+          "w": 226,
+          "h": 87.59,
+          "angle": -4,
+          "mirror": false,
+          "name": "诊断眼镜"
+        },
+        {
+          "key": "clip",
+          "x": 322,
+          "y": 258,
+          "w": 204,
+          "h": 170,
+          "angle": 14,
+          "mirror": true,
+          "name": "诊断夹"
+        }
+      ],
+      "number": 12,
+      "credits": [
+        "duck",
+        "glass-3",
+        "peg-0"
+      ]
+    },
+    {
+      "id": "rust_crab",
+      "name": "铁锈野狗",
+      "team": "garbage",
+      "desc": "东西没抢回来。狗拎回来了。",
+      "base": "base/rust_crab.png",
+      "full": "assembled/rust_crab.png",
+      "sources": [
+        "dog-flight"
+      ],
+      "parts": [
+        {
+          "key": "claw",
+          "x": 140,
+          "y": 264,
+          "w": 204,
+          "h": 149.6,
+          "angle": 14,
+          "mirror": false,
+          "name": "左钳"
+        },
+        {
+          "key": "claw",
+          "x": 322,
+          "y": 250,
+          "w": 188,
+          "h": 137.87,
+          "angle": -12,
+          "mirror": true,
+          "name": "右钳"
+        },
+        {
+          "key": "parcel",
+          "x": 376,
+          "y": 166,
+          "w": 170,
+          "h": 134.09,
+          "angle": 18,
+          "mirror": false,
+          "name": "9.8 MB"
+        }
+      ],
+      "number": 13,
+      "credits": [
+        "dog-flight",
+        "claw",
+        "box-0"
+      ]
+    },
+    {
+      "id": "fake3x",
+      "name": "3× 虚标小丑",
+      "team": "garbage",
+      "desc": "全服三人在线。两张纸板，一份外卖。",
+      "base": "base/fake3x.png",
+      "full": "assembled/fake3x.png",
+      "sources": [
+        "sd-4"
+      ],
+      "parts": [
+        {
+          "key": "clone",
+          "x": 402,
+          "y": 242,
+          "w": 158,
+          "h": 177.99,
+          "angle": 10,
+          "mirror": false,
+          "name": "挂机仔立牌"
+        },
+        {
+          "key": "cap",
+          "x": 272,
+          "y": 68,
+          "w": 206,
+          "h": 98,
+          "angle": 7,
+          "mirror": false,
+          "name": "螺旋桨帽"
+        },
+        {
+          "key": "nose",
+          "x": 94,
+          "y": 170,
+          "w": 86,
+          "h": 90.88,
+          "angle": 0,
+          "mirror": false,
+          "name": "小丑鼻"
+        },
+        {
+          "key": "three",
+          "x": 232,
+          "y": 294,
+          "w": 186,
+          "h": 127.96,
+          "angle": -9,
+          "mirror": false,
+          "name": "3× 贴纸"
+        }
+      ],
+      "number": 14,
+      "credits": [
+        "sd-4",
+        "box-0",
+        "sd-3",
+        "hat2-2",
+        "mask-1"
+      ]
+    },
+    {
+      "id": "opus_gunner",
+      "name": "无损 5.5 烧钱兵",
+      "team": "garbage",
+      "desc": "代码写到左花括号，周限到了。",
+      "base": "base/opus_gunner.png",
+      "full": "assembled/opus_gunner.png",
+      "sources": [
+        "hippo"
+      ],
+      "parts": [
+        {
+          "key": "matrix",
+          "x": 310,
+          "y": 292,
+          "w": 304,
+          "h": 166,
+          "angle": 0,
+          "mirror": false,
+          "name": "计费打印机"
+        },
+        {
+          "key": "receipt",
+          "x": 376,
+          "y": 160,
+          "w": 170,
+          "h": 218,
+          "angle": 10,
+          "mirror": false,
+          "name": "半截账单"
+        }
+      ],
+      "number": 15,
+      "credits": [
+        "hippo",
+        "pr-6",
+        "paper"
+      ]
+    },
+    {
+      "id": "nomod_orphan",
+      "name": "无 Mod 挂机仔",
+      "team": "garbage",
+      "desc": "我下楼拿个外卖。",
+      "base": "base/nomod_orphan.png",
+      "full": "assembled/nomod_orphan.png",
+      "sources": [
+        "chair",
+        "sd-3"
+      ],
+      "parts": [
+        {
+          "key": "keys",
+          "x": 252,
+          "y": 312,
+          "w": 408,
+          "h": 134,
+          "angle": 0,
+          "mirror": false,
+          "name": "断键盘"
+        },
+        {
+          "key": "hp",
+          "x": 264,
+          "y": 48,
+          "w": 286,
+          "h": 55.76,
+          "angle": 0,
+          "mirror": false,
+          "name": "挂机血条"
+        }
+      ],
+      "number": 16,
+      "credits": [
+        "chair",
+        "sd-3",
+        "broken-keyboard"
+      ]
+    },
+    {
+      "id": "vulkan_tank",
+      "name": "版本漂移车",
+      "team": "garbage",
+      "desc": "前轮更新完了。后轮正在检查更新。",
+      "base": "base/vulkan_tank.png",
+      "full": "assembled/vulkan_tank.png",
+      "sources": [
+        "drift-2"
+      ],
+      "parts": [
+        {
+          "key": "capy",
+          "x": 274,
+          "y": 138,
+          "w": 194,
+          "h": 142,
+          "angle": -2,
+          "mirror": false,
+          "name": "漂移车司机"
+        },
+        {
+          "key": "bluedoor",
+          "x": 254,
+          "y": 232,
+          "w": 136,
+          "h": 64,
+          "angle": 1,
+          "mirror": false,
+          "name": "漂移车门"
+        },
+        {
+          "key": "wheel",
+          "x": 146,
+          "y": 270,
+          "w": 100,
+          "h": 100,
+          "angle": 0,
+          "mirror": false,
+          "name": "后轮"
+        },
+        {
+          "key": "wheel",
+          "x": 398,
+          "y": 272,
+          "w": 94,
+          "h": 94,
+          "angle": 0,
+          "mirror": false,
+          "name": "前轮"
+        },
+        {
+          "key": "version",
+          "x": 102,
+          "y": 164,
+          "w": 130,
+          "h": 62.17,
+          "angle": -12,
+          "mirror": false,
+          "name": "旧版号牌"
+        }
+      ],
+      "number": 17,
+      "credits": [
+        "drift-2",
+        "capybara",
+        "glass-1",
+        "wheel-0"
+      ],
+      "alternative": {
+        "slot": 2,
+        "key": "ring",
+        "name": "加载圈备胎"
+      }
+    },
+    {
+      "id": "advent_titan",
+      "name": "降临派神作",
+      "team": "garbage",
+      "desc": "以下为实际游戏画面。请右边那位不要松手。",
+      "base": "base/advent_titan.png",
+      "full": "assembled/advent_titan.png",
+      "sources": [
+        "crt-6",
+        "everest"
+      ],
+      "parts": [
+        {
+          "key": "fanboy",
+          "x": 122,
+          "y": 290,
+          "w": 110,
+          "h": 172.78,
+          "angle": 7,
+          "mirror": false,
+          "name": "左边的信徒"
+        },
+        {
+          "key": "fanboy",
+          "x": 404,
+          "y": 284,
+          "w": 112,
+          "h": 175.92,
+          "angle": -8,
+          "mirror": true,
+          "name": "右边的信徒"
+        },
+        {
+          "key": "three",
+          "x": 410,
+          "y": 94,
+          "w": 140,
+          "h": 96.32,
+          "angle": 14,
+          "mirror": false,
+          "name": "3× 贴纸"
+        }
+      ],
+      "number": 18,
+      "credits": [
+        "crt-6",
+        "everest",
+        "suit-6"
+      ]
+    },
+    {
+      "id": "believer",
+      "name": "降临派信徒",
+      "team": "garbage",
+      "desc": "牌子在车上。他在追车。",
+      "base": "base/believer.png",
+      "full": "assembled/believer.png",
+      "sources": [
+        "suit-6"
+      ],
+      "parts": [
+        {
+          "key": "poster",
+          "x": 350,
+          "y": 178,
+          "w": 192,
+          "h": 283.53,
+          "angle": 13,
+          "mirror": false,
+          "name": "神作宣传牌"
+        }
+      ],
+      "number": 19,
+      "credits": [
+        "suit-6",
+        "box-0"
+      ]
+    },
+    {
+      "id": "star",
+      "name": "GitHub Star 贩子",
+      "team": "garbage",
+      "desc": "第一个 Star 是他自己钉的。",
+      "base": "base/star.png",
+      "full": "assembled/star.png",
+      "sources": [
+        "cardboard"
+      ],
+      "parts": [
+        {
+          "key": "wheel",
+          "x": 178,
+          "y": 326,
+          "w": 96,
+          "h": 96,
+          "angle": 0,
+          "mirror": false,
+          "name": "左轮"
+        },
+        {
+          "key": "wheel",
+          "x": 334,
+          "y": 326,
+          "w": 96,
+          "h": 96,
+          "angle": 0,
+          "mirror": false,
+          "name": "右轮"
+        },
+        {
+          "key": "repo",
+          "x": 278,
+          "y": 190,
+          "w": 326,
+          "h": 212.24,
+          "angle": -6,
+          "mirror": false,
+          "name": "项目牌"
+        },
+        {
+          "key": "star",
+          "x": 164,
+          "y": 240,
+          "w": 120,
+          "h": 113.61,
+          "angle": -9,
+          "mirror": false,
+          "name": "左星"
+        },
+        {
+          "key": "star",
+          "x": 282,
+          "y": 232,
+          "w": 130,
+          "h": 123.07,
+          "angle": 4,
+          "mirror": false,
+          "name": "中星"
+        },
+        {
+          "key": "star",
+          "x": 400,
+          "y": 216,
+          "w": 124,
+          "h": 117.39,
+          "angle": 12,
+          "mirror": false,
+          "name": "右星"
+        }
+      ],
+      "number": 20,
+      "credits": [
+        "cardboard",
+        "wheel-0",
+        "box-0",
+        "hand2-0"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "社媒营销号",
+      "team": "garbage",
+      "desc": "拍到自己出事了。",
+      "base": "base/media.png",
+      "full": "assembled/media.png",
+      "sources": [
+        "capybara"
+      ],
+      "parts": [
+        {
+          "key": "camera",
+          "x": 146,
+          "y": 214,
+          "w": 204,
+          "h": 200.96,
+          "angle": -10,
+          "mirror": false,
+          "name": "摄影机"
+        },
+        {
+          "key": "frame",
+          "x": 272,
+          "y": 202,
+          "w": 436,
+          "h": 323.75,
+          "angle": 3,
+          "mirror": false,
+          "name": "取景框"
+        }
+      ],
+      "number": 21,
+      "credits": [
+        "capybara",
+        "tv-2"
+      ]
+    },
+    {
+      "id": "swap",
+      "name": "Benchmark 修改器",
+      "team": "garbage",
+      "desc": "两边都跑完了。他把牌子换了一下。",
+      "base": "base/swap.png",
+      "full": "assembled/swap.png",
+      "sources": [
+        "sneak-2",
+        "bill-4",
+        "eye-4"
+      ],
+      "parts": [
+        {
+          "key": "fast",
+          "x": 348,
+          "y": 94,
+          "w": 290,
+          "h": 94.6,
+          "angle": 8,
+          "mirror": false,
+          "name": "快跑分牌"
+        },
+        {
+          "key": "slow",
+          "x": 162,
+          "y": 260,
+          "w": 224,
+          "h": 89.84,
+          "angle": -12,
+          "mirror": false,
+          "name": "慢跑分牌"
+        }
+      ],
+      "number": 22,
+      "credits": [
+        "sneak-2",
+        "bill-4",
+        "eye-4"
+      ]
+    },
+    {
+      "id": "laptop",
+      "name": "RTX 4060 笔记本",
+      "team": "garbage",
+      "desc": "光影开了。桌上的文件也起飞了。",
+      "base": "base/laptop.png",
+      "full": "assembled/laptop.png",
+      "sources": [
+        "crushed-laptop"
+      ],
+      "parts": [
+        {
+          "key": "fan",
+          "x": 386,
+          "y": 210,
+          "w": 192,
+          "h": 300,
+          "angle": 7,
+          "mirror": false,
+          "name": "散热风扇"
+        },
+        {
+          "key": "temp",
+          "x": 204,
+          "y": 130,
+          "w": 180,
+          "h": 74.44,
+          "angle": -10,
+          "mirror": false,
+          "name": "过热警报"
+        }
+      ],
+      "number": 23,
+      "credits": [
+        "crushed-laptop",
+        "desk-2"
+      ]
+    },
+    {
+      "id": "plum",
+      "name": "溜溜梅",
+      "team": "garbage",
+      "desc": "贴反了。现在他倒着追你。",
+      "base": "base/plum.png",
+      "full": "assembled/plum.png",
+      "sources": [
+        "pl-6",
+        "eye-4",
+        "teeth"
+      ],
+      "parts": [
+        {
+          "key": "patch",
+          "x": 372,
+          "y": 258,
+          "w": 178,
+          "h": 119.72,
+          "angle": 14,
+          "mirror": false,
+          "name": "行为补丁"
+        }
+      ],
+      "number": 24,
+      "credits": [
+        "pl-6",
+        "eye-4",
+        "teeth"
+      ]
+    },
+    {
+      "id": "father",
+      "name": "逻辑语老父亲",
+      "team": "hidden",
+      "desc": "邮差就在我旁边。钱已经寄出去了。",
+      "base": "base/father.png",
+      "full": "assembled/father.png",
+      "sources": [
+        "sd-1"
+      ],
+      "parts": [
+        {
+          "key": "phone",
+          "x": 138,
+          "y": 252,
+          "w": 204,
+          "h": 209.55,
+          "angle": -4,
+          "mirror": false,
+          "name": "座机"
+        },
+        {
+          "key": "cash",
+          "x": 354,
+          "y": 272,
+          "w": 222,
+          "h": 161.45,
+          "angle": 12,
+          "mirror": false,
+          "name": "外卖钱 20 T"
+        }
+      ],
+      "number": 25,
+      "credits": [
+        "sd-1",
+        "fax-0",
+        "air-1"
+      ]
+    },
+    {
+      "id": "jensen",
+      "name": "显卡皮衣",
+      "team": "hidden",
+      "desc": "显卡装车了。皮衣还在原地。",
+      "base": "base/jensen.png",
+      "full": "assembled/jensen.png",
+      "sources": [
+        "coat-6",
+        "frog"
+      ],
+      "parts": [
+        {
+          "key": "shades",
+          "x": 260,
+          "y": 96,
+          "w": 170,
+          "h": 76,
+          "angle": 8,
+          "mirror": false,
+          "name": "墨镜"
+        },
+        {
+          "key": "gpu",
+          "x": 276,
+          "y": 244,
+          "w": 328,
+          "h": 178,
+          "angle": -9,
+          "mirror": false,
+          "name": "显卡"
+        }
+      ],
+      "number": 26,
+      "credits": [
+        "coat-6",
+        "frog",
+        "glass-1",
+        "gpu-6"
+      ]
+    },
+    {
+      "id": "worker",
+      "name": "大炼钢工人",
+      "team": "hidden",
+      "desc": "说好给他装两条腿。仓库里只有两个轮子。",
+      "base": "base/worker.png",
+      "full": "assembled/worker.png",
+      "sources": [
+        "lift-2"
+      ],
+      "parts": [
+        {
+          "key": "forkfront",
+          "x": 230,
+          "y": 332,
+          "w": 92,
+          "h": 90,
+          "angle": 0,
+          "mirror": false,
+          "name": "叉车前轮"
+        },
+        {
+          "key": "forkback",
+          "x": 428,
+          "y": 334,
+          "w": 80,
+          "h": 82,
+          "angle": 0,
+          "mirror": false,
+          "name": "叉车后轮"
+        },
+        {
+          "key": "liftman",
+          "x": 304,
+          "y": 168,
+          "w": 122,
+          "h": 126,
+          "angle": -1,
+          "mirror": false,
+          "name": "叉车司机"
+        },
+        {
+          "key": "helmet",
+          "x": 320,
+          "y": 100,
+          "w": 132,
+          "h": 74,
+          "angle": -8,
+          "mirror": false,
+          "name": "安全帽"
+        },
+        {
+          "key": "iron",
+          "x": 116,
+          "y": 274,
+          "w": 188,
+          "h": 98.67,
+          "angle": 2,
+          "mirror": false,
+          "name": "废铁"
+        },
+        {
+          "key": "wrench",
+          "x": 312,
+          "y": 214,
+          "w": 336,
+          "h": 56.23,
+          "angle": -18,
+          "mirror": false,
+          "name": "扳手"
+        }
+      ],
+      "number": 27,
+      "credits": [
+        "lift-2",
+        "llama-0",
+        "cap-1",
+        "iron-0",
+        "hand2-0"
+      ]
+    },
+    {
+      "id": "vim",
+      "name": "不会退出 Vim 的人",
+      "team": "hidden",
+      "desc": "他说拉他出去。窗口跟着出来了。",
+      "base": "base/vim.png",
+      "full": "assembled/vim.png",
+      "sources": [],
+      "parts": [
+        {
+          "key": "help",
+          "x": 276,
+          "y": 210,
+          "w": 152,
+          "h": 190,
+          "angle": 11,
+          "mirror": false,
+          "name": "被困的人"
+        },
+        {
+          "key": "pointer",
+          "x": 414,
+          "y": 232,
+          "w": 156,
+          "h": 230,
+          "angle": -9,
+          "mirror": false,
+          "name": "鼠标箭头"
+        },
+        {
+          "key": "hand",
+          "x": 362,
+          "y": 280,
+          "w": 134,
+          "h": 153.44,
+          "angle": 19,
+          "mirror": false,
+          "name": "抓鼠标的手"
+        }
+      ],
+      "number": 28,
+      "credits": [
+        "dog-stuck",
+        "glove-0"
+      ]
+    },
+    {
+      "id": "tuxzz",
+      "name": "tuxzz",
+      "team": "hidden",
+      "desc": "多出来的血条折一下正好搭到对岸。",
+      "base": "base/tuxzz.png",
+      "full": "assembled/tuxzz.png",
+      "sources": [
+        "suit-0",
+        "glass-3"
+      ],
+      "parts": [
+        {
+          "key": "fakehp",
+          "x": 250,
+          "y": 308,
+          "w": 396,
+          "h": 85.18,
+          "angle": 5,
+          "mirror": false,
+          "name": "假血条"
+        },
+        {
+          "key": "loupe",
+          "x": 342,
+          "y": 190,
+          "w": 156,
+          "h": 268,
+          "angle": 4,
+          "mirror": false,
+          "name": "放大镜"
+        }
+      ],
+      "number": 29,
+      "credits": [
+        "suit-0",
+        "glass-3",
+        "box-0",
+        "mag-5"
+      ]
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "team": "hidden",
+      "desc": "两边都在追它。",
+      "base": "base/sodium.png",
+      "full": "assembled/sodium.png",
+      "sources": [
+        "salt-0",
+        "eye-4"
+      ],
+      "parts": [
+        {
+          "key": "kicks",
+          "x": 180,
+          "y": 324,
+          "w": 150,
+          "h": 84.16,
+          "angle": 7,
+          "mirror": true,
+          "name": "左鞋"
+        },
+        {
+          "key": "kicks",
+          "x": 328,
+          "y": 314,
+          "w": 164,
+          "h": 92.01,
+          "angle": -14,
+          "mirror": false,
+          "name": "右鞋"
+        },
+        {
+          "key": "na",
+          "x": 242,
+          "y": 234,
+          "w": 116,
+          "h": 91.06,
+          "angle": 10,
+          "mirror": false,
+          "name": "Na 贴纸"
+        }
+      ],
+      "number": 30,
+      "credits": [
+        "salt-0",
+        "eye-4",
+        "sneak-2"
+      ]
+    },
+    {
+      "id": "netdisk_menu",
+      "name": "网盘右键菜单",
+      "team": "guest",
+      "desc": "司机未响应。车还在开。",
+      "base": "base/netdisk_menu.png",
+      "full": "assembled/netdisk_menu.png",
+      "sources": [
+        "folder-0",
+        "mouse"
+      ],
+      "parts": [
+        {
+          "key": "menu",
+          "x": 238,
+          "y": 176,
+          "w": 356,
+          "h": 267,
+          "angle": -3,
+          "mirror": false,
+          "name": "网盘右键菜单"
+        },
+        {
+          "key": "pointer",
+          "x": 390,
+          "y": 250,
+          "w": 166,
+          "h": 234,
+          "angle": -5,
+          "mirror": false,
+          "name": "鼠标箭头"
+        },
+        {
+          "key": "hand",
+          "x": 344,
+          "y": 286,
+          "w": 142,
+          "h": 162.6,
+          "angle": 26,
+          "mirror": false,
+          "name": "抓鼠标的手"
+        }
+      ],
+      "number": 31,
+      "credits": [
+        "folder-0",
+        "mouse",
+        "glove-0"
+      ]
+    },
+    {
+      "id": "axolotl",
+      "name": "美西螈安装工",
+      "team": "guest",
+      "desc": "未找到 Java，正在安装第 245 份。",
+      "base": "base/axolotl.png",
+      "full": "assembled/axolotl.png",
+      "sources": [
+        "ax-0"
+      ],
+      "parts": [
+        {
+          "key": "helmet",
+          "x": 162,
+          "y": 152,
+          "w": 230,
+          "h": 136,
+          "angle": -18,
+          "mirror": false,
+          "name": "安全帽"
+        },
+        {
+          "key": "java",
+          "x": 352,
+          "y": 274,
+          "w": 218,
+          "h": 171.95,
+          "angle": 10,
+          "mirror": false,
+          "name": "第 245 份 Java"
+        }
+      ],
+      "number": 32,
+      "credits": [
+        "ax-0",
+        "cap-1",
+        "box-0"
+      ]
+    },
+    {
+      "id": "logger",
+      "name": "零日志诊断员",
+      "team": "guest",
+      "desc": "在发动机启动前，成功导出了全部 0 份日志。",
+      "base": "base/logger.png",
+      "full": "assembled/logger.png",
+      "sources": [
+        "pr-4",
+        "eye-4"
+      ],
+      "parts": [
+        {
+          "key": "report",
+          "x": 276,
+          "y": 136,
+          "w": 256,
+          "h": 224.47,
+          "angle": 3,
+          "mirror": false,
+          "name": "零日志报告"
+        }
+      ],
+      "number": 33,
+      "credits": [
+        "pr-4",
+        "eye-4",
+        "paper"
+      ]
+    },
+    {
+      "id": "loader",
+      "name": "内啥加载圈",
+      "team": "guest",
+      "desc": "我把动画关了。怎么它又转了？",
+      "base": "base/loader.png",
+      "full": "assembled/loader.png",
+      "sources": [
+        "wheel-0"
+      ],
+      "parts": [
+        {
+          "key": "ring",
+          "x": 250,
+          "y": 200,
+          "w": 354,
+          "h": 354,
+          "angle": 0,
+          "mirror": false,
+          "name": "加载圈备胎"
+        },
+        {
+          "key": "stop",
+          "x": 252,
+          "y": 200,
+          "w": 126,
+          "h": 126,
+          "angle": 4,
+          "mirror": false,
+          "name": "暂停键"
+        }
+      ],
+      "number": 34,
+      "credits": [
+        "wheel-0"
+      ]
+    },
+    {
+      "id": "snail",
+      "name": "光纤提速蜗牛",
+      "team": "guest",
+      "desc": "车还没出海关。快递到了。",
+      "base": "base/snail.png",
+      "full": "assembled/snail.png",
+      "sources": [
+        "sd-5"
+      ],
+      "parts": [
+        {
+          "key": "parcel",
+          "x": 222,
+          "y": 118,
+          "w": 210,
+          "h": 165.64,
+          "angle": -7,
+          "mirror": false,
+          "name": "9.8 MB"
+        },
+        {
+          "key": "three",
+          "x": 338,
+          "y": 202,
+          "w": 146,
+          "h": 100.44,
+          "angle": 11,
+          "mirror": false,
+          "name": "3× 贴纸"
+        }
+      ],
+      "number": 35,
+      "credits": [
+        "sd-5",
+        "box-0"
+      ]
+    }
+  ],
+  "items": {
+    "backup": {
+      "name": "config.json.bak",
+      "file": "parts/backup.png",
+      "width": 374,
+      "height": 135,
+      "sources": [
+        "paper"
+      ]
+    },
+    "height": {
+      "name": "worldHeight.json",
+      "file": "parts/height.png",
+      "width": 374,
+      "height": 135,
+      "sources": [
+        "paper"
+      ]
+    },
+    "blocks": {
+      "name": "blocks.json",
+      "file": "parts/blocks.png",
+      "width": 374,
+      "height": 135,
+      "sources": [
+        "paper"
+      ]
+    },
+    "horn": {
+      "name": "喊话器",
+      "file": "parts/horn.png",
+      "width": 222,
+      "height": 414,
+      "sources": [
+        "cone-4"
+      ]
+    },
+    "arrow": {
+      "name": "传令箭头",
+      "file": "parts/arrow.png",
+      "width": 374,
+      "height": 281,
+      "sources": [
+        "wd-1"
+      ]
+    },
+    "bag": {
+      "name": "邮差包",
+      "file": "parts/bag.png",
+      "width": 262,
+      "height": 256,
+      "sources": [
+        "mail-2"
+      ]
+    },
+    "mail": {
+      "name": "到付信封",
+      "file": "parts/mail.png",
+      "width": 374,
+      "height": 272,
+      "sources": [
+        "air-1"
+      ]
+    },
+    "driver": {
+      "name": "重卡司机",
+      "file": "parts/driver.png",
+      "width": 250,
+      "height": 272,
+      "sources": [
+        "pack-2"
+      ]
+    },
+    "door": {
+      "name": "重卡车门",
+      "file": "parts/door.png",
+      "width": 270,
+      "height": 285,
+      "sources": [
+        "van-0"
+      ]
+    },
+    "bed": {
+      "name": "车厢",
+      "file": "parts/bed.png",
+      "width": 478,
+      "height": 199,
+      "sources": [
+        "van-0"
+      ]
+    },
+    "parcel": {
+      "name": "9.8 MB",
+      "file": "parts/parcel.png",
+      "width": 374,
+      "height": 295,
+      "sources": [
+        "box-0"
+      ]
+    },
+    "rim": {
+      "name": "重卡车轮",
+      "file": "parts/rim.png",
+      "width": 270,
+      "height": 266,
+      "sources": [
+        "van-0"
+      ]
+    },
+    "helmet": {
+      "name": "安全帽",
+      "file": "parts/helmet.png",
+      "width": 278,
+      "height": 215,
+      "sources": [
+        "cap-1"
+      ]
+    },
+    "bridge": {
+      "name": "桥面",
+      "file": "parts/bridge.png",
+      "width": 504,
+      "height": 177,
+      "sources": [
+        "bridge-2"
+      ]
+    },
+    "ruler": {
+      "name": "测绘标杆",
+      "file": "parts/ruler.png",
+      "width": 188,
+      "height": 405,
+      "sources": []
+    },
+    "tape": {
+      "name": "卷尺",
+      "file": "parts/tape.png",
+      "width": 424,
+      "height": 270,
+      "sources": [
+        "tape-3"
+      ]
+    },
+    "paper": {
+      "name": "连续纸",
+      "file": "parts/paper.png",
+      "width": 202,
+      "height": 320,
+      "sources": [
+        "paper"
+      ]
+    },
+    "smoke": {
+      "name": "冒烟机箱",
+      "file": "parts/smoke.png",
+      "width": 332,
+      "height": 464,
+      "sources": [
+        "smoke-3",
+        "old-pcs",
+        "dusty-pc"
+      ]
+    },
+    "pass": {
+      "name": "测试通过",
+      "file": "parts/pass.png",
+      "width": 258,
+      "height": 137,
+      "sources": []
+    },
+    "stamp": {
+      "name": "注册章",
+      "file": "parts/stamp.png",
+      "width": 318,
+      "height": 410,
+      "sources": [
+        "ink-6"
+      ]
+    },
+    "block": {
+      "name": "注册砖",
+      "file": "parts/block.png",
+      "width": 374,
+      "height": 157,
+      "sources": [
+        "block-2"
+      ]
+    },
+    "glasses": {
+      "name": "诊断眼镜",
+      "file": "parts/glasses.png",
+      "width": 338,
+      "height": 131,
+      "sources": [
+        "glass-3"
+      ]
+    },
+    "clip": {
+      "name": "诊断夹",
+      "file": "parts/clip.png",
+      "width": 310,
+      "height": 302,
+      "sources": [
+        "peg-0"
+      ]
+    },
+    "claw": {
+      "name": "蟹钳",
+      "file": "parts/claw.png",
+      "width": 330,
+      "height": 242,
+      "sources": [
+        "claw"
+      ]
+    },
+    "clone": {
+      "name": "挂机仔立牌",
+      "file": "parts/clone.png",
+      "width": 332,
+      "height": 374,
+      "sources": [
+        "box-0",
+        "sd-3"
+      ]
+    },
+    "cap": {
+      "name": "螺旋桨帽",
+      "file": "parts/cap.png",
+      "width": 304,
+      "height": 226,
+      "sources": [
+        "hat2-2"
+      ]
+    },
+    "nose": {
+      "name": "小丑鼻",
+      "file": "parts/nose.png",
+      "width": 194,
+      "height": 205,
+      "sources": [
+        "mask-1"
+      ]
+    },
+    "three": {
+      "name": "3× 贴纸",
+      "file": "parts/three.png",
+      "width": 266,
+      "height": 183,
+      "sources": []
+    },
+    "matrix": {
+      "name": "计费打印机",
+      "file": "parts/matrix.png",
+      "width": 384,
+      "height": 225,
+      "sources": [
+        "pr-6"
+      ]
+    },
+    "receipt": {
+      "name": "半截账单",
+      "file": "parts/receipt.png",
+      "width": 284,
+      "height": 362,
+      "sources": [
+        "paper"
+      ]
+    },
+    "keys": {
+      "name": "断键盘",
+      "file": "parts/keys.png",
+      "width": 484,
+      "height": 241,
+      "sources": [
+        "broken-keyboard"
+      ]
+    },
+    "hp": {
+      "name": "挂机血条",
+      "file": "parts/hp.png",
+      "width": 436,
+      "height": 85,
+      "sources": []
+    },
+    "capy": {
+      "name": "漂移车司机",
+      "file": "parts/capy.png",
+      "width": 328,
+      "height": 237,
+      "sources": [
+        "capybara",
+        "glass-1"
+      ]
+    },
+    "bluedoor": {
+      "name": "漂移车门",
+      "file": "parts/bluedoor.png",
+      "width": 404,
+      "height": 175,
+      "sources": [
+        "drift-2"
+      ]
+    },
+    "wheel": {
+      "name": "漂移车轮",
+      "file": "parts/wheel.png",
+      "width": 312,
+      "height": 312,
+      "sources": [
+        "wheel-0"
+      ]
+    },
+    "version": {
+      "name": "旧版号牌",
+      "file": "parts/version.png",
+      "width": 230,
+      "height": 110,
+      "sources": []
+    },
+    "fanboy": {
+      "name": "抬屏人",
+      "file": "parts/fanboy.png",
+      "width": 198,
+      "height": 311,
+      "sources": [
+        "suit-6"
+      ]
+    },
+    "poster": {
+      "name": "神作宣传牌",
+      "file": "parts/poster.png",
+      "width": 258,
+      "height": 381,
+      "sources": [
+        "box-0"
+      ]
+    },
+    "repo": {
+      "name": "项目牌",
+      "file": "parts/repo.png",
+      "width": 384,
+      "height": 250,
+      "sources": [
+        "box-0"
+      ]
+    },
+    "star": {
+      "name": "铁星星",
+      "file": "parts/star.png",
+      "width": 244,
+      "height": 231,
+      "sources": [
+        "hand2-0"
+      ]
+    },
+    "camera": {
+      "name": "摄影机",
+      "file": "parts/camera.png",
+      "width": 336,
+      "height": 331,
+      "sources": [
+        "tv-2"
+      ]
+    },
+    "frame": {
+      "name": "取景框",
+      "file": "parts/frame.png",
+      "width": 470,
+      "height": 349,
+      "sources": []
+    },
+    "fast": {
+      "name": "快跑分牌",
+      "file": "parts/fast.png",
+      "width": 374,
+      "height": 122,
+      "sources": []
+    },
+    "slow": {
+      "name": "慢跑分牌",
+      "file": "parts/slow.png",
+      "width": 374,
+      "height": 150,
+      "sources": []
+    },
+    "fan": {
+      "name": "散热风扇",
+      "file": "parts/fan.png",
+      "width": 242,
+      "height": 377,
+      "sources": [
+        "desk-2"
+      ]
+    },
+    "temp": {
+      "name": "过热警报",
+      "file": "parts/temp.png",
+      "width": 266,
+      "height": 110,
+      "sources": []
+    },
+    "patch": {
+      "name": "行为补丁",
+      "file": "parts/patch.png",
+      "width": 226,
+      "height": 152,
+      "sources": []
+    },
+    "phone": {
+      "name": "座机",
+      "file": "parts/phone.png",
+      "width": 294,
+      "height": 302,
+      "sources": [
+        "fax-0"
+      ]
+    },
+    "cash": {
+      "name": "外卖钱 20 T",
+      "file": "parts/cash.png",
+      "width": 374,
+      "height": 272,
+      "sources": [
+        "air-1"
+      ]
+    },
+    "shades": {
+      "name": "墨镜",
+      "file": "parts/shades.png",
+      "width": 328,
+      "height": 186,
+      "sources": [
+        "glass-1"
+      ]
+    },
+    "gpu": {
+      "name": "显卡",
+      "file": "parts/gpu.png",
+      "width": 446,
+      "height": 301,
+      "sources": [
+        "gpu-6"
+      ]
+    },
+    "forkfront": {
+      "name": "叉车前轮",
+      "file": "parts/forkfront.png",
+      "width": 294,
+      "height": 294,
+      "sources": [
+        "lift-2"
+      ]
+    },
+    "forkback": {
+      "name": "叉车后轮",
+      "file": "parts/forkback.png",
+      "width": 264,
+      "height": 264,
+      "sources": [
+        "lift-2"
+      ]
+    },
+    "liftman": {
+      "name": "叉车司机",
+      "file": "parts/liftman.png",
+      "width": 266,
+      "height": 292,
+      "sources": [
+        "llama-0"
+      ]
+    },
+    "iron": {
+      "name": "废铁",
+      "file": "parts/iron.png",
+      "width": 322,
+      "height": 169,
+      "sources": [
+        "iron-0"
+      ]
+    },
+    "wrench": {
+      "name": "扳手",
+      "file": "parts/wrench.png",
+      "width": 478,
+      "height": 80,
+      "sources": [
+        "hand2-0"
+      ]
+    },
+    "help": {
+      "name": "被困的人",
+      "file": "parts/help.png",
+      "width": 264,
+      "height": 308,
+      "sources": [
+        "dog-stuck"
+      ]
+    },
+    "pointer": {
+      "name": "鼠标箭头",
+      "file": "parts/pointer.png",
+      "width": 266,
+      "height": 351,
+      "sources": []
+    },
+    "hand": {
+      "name": "抓鼠标的手",
+      "file": "parts/hand.png",
+      "width": 262,
+      "height": 300,
+      "sources": [
+        "glove-0"
+      ]
+    },
+    "fakehp": {
+      "name": "假血条",
+      "file": "parts/fakehp.png",
+      "width": 530,
+      "height": 114,
+      "sources": [
+        "box-0"
+      ]
+    },
+    "loupe": {
+      "name": "放大镜",
+      "file": "parts/loupe.png",
+      "width": 204,
+      "height": 359,
+      "sources": [
+        "mag-5"
+      ]
+    },
+    "kicks": {
+      "name": "跑鞋",
+      "file": "parts/kicks.png",
+      "width": 344,
+      "height": 193,
+      "sources": [
+        "sneak-2"
+      ]
+    },
+    "na": {
+      "name": "Na 贴纸",
+      "file": "parts/na.png",
+      "width": 200,
+      "height": 157,
+      "sources": []
+    },
+    "menu": {
+      "name": "网盘右键菜单",
+      "file": "parts/menu.png",
+      "width": 432,
+      "height": 324,
+      "sources": []
+    },
+    "java": {
+      "name": "第 245 份 Java",
+      "file": "parts/java.png",
+      "width": 374,
+      "height": 295,
+      "sources": [
+        "box-0"
+      ]
+    },
+    "report": {
+      "name": "零日志报告",
+      "file": "parts/report.png",
+      "width": 406,
+      "height": 356,
+      "sources": [
+        "paper"
+      ]
+    },
+    "ring": {
+      "name": "加载圈备胎",
+      "file": "parts/ring.png",
+      "width": 344,
+      "height": 344,
+      "sources": [
+        "wheel-0"
+      ]
+    },
+    "stop": {
+      "name": "暂停键",
+      "file": "parts/stop.png",
+      "width": 176,
+      "height": 176,
+      "sources": []
+    }
+  },
+  "reviewOnly": true,
+  "version": 1,
+  "licenseFile": "sources.html",
+  "sourceFile": "sources.json"
+}

@@ -254,6 +254,7 @@ function ledger(d){
    (installed.length?'<p>找到新的硬件　'+installed.join('、')+'</p>':'')+
    (d.combos?.length?'<p>组合　'+combos.filter(c=>d.combos.includes(c[0])).map(c=>c[1]).join('、')+'</p>':'')+
    (d.bonds?.length?'<p>羁绊　'+bonds.filter(c=>d.bonds.includes(c[0])).map(c=>c[1]).join('、')+'</p>':'')+
+   (d.detached||d.refitted||d.swings?`<p>拆下 ${Number(d.detached)||0} 件，装上 ${Number(d.refitted)||0} 件，手持命中 ${Number(d.swings)||0} 次。</p>`:'')+
    (flight?`<p>${escape(flight.unit)} 飞了 ${flight.count} 趟，累计 ${flight.distance} 格，净移 ${flight.net} 格。全军累计 ${d.flight} 格。</p>`:'')+
    (d.charges?`<details><summary>查账 · ${d.seconds} 游戏秒 / ${d.t} 跑分秒</summary>
      <p>${receipt||(!d.spent&&!d.sleep?'人间清醒（财务部版） · 支出 0 T':'未支出')}<br>回收 ${d.refund} T，击杀 ${d.bounty} T，占点 ${d.captures} 次。技术债 ${d.debt}，重写 ${d.rewrites} 次。</p>
@@ -284,6 +285,18 @@ function finalPage() {
   on('goBack',archive);
   font();
 }
+// Previously collected articles remain readable after unifying the two entries.
+// Never rewrite the other version's save, or render strings from it as markup.
+function previousFieldReports(){
+  try{
+    const old=JSON.parse(localStorage.getItem('trash-vs-garbage:field-v1'));
+    const items=Array.isArray(old?.shelf)?old.shelf.slice(0,16).filter(r=>typeof r?.title==='string'&&typeof r.body==='string'):[];
+    if(!items.length)return '';
+    return '<details id="field-shelf"><summary>物理战场旧报　'+items.length+' 篇</summary>'+
+      items.map(r=>'<details><summary>'+escape(r.title.slice(0,140))+'</summary><p>'+escape(r.body.slice(0,950)).replaceAll('\n','<br>')+'</p></details>').join('')+'</details>';
+  }catch{return ''}
+}
+
 export function archive() {
   const count = status(), total = accidents.length;
   const {percent,finished} = museum();
@@ -294,6 +307,7 @@ export function archive() {
     ${prefs.history.length>1?`<details><summary>翻旧账　最近 ${prefs.history.length} 局</summary>
       ${prefs.history.map((d,i)=>`<button class="link old" data-issue="${i}">#${d.run}　${d.player?'蓝':'红'}方　${stamp(d.t)}　${d.hp.join(' ∶ ')}　${d.sleep?'睡了':d.player===d.winner?'赢':d.winner<0?'双输':'输'}</button>`).join('')}</details>`:''}
     <details open><summary>隐藏结局　${prefs.endings.length} / ${endings.length}</summary>${medalList(prefs.endings,true)}</details>
+    ${previousFieldReports()}
     ${discoveries()}
     <h3>事故战报　${count} / ${total}</h3>
     <ol class="articles">${storyList(accidents.map(a=>a.id))}</ol>
@@ -333,6 +347,5 @@ export function book(briefs=false) {
 }
 export function credit() {
   show('素材出处',`<h2>图片仅供参考，实物更糊。</h2><p>根据 ${link('cubk 的原文','https://cubk.cn/articles/stop-rewriting-minecraft-stuff-with-llm')} 玩梗。战报、聊天、广告和对局均属虚构。</p><p>界面和音效参考 ${link('钓蟹达人','https://cubk.cn/rust/')}。垃圾桶、目录、地平线和跑分图沿用项目素材。</p>`+
-    listSources()+`<p>针式打印机${link('录音前五秒','https://commons.wikimedia.org/wiki/File:Star-LC-10-printer-01.ogg')} · Priwo，公有领域。</p>
-    <p>${link('缝合像素字体','https://github.com/TakWolf/fusion-pixel-font')} · TakWolf　${link('OFL 及相关许可','assets/font/LICENSES.txt')}</p>`);
+    listSources()+`<p>${link('缝合像素字体','https://github.com/TakWolf/fusion-pixel-font')} · TakWolf　${link('OFL 及相关许可','assets/font/LICENSES.txt')}</p>`);
 }

@@ -1,0 +1,644 @@
+{
+  "cuts": {
+    "disk": {
+      "file": "art/disk.png",
+      "width": 469,
+      "height": 400,
+      "sha256": "f3b6f26ed15c701bb7a2d976107ea536458ddff6d31752a44a68e844930b959c",
+      "name": "硬盘核心",
+      "source": "open-disk",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg#Licensing",
+      "original": "https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg",
+      "author": "Zzubnik"
+    },
+    "crt": {
+      "file": "art/crt.png",
+      "width": 319,
+      "height": 400,
+      "sha256": "4bd3c2e98c055ec5732928b48dcfc0e2eaff8bcc0b3b8997a3fb68bbe464e557",
+      "name": "蓝方老显示器",
+      "source": "old-pcs",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Old_computers.jpg",
+      "author": "Leif K-Brooks"
+    },
+    "strip": {
+      "file": "art/strip.png",
+      "width": 492,
+      "height": 182,
+      "sha256": "4becc9b886a6ae44f3719f1d273c32284cbbb9921a7ced14029a757565febf3f",
+      "name": "接线板",
+      "source": "strip",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Awesome_extension_cord_with_power_strip.jpg",
+      "author": "Dmitry G"
+    },
+    "plug": {
+      "file": "art/plug.png",
+      "width": 210,
+      "height": 110,
+      "sha256": "01a3e0714ecebb26199a3d65c773bc27d948d2c6cedd080fd2c47cfe943b7c0f",
+      "name": "掉下来的插头",
+      "source": "strip",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Awesome_extension_cord_with_power_strip.jpg",
+      "author": "Dmitry G"
+    },
+    "numpad": {
+      "file": "art/numpad.png",
+      "width": 442,
+      "height": 400,
+      "sha256": "ad79a79a2b46fcbab94cffe40b4c6c664f360874bb0a78db58716c67e66d6e18",
+      "name": "拆散的数字键盘",
+      "source": "numpad",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Benq_broken_keyboard.JPG",
+      "author": "Santeri Viinamäki"
+    },
+    "archive": {
+      "file": "art/archive.png",
+      "width": 367,
+      "height": 400,
+      "sha256": "3b7e2553d5cc6b9ac719c95000b7dd87bdd5f55de09681da0a3270f24f521f8e",
+      "name": "堆成山的文件",
+      "source": "documents",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:FileStack.jpg",
+      "author": "Niklas Bildhauer"
+    },
+    "bin": {
+      "file": "art/bin.png",
+      "width": 37,
+      "height": 90,
+      "sha256": "a624f81c94f2b7394d07e50357970c285bb46877f341634fffcfa114a979e805",
+      "name": "路边垃圾桶",
+      "source": "bin-line",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:The_wheelie_bin_ballet.jpg",
+      "author": "s2art"
+    }
+  },
+  "images": {
+    "red-sign": {
+      "file": "art/red-sign.png",
+      "width": 229,
+      "height": 88,
+      "sha256": "5096b4a79a3781bab8d36c16053db19396f4e6de4a60c3e783e6f2e25f7ed16b",
+      "sources": [],
+      "text": "TRASH"
+    },
+    "blue-sign": {
+      "file": "art/blue-sign.png",
+      "width": 307,
+      "height": 88,
+      "sha256": "b6bb30cc2649e9a739806a04568b800e521e9bd018c1b32123d9019861036889",
+      "sources": [],
+      "text": "GARBAGE"
+    },
+    "archive": {
+      "file": "art/archive.png",
+      "width": 367,
+      "height": 400,
+      "sources": [
+        "photo:documents"
+      ],
+      "sha256": "3b7e2553d5cc6b9ac719c95000b7dd87bdd5f55de09681da0a3270f24f521f8e"
+    },
+    "blocks": {
+      "file": "../units/parts/blocks.png",
+      "width": 374,
+      "height": 135,
+      "sources": [
+        "paper"
+      ],
+      "sha256": "8501e137baa22eea96709812c60d5752604aa717f4263e4344fcfda7c8d582d8"
+    },
+    "height": {
+      "file": "../units/parts/height.png",
+      "width": 374,
+      "height": 135,
+      "sources": [
+        "paper"
+      ],
+      "sha256": "712f28a5e0da1151b3209c391c723289a707342a6115b0b977e7e1929544b18e"
+    },
+    "matrix": {
+      "file": "../units/parts/matrix.png",
+      "width": 384,
+      "height": 225,
+      "sources": [
+        "pr-6"
+      ],
+      "sha256": "5c10bb52e68e754c5259bc411e92229e43a07b98b96396f48e3b1ea6a0ae4467"
+    },
+    "strip": {
+      "file": "art/strip.png",
+      "width": 492,
+      "height": 182,
+      "sources": [
+        "photo:strip"
+      ],
+      "sha256": "4becc9b886a6ae44f3719f1d273c32284cbbb9921a7ced14029a757565febf3f"
+    },
+    "disk": {
+      "file": "art/disk.png",
+      "width": 469,
+      "height": 400,
+      "sources": [
+        "photo:open-disk"
+      ],
+      "sha256": "f3b6f26ed15c701bb7a2d976107ea536458ddff6d31752a44a68e844930b959c"
+    },
+    "crt": {
+      "file": "art/crt.png",
+      "width": 319,
+      "height": 400,
+      "sources": [
+        "photo:old-pcs"
+      ],
+      "sha256": "4bd3c2e98c055ec5732928b48dcfc0e2eaff8bcc0b3b8997a3fb68bbe464e557"
+    },
+    "fan": {
+      "file": "../units/parts/fan.png",
+      "width": 242,
+      "height": 377,
+      "sources": [
+        "desk-2"
+      ],
+      "sha256": "a0d44e5b7a5a2540d62953ee583be51f44b95ce0579e3195a36e028e4dea3719"
+    },
+    "fast": {
+      "file": "../units/parts/fast.png",
+      "width": 374,
+      "height": 122,
+      "sources": [],
+      "sha256": "8d83714cb52e70dad3048fa2e067476ba0db225ccd8d00aaa9040b0f3ae6df69"
+    },
+    "numpad": {
+      "file": "art/numpad.png",
+      "width": 442,
+      "height": 400,
+      "sources": [
+        "photo:numpad"
+      ],
+      "sha256": "ad79a79a2b46fcbab94cffe40b4c6c664f360874bb0a78db58716c67e66d6e18"
+    },
+    "gpu": {
+      "file": "../units/parts/gpu.png",
+      "width": 446,
+      "height": 301,
+      "sources": [
+        "gpu-6"
+      ],
+      "sha256": "45c5a1957b27482e95618f3c8c4cec20c1df8a20e96f2de11d4dd9735f92c2bc"
+    },
+    "three": {
+      "file": "../units/parts/three.png",
+      "width": 266,
+      "height": 183,
+      "sources": [],
+      "sha256": "85864b16a50cf224ad0de3483b09f8352917f68cd591054ede83a69202c40d63"
+    },
+    "kicks": {
+      "file": "../units/parts/kicks.png",
+      "width": 344,
+      "height": 193,
+      "sources": [
+        "sneak-2"
+      ],
+      "sha256": "9c7c91a7b8668f98e8796bc1bf2539a1faa38750e17fc55f502bab4301342dbc"
+    },
+    "hand": {
+      "file": "../units/parts/hand.png",
+      "width": 262,
+      "height": 300,
+      "sources": [
+        "glove-0"
+      ],
+      "sha256": "f0db1be5ba245f100dec83d506e97a4feadb391d009515526dc8a3acc13ac88b"
+    },
+    "phone": {
+      "file": "../units/parts/phone.png",
+      "width": 294,
+      "height": 302,
+      "sources": [
+        "fax-0"
+      ],
+      "sha256": "9f99501737a713c38dcea595d9119be38ab0db9b65535182caedd6bdacabf9e5"
+    },
+    "glasses": {
+      "file": "../units/parts/glasses.png",
+      "width": 338,
+      "height": 131,
+      "sources": [
+        "glass-3"
+      ],
+      "sha256": "7e6f4217a18bc99b3731f3900023562b4fb6867ee33345f5d568086520a8691b"
+    },
+    "bin": {
+      "file": "art/bin.png",
+      "width": 37,
+      "height": 90,
+      "sources": [
+        "photo:bin-line"
+      ],
+      "sha256": "a624f81c94f2b7394d07e50357970c285bb46877f341634fffcfa114a979e805"
+    },
+    "plug": {
+      "file": "art/plug.png",
+      "width": 210,
+      "height": 110,
+      "sources": [
+        "photo:strip"
+      ],
+      "sha256": "01a3e0714ecebb26199a3d65c773bc27d948d2c6cedd080fd2c47cfe943b7c0f"
+    },
+    "bridge": {
+      "file": "../units/parts/bridge.png",
+      "width": 504,
+      "height": 177,
+      "sources": [
+        "bridge-2"
+      ],
+      "sha256": "1583969c8672400705458f99c849c14ea114739dfc8b67ea90d8d7c5e26a785b"
+    },
+    "iron": {
+      "file": "../units/parts/iron.png",
+      "width": 322,
+      "height": 169,
+      "sources": [
+        "iron-0"
+      ],
+      "sha256": "983e7be2008b7db962c47a9ec594d1858587c5f4061985e22af050fc55ca3925"
+    },
+    "wrench": {
+      "file": "../units/parts/wrench.png",
+      "width": 478,
+      "height": 80,
+      "sources": [
+        "hand2-0"
+      ],
+      "sha256": "8f191c5c687e72b7388af34787b50f4bc15da73710296ea0486ee67516fa6f30"
+    },
+    "arrow": {
+      "file": "../units/parts/arrow.png",
+      "width": 374,
+      "height": 281,
+      "sources": [
+        "wd-1"
+      ],
+      "sha256": "d455094be50227dbae1478ff4c40eeca7f935f5c656d221ba3ee0958f09eeb55"
+    },
+    "block": {
+      "file": "../units/parts/block.png",
+      "width": 374,
+      "height": 157,
+      "sources": [
+        "block-2"
+      ],
+      "sha256": "a6ff1e81b0747431ab47a686687c1fb64fc5e81b8d0f5bcfabfb13c9641166f1"
+    },
+    "paper": {
+      "file": "../units/parts/paper.png",
+      "width": 202,
+      "height": 320,
+      "sources": [
+        "paper"
+      ],
+      "sha256": "32ee74cd6e3248a673a5efd3534f46775532a3bc0b8b9485887f045eafdcdbbc"
+    },
+    "stop": {
+      "file": "../units/parts/stop.png",
+      "width": 176,
+      "height": 176,
+      "sources": [],
+      "sha256": "3861dce39d919a143725108d568cf068ce16962a27d8dcf3dfa52a89df1aa452"
+    },
+    "hp": {
+      "file": "../units/parts/hp.png",
+      "width": 436,
+      "height": 85,
+      "sources": [],
+      "sha256": "805828928b3013c2a4d7ec599cb84f54b6fa673977472be0ef93bb90299fe830"
+    },
+    "fakehp": {
+      "file": "../units/parts/fakehp.png",
+      "width": 530,
+      "height": 114,
+      "sources": [
+        "box-0"
+      ],
+      "sha256": "3ec09b303ae7924e49dfd8c9840ee6e2e3dc88114c927387c3be6739b93f40ef"
+    },
+    "pointer": {
+      "file": "../units/parts/pointer.png",
+      "width": 266,
+      "height": 351,
+      "sources": [],
+      "sha256": "92158affa30719259fb4880ae2bf837ddd5820ae9b0951b3228b8ac35e53af13"
+    },
+    "ring": {
+      "file": "../units/parts/ring.png",
+      "width": 344,
+      "height": 344,
+      "sources": [
+        "wheel-0"
+      ],
+      "sha256": "a4e5d03da56cefd9bc0c54525e41d7e5d19014ade528fdb2c2c81b077fbfaa4c"
+    },
+    "mail": {
+      "file": "../units/parts/mail.png",
+      "width": 374,
+      "height": 272,
+      "sources": [
+        "air-1"
+      ],
+      "sha256": "2727f675ac6f256d916d3448dd6f8bb06fae8d5e9bfdb3f1698fae9918a07d77"
+    },
+    "report": {
+      "file": "../units/parts/report.png",
+      "width": 406,
+      "height": 356,
+      "sources": [
+        "paper"
+      ],
+      "sha256": "809aea2953d9efa4d4fbd1abfd21597309dc42ca58719bc10e24c99608c42844"
+    },
+    "frame": {
+      "file": "../units/parts/frame.png",
+      "width": 470,
+      "height": 349,
+      "sources": [],
+      "sha256": "00d495b5068fe6bbf3df67673a2857ccda520f73005eb8bd819167fe0e58fe27"
+    },
+    "menu": {
+      "file": "../units/parts/menu.png",
+      "width": 432,
+      "height": 324,
+      "sources": [],
+      "sha256": "ecd4de51dec7824e71617e7669c0bc69a4c2333683876e7996f88f45d8b3c038"
+    },
+    "clip": {
+      "file": "../units/parts/clip.png",
+      "width": 310,
+      "height": 302,
+      "sources": [
+        "peg-0"
+      ],
+      "sha256": "df9424e3dd116eded9634ca1546f9d49eeffa8d20d4a4bd9a4a6fbbf902202c4"
+    },
+    "backup": {
+      "file": "../units/parts/backup.png",
+      "width": 374,
+      "height": 135,
+      "sources": [
+        "paper"
+      ],
+      "sha256": "bf6e406312c6a870196031c648c83dd9c40feafb25705f982f8ce8a3cccd70b5"
+    },
+    "parcel": {
+      "file": "../units/parts/parcel.png",
+      "width": 374,
+      "height": 295,
+      "sources": [
+        "box-0"
+      ],
+      "sha256": "a2ef9a37fe8420d9197b0363861afc9ac16beb507d99607139e66dda98909270"
+    }
+  },
+  "stacks": {
+    "red": {
+      "file": "art/red.png",
+      "width": 520,
+      "height": 400,
+      "sha256": "075ad64bbb53893ad1977b83c0e5759f6af0b9c468132df2f14f5f6fa49a71da",
+      "name": "TRASH · 文件越打越多",
+      "core": "redCore",
+      "exit": "redExit",
+      "layers": [
+        {
+          "key": "archive",
+          "role": "archive",
+          "x": 244,
+          "y": 199,
+          "w": 301,
+          "h": 328,
+          "angle": -4,
+          "mirror": false
+        },
+        {
+          "key": "blocks",
+          "role": "blocks",
+          "x": 328,
+          "y": 150,
+          "w": 194,
+          "h": 70,
+          "angle": 7,
+          "mirror": false
+        },
+        {
+          "key": "height",
+          "role": "height",
+          "x": 347,
+          "y": 199,
+          "w": 181,
+          "h": 65,
+          "angle": 4,
+          "mirror": false
+        },
+        {
+          "key": "matrix",
+          "role": "redExit",
+          "x": 254,
+          "y": 271,
+          "w": 359,
+          "h": 210,
+          "angle": 0,
+          "mirror": false
+        },
+        {
+          "key": "strip",
+          "role": "strip",
+          "x": 252,
+          "y": 359,
+          "w": 170,
+          "h": 63,
+          "angle": 0,
+          "mirror": false
+        },
+        {
+          "key": "disk",
+          "role": "redCore",
+          "x": 163,
+          "y": 108,
+          "w": 202,
+          "h": 172,
+          "angle": -7,
+          "mirror": false
+        },
+        {
+          "key": "red-sign",
+          "role": "red-sign",
+          "x": 212,
+          "y": 246,
+          "w": 169,
+          "h": 65,
+          "angle": -6,
+          "mirror": false
+        }
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    "blue": {
+      "file": "art/blue.png",
+      "width": 520,
+      "height": 400,
+      "sha256": "5ad519f2df8dd603966a2dd2c7743963088dc4b4ddf581d375b8606a176213c0",
+      "name": "GARBAGE · 帧率展示机",
+      "core": "blueCore",
+      "exit": "blueExit",
+      "layers": [
+        {
+          "key": "crt",
+          "role": "crt",
+          "x": 232,
+          "y": 194,
+          "w": 231,
+          "h": 290,
+          "angle": -16,
+          "mirror": false
+        },
+        {
+          "key": "fan",
+          "role": "fan",
+          "x": 350,
+          "y": 256,
+          "w": 132,
+          "h": 206,
+          "angle": 5,
+          "mirror": false
+        },
+        {
+          "key": "fast",
+          "role": "fast",
+          "x": 205,
+          "y": 148,
+          "w": 140,
+          "h": 46,
+          "angle": 2,
+          "mirror": false
+        },
+        {
+          "key": "numpad",
+          "role": "blueExit",
+          "x": 208,
+          "y": 319,
+          "w": 113,
+          "h": 102,
+          "angle": 29,
+          "mirror": false
+        },
+        {
+          "key": "gpu",
+          "role": "blueCore",
+          "x": 252,
+          "y": 69,
+          "w": 190,
+          "h": 128,
+          "angle": 0,
+          "mirror": false
+        },
+        {
+          "key": "blue-sign",
+          "role": "blue-sign",
+          "x": 225,
+          "y": 225,
+          "w": 192,
+          "h": 55,
+          "angle": 4,
+          "mirror": false
+        },
+        {
+          "key": "three",
+          "role": "three",
+          "x": 361,
+          "y": 87,
+          "w": 115,
+          "h": 79,
+          "angle": 12,
+          "mirror": false
+        }
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    "service": {
+      "file": "art/service.png",
+      "width": 520,
+      "height": 400,
+      "sha256": "311e12dcdf5cf481e2b5740b4633c0e3bf87ed3b6088a666d94e9e49afe9fc04",
+      "name": "在线客服 · 座机也长了腿",
+      "core": null,
+      "exit": null,
+      "layers": [
+        {
+          "key": "kicks",
+          "role": "kicks",
+          "x": 162,
+          "y": 327,
+          "w": 157,
+          "h": 88,
+          "angle": 0,
+          "mirror": true
+        },
+        {
+          "key": "kicks",
+          "role": "kicks",
+          "x": 331,
+          "y": 321,
+          "w": 151,
+          "h": 85,
+          "angle": -8,
+          "mirror": false
+        },
+        {
+          "key": "hand",
+          "role": "hand",
+          "x": 392,
+          "y": 204,
+          "w": 104,
+          "h": 119,
+          "angle": 31,
+          "mirror": false
+        },
+        {
+          "key": "phone",
+          "role": "service",
+          "x": 249,
+          "y": 180,
+          "w": 263,
+          "h": 270,
+          "angle": -6,
+          "mirror": false
+        },
+        {
+          "key": "glasses",
+          "role": "glasses",
+          "x": 246,
+          "y": 164,
+          "w": 184,
+          "h": 71,
+          "angle": -7,
+          "mirror": false
+        }
+      ],
+      "license": "CC BY-SA 4.0"
+    }
+  }
+}

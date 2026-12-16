@@ -5,6 +5,7 @@ import { spriteOf, aliases } from './war/catalog.js';
 import { furnaces } from './war/economy.js';
 import { campaigns, modes } from './war/modes.js';
 import { BLUE_LINKS } from './data/links.js';
+import { showIntro } from './war/arena/intro.js';
 import { EVIDENCE_ITEMS, GUIDE_PAGES } from './data/evidence.js';
 import { BENCHMARK_SERIES } from './data/benchmark.js';
 import { CHOICE_POPUPS, VIM_SNIPPETS } from './war/units.js';
@@ -13,6 +14,7 @@ import { setupGame, startRound, finishRound, updateRound, drawBackdrop, actionKe
 import { pushLine } from './live.js';
 import { retry } from './scenes.js';
 import { exit } from './archive.js';
+import { streetResources } from './war/arena/resources.js';
 import { store, prefs, save } from './state.js';
 import { sfx } from './audio.js';
 
@@ -282,6 +284,12 @@ function renderGuidePage(idx) {
   guideTabsEl.querySelectorAll('.guide-tab-btn').forEach(b => {
     b.addEventListener('click', () => { sfx.click(); renderGuidePage(Number(b.dataset.p)); });
   });
+  const intro=document.createElement('button');
+  intro.className='win98-btn guide-tab-btn';
+  intro.id='read-intro';
+  intro.textContent='前情提要';
+  intro.addEventListener('click',()=>showIntro());
+  guideTabsEl.prepend(intro);
 
   let bodyHtml = `<div class="guide-h2">${pg.title}</div><p class="guide-lead">${pg.lead}</p>`;
   if (pg.cards) {
@@ -561,7 +569,10 @@ function switchScreen(name) {
   const hideChrome = name === 'loading';
   watermark.style.display = hideChrome ? 'none' : 'block';
   marqueeBar.style.display = hideChrome ? 'none' : 'flex';
-  if(name==='title')exit();
+  if(name==='title'){
+    exit();
+    showIntro(true);
+  }
   if(name!=='war')document.getElementById('bg-canvas').classList.remove('stage-clip');
 }
 
@@ -663,6 +674,16 @@ function drawResultChart() {
 document.getElementById('btn-skip-load').addEventListener('click', () => { sfx.click(); switchScreen('title'); });
 setTimeout(() => { if (store.screen === 'loading') switchScreen('title'); }, 1500);
 
+// Load the cutouts and solver once. Orders, the title and archive remain usable
+// during loading and even if a local copy is missing some of the art.
+streetResources().then(kit=>{
+  war.workshop=kit;
+  war.street?.field.enablePhysics(kit);
+}).catch(error=>{
+  console.warn('拆装素材加载失败',error);
+  war.workshopError=true;
+  war.street?.hint('拆装素材加载失败，仍可出兵和投掷。');
+});
 setupMenus(war,startWar);
 bindInput(war,paused);
 document.getElementById('btn-war-trash').addEventListener('click', () => { sfx.click(); startWar({ playerSide: 'trash', stage: 'pit' }); });
@@ -747,6 +768,7 @@ document.getElementById('cs-widget').addEventListener('click', () => {
 const screenWar = document.getElementById('screen-war');
 // 快捷键：1-6 出兵，Q 升级土高炉，E 放基地大招，R 放六度分隔，ESC 关弹窗
 window.addEventListener('keydown', e => {
+  if(document.getElementById('field-intro')?.open)return;
   const k = e.key.toLowerCase();
   if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if(document.getElementById('popup').open && !(k===' ' && document.getElementById('resume'))) return;

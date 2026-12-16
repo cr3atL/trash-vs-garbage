@@ -94,9 +94,12 @@ export function bindInput(w,paused){
  };
  on('focusDraft',focus);on('publishButton',focus);
  screen.addEventListener('pointerdown',e=>{
-   if(!active()||!w.canMove||chatting()||e.button!==0||down||overUI(e)||w.tutorial&&w.tutorial!=='throw')return;
+   if(!active()||!w.canMove||chatting()||![0,2].includes(e.button)||down||overUI(e)||w.tutorial&&w.tutorial!=='throw')return;
    const pos=point(e),f=w.street.field;
-   down={...pos,id:e.pointerId,object:f.at(pos.x,pos.y),field:f};
+   const peel=e.button===2&&!w.tutorial&&!f.aim;
+   if(e.button===2&&!peel)return;
+   down={...pos,id:e.pointerId,object:f.at(pos.x,pos.y,peel),field:f,peel,at:e.timeStamp,received:performance.now(),touch:e.pointerType==='touch'};
+   if(down.touch&&f.physics&&!w.tutorial)down.longObject=f.at(pos.x,pos.y,true);
    if(f.aim)f.aim.x=pos.x;
    screen.setPointerCapture(e.pointerId);
  });
@@ -111,10 +114,14 @@ export function bindInput(w,paused){
    if(e.pointerId!==down.id||f.aim)return;
    if(!down.attempt && Math.hypot(down.x-pos.x,down.y-pos.y)>11){
      down.attempt=true;
-     if(down.field===f && down.object)f.grab(down.object,pos.x,pos.y);
+     if(down.longObject&&Math.min(e.timeStamp-down.at,performance.now()-down.received)>=320){
+       down.peel=true;down.object=down.longObject;
+     }
+     if(down.field===f&&down.object)f.grab(down.object,down.x,down.y,down.at,down.peel);
    }
    if(f.holding){
-     Object.assign(f.holding,pos);
+     if(f.holding.rig)f.physics.drag(pos.x,pos.y,e.timeStamp);
+     else Object.assign(f.holding,pos);
      $('recycle').classList.toggle('receiving',f.holding?.u?.team===w.street.player);
    }
  });
@@ -137,10 +144,13 @@ export function bindInput(w,paused){
    if(f.holding){
      const box=$('recycle').getBoundingClientRect();
      const recycle=e.clientX>=box.left-6 && e.clientX<=box.right+6 && e.clientY>=box.top-6 && e.clientY<=box.bottom+6;
-     if(recycle||y<=500 && y>=0 && x>=0 && x<=1280)f.release(x,y,recycle);
+     if(recycle||y<=500 && y>=0 && x>=0 && x<=1280){
+       if(f.holding.rig&&!recycle)f.physics.drag(x,y,e.timeStamp);
+       f.release(x,y,recycle,e.timeStamp);
+     }
      return reset();
    }
-   if(!from.attempt && !w.tutorial && s.player>=0)w.handleCanvasClick(x,y);
+   if(!from.attempt && !from.peel && !w.tutorial && s.player>=0)w.handleCanvasClick(x,y);
  });
  screen.addEventListener('pointercancel',reset);
  screen.addEventListener('lostpointercapture',e=>{if(e.pointerId===down?.id)reset()});

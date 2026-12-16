@@ -1,5 +1,7 @@
 # 主战场实装与回归清单
 
+2026-12-16 整合版中，「直接开战」和大标题共用选边入口。原对战加入[可选的物理拆装](../src/war/street-physics.js)，战役、经济、裁判、结算与档案继续沿用原版。[鼠标实机](plan/field-review/merged-mouse.png) · [横屏模拟触控](plan/field-review/merged-touch.png)
+
 以浏览器入口 index.html → TrashWarEngine → Street 为准。独立 Battle 的 57 秒模拟只做兼容回归。2026-12-14 开工前，Node 24 原有 25 项测试通过。保留工作区内现有修改和删除，沿用仓库贴纸、实拍、截图、GIF、声音及字体。
 
 ## 核对表
@@ -8,6 +10,7 @@
 
 | 范围 | 验收项 | 状态 |
 | --- | --- | --- |
+| 可选物理拆装 | 全卡安装位、抓取与空接、抡砸、换轮、道闸、海关记账、观战、原战役 | [规则测试](../tests/street-physics.test.mjs)和[浏览器实操](../tests/browser_merged.py)通过。第五关全程未使用物理手，取得三星 |
 | DEVELOPMENT 1、7 | 标题选边、手动指南、两侧分开记住首次下单与堵车、蓝字线索、全局余额 | browser_input 选边、首单、8000 余额、刷新通过。browser_archive 验证 38 条线索、跟踪和手动指南 |
 | DEVELOPMENT 2–5 | 扣血、贴纸、末击、账单、时钟、广告、Xaero、固定镜头、暂停 | stage、editor、browser_input 通过，browser_realtime 实测暂停一分钟，field 验证发稿期公告、广告和截稿过期，browser_media 检查音画及全屏 |
 | GAMEPLAY 裁判 | 双方真实贡献、过档、九种干预、四段草稿、第五轮删稿/偷家/发布、与截稿及超时交叉 | editor 通过，browser_stage 验证四次强化与五段证据，删稿、偷家、发稿、睡觉各结算一次 |

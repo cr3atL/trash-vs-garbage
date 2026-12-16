@@ -19,7 +19,34 @@ with sync_playwright() as pw:
     p.goto((base/'TrashWar'/'index.html').as_uri())
     try:
         p.click('#btn-skip-load')
-        p.click('#btn-war-trash')
+        assert p.locator('#field-intro[open] a[target="_blank"]').count() == 36
+        assert p.locator('#field-intro img').count() == 3
+        for link in p.locator('#field-intro [data-zoom]').all():
+            link.click()
+            assert link.get_attribute('aria-expanded') == 'true'
+            assert link.locator('img').evaluate('async img=>{await img.decode();return img.naturalWidth>0}')
+            p.keyboard.press('Escape')
+            assert link.get_attribute('aria-expanded') == 'false'
+        p.check('#intro-skip')
+        p.click('#field-intro footer [data-intro-close]')
+        p.reload()
+        p.click('#btn-skip-load')
+        assert not p.locator('#field-intro[open]').count()
+        p.click('#screen-title .js-open-guide')
+        p.click('#read-intro')
+        assert p.is_checked('#intro-skip')
+        p.uncheck('#intro-skip')
+        p.keyboard.press('Escape')
+        p.click('#guide-close')
+        p.reload()
+        p.click('#btn-skip-load')
+        p.click('#field-intro header [data-intro-close]')
+        p.click('#btn-war-trash-big')
+        p.click('[data-side="0"]')
+        p.wait_for_selector('#screen-war.active')
+        p.wait_for_function("!!window.planck")
+        assert p.is_visible('#marquee-bar') and not p.locator('#field-game').count()
+        assert not p.locator('#field-intro[open]').count()
         p.keyboard.press('1')
         p.wait_for_function("document.querySelectorAll('.unit-card').length===6")
         p.wait_for_function("async()=>{const {sfx}=await import('game/src/audio.js');return sfx.buffers.size===13}")
@@ -41,11 +68,12 @@ with sync_playwright() as pw:
         p.click('#close')
         p.reload()
         p.click('#btn-skip-load')
+        p.click('#field-intro footer [data-intro-close]')
         p.click('#cases')
         p.click('#last')
         assert '50 T' in p.inner_text('#inside')
         assert not errors,errors
-        print('Passed ZIP content, offline file URL, combat, 13 sounds, printer, pause, article, book and reload')
+        print('Passed ZIP, offline intro (36 links, 3 images, zoom, preference and reread), unified entry, Planck, combat and reload')
     finally:
         if errors:
             print(errors[:10])

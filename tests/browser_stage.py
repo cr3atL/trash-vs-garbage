@@ -77,8 +77,13 @@ def pointer():
             drag(p,ev("unitXY('nomod_orphan')"),ev("point(654,370)"),touch)
             assert ev('S.stats.throws===1')
             advance(p,3.7)
+            assert ev("document.getElementById('stage').scrollLeft===0")
             drag(p,ev("unitXY('nomod_orphan')"),ev("point(1030,390)"),touch)
-            advance(p,1)
+            # A physical throw can still be bouncing after a second.
+            for _ in range(27):
+                advance(p,.1)
+                if ev('S.stats.lastFlight?.count===2'):
+                    break
             assert ev('S.stats.throws===2 && S.stats.lastFlight.distance>S.stats.lastFlight.net && !!S.accidents.airmail')
             screenshot(p,f'aim-{width}')
             print('Passed deck, aiming, throw, fill and refund',width,flush=True)

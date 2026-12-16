@@ -1,0 +1,2269 @@
+{
+  "version": 1,
+  "root": "media/field/",
+  "referenceSize": [
+    520,
+    400
+  ],
+  "unitSource": "../units/manifest.json",
+  "art": "art.json",
+  "audio": "sound.json",
+  "goofy": "goofy.json",
+  "roster": {
+    "json_bug": {
+      "name": "硬盘拉屎 JSON",
+      "number": 1,
+      "team": "trash",
+      "base": "../units/base/json_bug.png",
+      "parts": [
+        {
+          "key": "backup",
+          "x": 124,
+          "y": 346,
+          "w": 198,
+          "h": 71.47,
+          "angle": -4,
+          "mirror": false,
+          "name": "config.json.bak"
+        },
+        {
+          "key": "height",
+          "x": 152,
+          "y": 284,
+          "w": 216,
+          "h": 77.97,
+          "angle": -13,
+          "mirror": false,
+          "name": "worldHeight.json"
+        },
+        {
+          "key": "blocks",
+          "x": 178,
+          "y": 220,
+          "w": 216,
+          "h": 77.97,
+          "angle": -22,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "on": "file-written",
+      "sound": "pastor-en"
+    },
+    "eunuch": {
+      "name": "传话太监",
+      "number": 2,
+      "team": "trash",
+      "base": "../units/base/eunuch.png",
+      "parts": [
+        {
+          "key": "horn",
+          "x": 354,
+          "y": 146,
+          "w": 112,
+          "h": 208.86,
+          "angle": -67,
+          "mirror": false,
+          "name": "喊话器"
+        },
+        {
+          "key": "arrow",
+          "x": 138,
+          "y": 262,
+          "w": 212,
+          "h": 159.28,
+          "angle": -6,
+          "mirror": false,
+          "name": "传令箭头"
+        }
+      ],
+      "on": "relay",
+      "sound": "pastor-yohoho"
+    },
+    "lojban": {
+      "name": "逻辑语邮差",
+      "number": 3,
+      "team": "trash",
+      "base": "../units/base/lojban.png",
+      "parts": [
+        {
+          "key": "bag",
+          "x": 360,
+          "y": 240,
+          "w": 170,
+          "h": 166.11,
+          "angle": 12,
+          "mirror": false,
+          "name": "邮差包"
+        },
+        {
+          "key": "mail",
+          "x": 144,
+          "y": 216,
+          "w": 224,
+          "h": 162.91,
+          "angle": 23,
+          "mirror": false,
+          "name": "到付信封"
+        }
+      ],
+      "on": "sealed",
+      "sound": "pastor-wow"
+    },
+    "customs_truck": {
+      "name": "JNI 重卡",
+      "number": 4,
+      "team": "trash",
+      "base": "../units/base/customs_truck.png",
+      "parts": [
+        {
+          "key": "driver",
+          "x": 232,
+          "y": 152,
+          "w": 90,
+          "h": 92,
+          "angle": 4,
+          "mirror": false,
+          "name": "重卡司机"
+        },
+        {
+          "key": "door",
+          "x": 244,
+          "y": 224,
+          "w": 80,
+          "h": 86,
+          "angle": -1,
+          "mirror": false,
+          "name": "重卡车门"
+        },
+        {
+          "key": "bed",
+          "x": 384,
+          "y": 208,
+          "w": 236,
+          "h": 114,
+          "angle": 0,
+          "mirror": false,
+          "name": "车厢"
+        },
+        {
+          "key": "parcel",
+          "x": 378,
+          "y": 130,
+          "w": 186,
+          "h": 146.71,
+          "angle": 10,
+          "mirror": false,
+          "name": "9.8 MB"
+        },
+        {
+          "key": "rim",
+          "x": 174,
+          "y": 286,
+          "w": 94,
+          "h": 92.61,
+          "angle": 0,
+          "mirror": false,
+          "name": "前轮"
+        },
+        {
+          "key": "rim",
+          "x": 408,
+          "y": 284,
+          "w": 98,
+          "h": 96.55,
+          "angle": 0,
+          "mirror": false,
+          "name": "后轮"
+        }
+      ],
+      "on": "drive",
+      "sound": "goofy-horn"
+    },
+    "jingwei": {
+      "name": "精卫填海哥",
+      "number": 5,
+      "team": "trash",
+      "base": "../units/base/jingwei.png",
+      "parts": [
+        {
+          "key": "helmet",
+          "x": 336,
+          "y": 60,
+          "w": 142,
+          "h": 88,
+          "angle": -3,
+          "mirror": false,
+          "name": "安全帽"
+        },
+        {
+          "key": "blocks",
+          "x": 426,
+          "y": 202,
+          "w": 178,
+          "h": 64.25,
+          "angle": 60,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "on": "fill",
+      "sound": "goofy-bounce"
+    },
+    "cpp_titan": {
+      "name": "操逼逼桥巨像",
+      "number": 6,
+      "team": "trash",
+      "base": "../units/base/cpp_titan.png",
+      "parts": [
+        {
+          "key": "bridge",
+          "x": 254,
+          "y": 86,
+          "w": 474,
+          "h": 166.46,
+          "angle": -4,
+          "mirror": false,
+          "name": "桥面"
+        },
+        {
+          "key": "blocks",
+          "x": 292,
+          "y": 284,
+          "w": 200,
+          "h": 72.19,
+          "angle": 8,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "on": "bridge-down",
+      "sound": "pastor-godzilla"
+    },
+    "everest": {
+      "name": "珠穆朗玛峰",
+      "number": 7,
+      "team": "trash",
+      "base": "../units/base/everest.png",
+      "parts": [
+        {
+          "key": "ruler",
+          "x": 324,
+          "y": 132,
+          "w": 102,
+          "h": 219.73,
+          "angle": 4,
+          "mirror": false,
+          "name": "测绘标杆"
+        },
+        {
+          "key": "helmet",
+          "x": 190,
+          "y": 80,
+          "w": 80,
+          "h": 46,
+          "angle": -6,
+          "mirror": false,
+          "name": "安全帽"
+        }
+      ],
+      "on": "raise",
+      "sound": "goofy-whistle"
+    },
+    "stall": {
+      "name": "摊位表",
+      "number": 8,
+      "team": "trash",
+      "base": "../units/base/stall.png",
+      "parts": [
+        {
+          "key": "tape",
+          "x": 162,
+          "y": 254,
+          "w": 260,
+          "h": 200,
+          "angle": 0,
+          "mirror": false,
+          "name": "卷尺"
+        }
+      ],
+      "on": "tape-return",
+      "sound": "goofy-bite"
+    },
+    "paper": {
+      "name": "Paper 卫生纸",
+      "number": 9,
+      "team": "trash",
+      "base": "../units/base/paper.png",
+      "parts": [
+        {
+          "key": "paper",
+          "x": 356,
+          "y": 266,
+          "w": 158,
+          "h": 208,
+          "angle": -10,
+          "mirror": false,
+          "name": "连续纸"
+        },
+        {
+          "key": "blocks",
+          "x": 194,
+          "y": 312,
+          "w": 202,
+          "h": 72.91,
+          "angle": 15,
+          "mirror": false,
+          "name": "blocks.json"
+        }
+      ],
+      "on": "squeeze",
+      "sound": "pastor-aiyo"
+    },
+    "smoker": {
+      "name": "冒烟测试员",
+      "number": 10,
+      "team": "trash",
+      "base": "../units/base/smoker.png",
+      "parts": [
+        {
+          "key": "smoke",
+          "x": 344,
+          "y": 190,
+          "w": 266,
+          "h": 342,
+          "angle": 5,
+          "mirror": false,
+          "name": "冒烟机箱"
+        },
+        {
+          "key": "pass",
+          "x": 358,
+          "y": 318,
+          "w": 182,
+          "h": 96.64,
+          "angle": -9,
+          "mirror": false,
+          "name": "测试通过"
+        }
+      ],
+      "on": "smoke",
+      "sound": "goofy-tractor"
+    },
+    "registry": {
+      "name": "blocks.json 注册员",
+      "number": 11,
+      "team": "trash",
+      "base": "../units/base/registry.png",
+      "parts": [
+        {
+          "key": "stamp",
+          "x": 288,
+          "y": 132,
+          "w": 202,
+          "h": 206,
+          "angle": 19,
+          "mirror": false,
+          "name": "注册章"
+        },
+        {
+          "key": "block",
+          "x": 370,
+          "y": 332,
+          "w": 210,
+          "h": 88.16,
+          "angle": 5,
+          "mirror": false,
+          "name": "注册砖"
+        }
+      ],
+      "on": "stamp",
+      "sound": "goofy-four"
+    },
+    "debug": {
+      "name": "外挂诊断",
+      "number": 12,
+      "team": "trash",
+      "base": "../units/base/debug.png",
+      "parts": [
+        {
+          "key": "glasses",
+          "x": 238,
+          "y": 144,
+          "w": 226,
+          "h": 87.59,
+          "angle": -4,
+          "mirror": false,
+          "name": "诊断眼镜"
+        },
+        {
+          "key": "clip",
+          "x": 322,
+          "y": 258,
+          "w": 204,
+          "h": 170,
+          "angle": 14,
+          "mirror": true,
+          "name": "诊断夹"
+        }
+      ],
+      "on": "jam",
+      "sound": "pastor-angry"
+    },
+    "rust_crab": {
+      "name": "铁锈野狗",
+      "number": 13,
+      "team": "garbage",
+      "base": "../units/base/rust_crab.png",
+      "parts": [
+        {
+          "key": "claw",
+          "x": 140,
+          "y": 264,
+          "w": 204,
+          "h": 149.6,
+          "angle": 14,
+          "mirror": false,
+          "name": "左钳"
+        },
+        {
+          "key": "claw",
+          "x": 322,
+          "y": 250,
+          "w": 188,
+          "h": 137.87,
+          "angle": -12,
+          "mirror": true,
+          "name": "右钳"
+        },
+        {
+          "key": "parcel",
+          "x": 376,
+          "y": 166,
+          "w": 170,
+          "h": 134.09,
+          "angle": 18,
+          "mirror": false,
+          "name": "9.8 MB"
+        }
+      ],
+      "on": "steal",
+      "sound": "goofy-bite"
+    },
+    "fake3x": {
+      "name": "3× 虚标小丑",
+      "number": 14,
+      "team": "garbage",
+      "base": "../units/base/fake3x.png",
+      "parts": [
+        {
+          "key": "clone",
+          "x": 402,
+          "y": 242,
+          "w": 158,
+          "h": 177.99,
+          "angle": 10,
+          "mirror": false,
+          "name": "挂机仔立牌"
+        },
+        {
+          "key": "cap",
+          "x": 272,
+          "y": 68,
+          "w": 206,
+          "h": 98,
+          "angle": 7,
+          "mirror": false,
+          "name": "螺旋桨帽"
+        },
+        {
+          "key": "nose",
+          "x": 94,
+          "y": 170,
+          "w": 86,
+          "h": 90.88,
+          "angle": 0,
+          "mirror": false,
+          "name": "小丑鼻"
+        },
+        {
+          "key": "three",
+          "x": 232,
+          "y": 294,
+          "w": 186,
+          "h": 127.96,
+          "angle": -9,
+          "mirror": false,
+          "name": "3× 贴纸"
+        }
+      ],
+      "on": "paste",
+      "sound": "goofy-cry"
+    },
+    "opus_gunner": {
+      "name": "无损 5.5 烧钱兵",
+      "number": 15,
+      "team": "garbage",
+      "base": "../units/base/opus_gunner.png",
+      "parts": [
+        {
+          "key": "matrix",
+          "x": 310,
+          "y": 292,
+          "w": 304,
+          "h": 166,
+          "angle": 0,
+          "mirror": false,
+          "name": "计费打印机"
+        },
+        {
+          "key": "receipt",
+          "x": 376,
+          "y": 160,
+          "w": 170,
+          "h": 218,
+          "angle": 10,
+          "mirror": false,
+          "name": "半截账单"
+        }
+      ],
+      "on": "out-of-funds",
+      "sound": "pastor-hungry"
+    },
+    "nomod_orphan": {
+      "name": "无 Mod 挂机仔",
+      "number": 16,
+      "team": "garbage",
+      "base": "../units/base/nomod_orphan.png",
+      "parts": [
+        {
+          "key": "keys",
+          "x": 252,
+          "y": 312,
+          "w": 408,
+          "h": 134,
+          "angle": 0,
+          "mirror": false,
+          "name": "断键盘"
+        },
+        {
+          "key": "hp",
+          "x": 264,
+          "y": 48,
+          "w": 286,
+          "h": 55.76,
+          "angle": 0,
+          "mirror": false,
+          "name": "挂机血条"
+        }
+      ],
+      "on": "lift",
+      "sound": "goofy-whistle"
+    },
+    "vulkan_tank": {
+      "name": "版本漂移车",
+      "number": 17,
+      "team": "garbage",
+      "base": "../units/base/vulkan_tank.png",
+      "parts": [
+        {
+          "key": "capy",
+          "x": 274,
+          "y": 138,
+          "w": 194,
+          "h": 142,
+          "angle": -2,
+          "mirror": false,
+          "name": "漂移车司机"
+        },
+        {
+          "key": "bluedoor",
+          "x": 254,
+          "y": 232,
+          "w": 136,
+          "h": 64,
+          "angle": 1,
+          "mirror": false,
+          "name": "漂移车门"
+        },
+        {
+          "key": "wheel",
+          "x": 146,
+          "y": 270,
+          "w": 100,
+          "h": 100,
+          "angle": 0,
+          "mirror": false,
+          "name": "后轮"
+        },
+        {
+          "key": "wheel",
+          "x": 398,
+          "y": 272,
+          "w": 94,
+          "h": 94,
+          "angle": 0,
+          "mirror": false,
+          "name": "前轮"
+        },
+        {
+          "key": "version",
+          "x": 102,
+          "y": 164,
+          "w": 130,
+          "h": 62.17,
+          "angle": -12,
+          "mirror": false,
+          "name": "旧版号牌"
+        }
+      ],
+      "alternative": {
+        "slot": 2,
+        "key": "ring",
+        "name": "加载圈备胎"
+      },
+      "on": "drift",
+      "sound": "goofy-brake"
+    },
+    "advent_titan": {
+      "name": "降临派神作",
+      "number": 18,
+      "team": "garbage",
+      "base": "../units/base/advent_titan.png",
+      "parts": [
+        {
+          "key": "fanboy",
+          "x": 122,
+          "y": 290,
+          "w": 110,
+          "h": 172.78,
+          "angle": 7,
+          "mirror": false,
+          "name": "左边的信徒"
+        },
+        {
+          "key": "fanboy",
+          "x": 404,
+          "y": 284,
+          "w": 112,
+          "h": 175.92,
+          "angle": -8,
+          "mirror": true,
+          "name": "右边的信徒"
+        },
+        {
+          "key": "three",
+          "x": 410,
+          "y": 94,
+          "w": 140,
+          "h": 96.32,
+          "angle": 14,
+          "mirror": false,
+          "name": "3× 贴纸"
+        }
+      ],
+      "on": "screen-down",
+      "sound": "pastor-nailong"
+    },
+    "believer": {
+      "name": "降临派信徒",
+      "number": 19,
+      "team": "garbage",
+      "base": "../units/base/believer.png",
+      "parts": [
+        {
+          "key": "poster",
+          "x": 350,
+          "y": 178,
+          "w": 192,
+          "h": 283.53,
+          "angle": 13,
+          "mirror": false,
+          "name": "神作宣传牌"
+        }
+      ],
+      "on": "stand-up",
+      "sound": "pastor-wow"
+    },
+    "star": {
+      "name": "GitHub Star 贩子",
+      "number": 20,
+      "team": "garbage",
+      "base": "../units/base/star.png",
+      "parts": [
+        {
+          "key": "wheel",
+          "x": 178,
+          "y": 326,
+          "w": 96,
+          "h": 96,
+          "angle": 0,
+          "mirror": false,
+          "name": "左轮"
+        },
+        {
+          "key": "wheel",
+          "x": 334,
+          "y": 326,
+          "w": 96,
+          "h": 96,
+          "angle": 0,
+          "mirror": false,
+          "name": "右轮"
+        },
+        {
+          "key": "repo",
+          "x": 278,
+          "y": 190,
+          "w": 326,
+          "h": 212.24,
+          "angle": -6,
+          "mirror": false,
+          "name": "项目牌"
+        },
+        {
+          "key": "star",
+          "x": 164,
+          "y": 240,
+          "w": 120,
+          "h": 113.61,
+          "angle": -9,
+          "mirror": false,
+          "name": "左星"
+        },
+        {
+          "key": "star",
+          "x": 282,
+          "y": 232,
+          "w": 130,
+          "h": 123.07,
+          "angle": 4,
+          "mirror": false,
+          "name": "中星"
+        },
+        {
+          "key": "star",
+          "x": 400,
+          "y": 216,
+          "w": 124,
+          "h": 117.39,
+          "angle": 12,
+          "mirror": false,
+          "name": "右星"
+        }
+      ],
+      "on": "star-nailed",
+      "sound": "goofy-bite"
+    },
+    "media": {
+      "name": "社媒营销号",
+      "number": 21,
+      "team": "garbage",
+      "base": "../units/base/media.png",
+      "parts": [
+        {
+          "key": "camera",
+          "x": 146,
+          "y": 214,
+          "w": 204,
+          "h": 200.96,
+          "angle": -10,
+          "mirror": false,
+          "name": "摄影机"
+        },
+        {
+          "key": "frame",
+          "x": 272,
+          "y": 202,
+          "w": 436,
+          "h": 323.75,
+          "angle": 3,
+          "mirror": false,
+          "name": "取景框"
+        }
+      ],
+      "on": "hit-camera",
+      "sound": "pastor-scream2"
+    },
+    "swap": {
+      "name": "Benchmark 修改器",
+      "number": 22,
+      "team": "garbage",
+      "base": "../units/base/swap.png",
+      "parts": [
+        {
+          "key": "fast",
+          "x": 348,
+          "y": 94,
+          "w": 290,
+          "h": 94.6,
+          "angle": 8,
+          "mirror": false,
+          "name": "快跑分牌"
+        },
+        {
+          "key": "slow",
+          "x": 162,
+          "y": 260,
+          "w": 224,
+          "h": 89.84,
+          "angle": -12,
+          "mirror": false,
+          "name": "慢跑分牌"
+        }
+      ],
+      "on": "swap",
+      "sound": "pastor-en"
+    },
+    "laptop": {
+      "name": "RTX 4060 笔记本",
+      "number": 23,
+      "team": "garbage",
+      "base": "../units/base/laptop.png",
+      "parts": [
+        {
+          "key": "fan",
+          "x": 386,
+          "y": 210,
+          "w": 192,
+          "h": 300,
+          "angle": 7,
+          "mirror": false,
+          "name": "散热风扇"
+        },
+        {
+          "key": "temp",
+          "x": 204,
+          "y": 130,
+          "w": 180,
+          "h": 74.44,
+          "angle": -10,
+          "mirror": false,
+          "name": "过热警报"
+        }
+      ],
+      "on": "overheat",
+      "sound": "goofy-tractor"
+    },
+    "plum": {
+      "name": "溜溜梅",
+      "number": 24,
+      "team": "garbage",
+      "base": "../units/base/plum.png",
+      "parts": [
+        {
+          "key": "patch",
+          "x": 372,
+          "y": 258,
+          "w": 178,
+          "h": 119.72,
+          "angle": 14,
+          "mirror": false,
+          "name": "行为补丁"
+        }
+      ],
+      "on": "patch",
+      "sound": "pastor-diulei"
+    },
+    "father": {
+      "name": "逻辑语老父亲",
+      "number": 25,
+      "team": "hidden",
+      "base": "../units/base/father.png",
+      "parts": [
+        {
+          "key": "phone",
+          "x": 138,
+          "y": 252,
+          "w": 204,
+          "h": 209.55,
+          "angle": -4,
+          "mirror": false,
+          "name": "座机"
+        },
+        {
+          "key": "cash",
+          "x": 354,
+          "y": 272,
+          "w": 222,
+          "h": 161.45,
+          "angle": 12,
+          "mirror": false,
+          "name": "外卖钱 20 T"
+        }
+      ],
+      "on": "pay",
+      "sound": "pastor-yohoho"
+    },
+    "jensen": {
+      "name": "显卡皮衣",
+      "number": 26,
+      "team": "hidden",
+      "base": "../units/base/jensen.png",
+      "parts": [
+        {
+          "key": "shades",
+          "x": 260,
+          "y": 96,
+          "w": 170,
+          "h": 76,
+          "angle": 8,
+          "mirror": false,
+          "name": "墨镜"
+        },
+        {
+          "key": "gpu",
+          "x": 276,
+          "y": 244,
+          "w": 328,
+          "h": 178,
+          "angle": -9,
+          "mirror": false,
+          "name": "显卡"
+        }
+      ],
+      "on": "gpu-fell",
+      "sound": "goofy-bass"
+    },
+    "worker": {
+      "name": "大炼钢工人",
+      "number": 27,
+      "team": "hidden",
+      "base": "../units/base/worker.png",
+      "parts": [
+        {
+          "key": "forkfront",
+          "x": 230,
+          "y": 332,
+          "w": 92,
+          "h": 90,
+          "angle": 0,
+          "mirror": false,
+          "name": "叉车前轮"
+        },
+        {
+          "key": "forkback",
+          "x": 428,
+          "y": 334,
+          "w": 80,
+          "h": 82,
+          "angle": 0,
+          "mirror": false,
+          "name": "叉车后轮"
+        },
+        {
+          "key": "liftman",
+          "x": 304,
+          "y": 168,
+          "w": 122,
+          "h": 126,
+          "angle": -1,
+          "mirror": false,
+          "name": "叉车司机"
+        },
+        {
+          "key": "helmet",
+          "x": 320,
+          "y": 100,
+          "w": 132,
+          "h": 74,
+          "angle": -8,
+          "mirror": false,
+          "name": "安全帽"
+        },
+        {
+          "key": "iron",
+          "x": 116,
+          "y": 274,
+          "w": 188,
+          "h": 98.67,
+          "angle": 2,
+          "mirror": false,
+          "name": "废铁"
+        },
+        {
+          "key": "wrench",
+          "x": 312,
+          "y": 214,
+          "w": 336,
+          "h": 56.23,
+          "angle": -18,
+          "mirror": false,
+          "name": "扳手"
+        }
+      ],
+      "on": "unload",
+      "sound": "pastor-thunder"
+    },
+    "vim": {
+      "name": "不会退出 Vim 的人",
+      "number": 28,
+      "team": "hidden",
+      "base": "../units/base/vim.png",
+      "parts": [
+        {
+          "key": "help",
+          "x": 276,
+          "y": 210,
+          "w": 152,
+          "h": 190,
+          "angle": 11,
+          "mirror": false,
+          "name": "被困的人"
+        },
+        {
+          "key": "pointer",
+          "x": 414,
+          "y": 232,
+          "w": 156,
+          "h": 230,
+          "angle": -9,
+          "mirror": false,
+          "name": "鼠标箭头"
+        },
+        {
+          "key": "hand",
+          "x": 362,
+          "y": 280,
+          "w": 134,
+          "h": 153.44,
+          "angle": 19,
+          "mirror": false,
+          "name": "抓鼠标的手"
+        }
+      ],
+      "on": "quit",
+      "sound": "pastor-scream1"
+    },
+    "tuxzz": {
+      "name": "tuxzz",
+      "number": 29,
+      "team": "hidden",
+      "base": "../units/base/tuxzz.png",
+      "parts": [
+        {
+          "key": "fakehp",
+          "x": 250,
+          "y": 308,
+          "w": 396,
+          "h": 85.18,
+          "angle": 5,
+          "mirror": false,
+          "name": "假血条"
+        },
+        {
+          "key": "loupe",
+          "x": 342,
+          "y": 190,
+          "w": 156,
+          "h": 268,
+          "angle": 4,
+          "mirror": false,
+          "name": "放大镜"
+        }
+      ],
+      "on": "peel",
+      "sound": "pastor-bahaha"
+    },
+    "sodium": {
+      "name": "Sodium",
+      "number": 30,
+      "team": "hidden",
+      "base": "../units/base/sodium.png",
+      "parts": [
+        {
+          "key": "kicks",
+          "x": 180,
+          "y": 324,
+          "w": 150,
+          "h": 84.16,
+          "angle": 7,
+          "mirror": true,
+          "name": "左鞋"
+        },
+        {
+          "key": "kicks",
+          "x": 328,
+          "y": 314,
+          "w": 164,
+          "h": 92.01,
+          "angle": -14,
+          "mirror": false,
+          "name": "右鞋"
+        },
+        {
+          "key": "na",
+          "x": 242,
+          "y": 234,
+          "w": 116,
+          "h": 91.06,
+          "angle": 10,
+          "mirror": false,
+          "name": "Na 贴纸"
+        }
+      ],
+      "on": "kick",
+      "sound": "pastor-diulei"
+    },
+    "netdisk_menu": {
+      "name": "网盘右键菜单",
+      "number": 31,
+      "team": "guest",
+      "base": "../units/base/netdisk_menu.png",
+      "parts": [
+        {
+          "key": "menu",
+          "x": 238,
+          "y": 176,
+          "w": 356,
+          "h": 267,
+          "angle": -3,
+          "mirror": false,
+          "name": "网盘右键菜单"
+        },
+        {
+          "key": "pointer",
+          "x": 390,
+          "y": 250,
+          "w": 166,
+          "h": 234,
+          "angle": -5,
+          "mirror": false,
+          "name": "鼠标箭头"
+        },
+        {
+          "key": "hand",
+          "x": 344,
+          "y": 286,
+          "w": 142,
+          "h": 162.6,
+          "angle": 26,
+          "mirror": false,
+          "name": "抓鼠标的手"
+        }
+      ],
+      "on": "folder-block",
+      "sound": "pastor-angry"
+    },
+    "axolotl": {
+      "name": "美西螈安装工",
+      "number": 32,
+      "team": "guest",
+      "base": "../units/base/axolotl.png",
+      "parts": [
+        {
+          "key": "helmet",
+          "x": 162,
+          "y": 152,
+          "w": 230,
+          "h": 136,
+          "angle": -18,
+          "mirror": false,
+          "name": "安全帽"
+        },
+        {
+          "key": "java",
+          "x": 352,
+          "y": 274,
+          "w": 218,
+          "h": 171.95,
+          "angle": 10,
+          "mirror": false,
+          "name": "第 245 份 Java"
+        }
+      ],
+      "on": "install",
+      "sound": "goofy-dash"
+    },
+    "logger": {
+      "name": "零日志诊断员",
+      "number": 33,
+      "team": "guest",
+      "base": "../units/base/logger.png",
+      "parts": [
+        {
+          "key": "report",
+          "x": 276,
+          "y": 136,
+          "w": 256,
+          "h": 224.47,
+          "angle": 3,
+          "mirror": false,
+          "name": "零日志报告"
+        }
+      ],
+      "on": "report",
+      "sound": "pastor-en"
+    },
+    "loader": {
+      "name": "内啥加载圈",
+      "number": 34,
+      "team": "guest",
+      "base": "../units/base/loader.png",
+      "parts": [
+        {
+          "key": "ring",
+          "x": 250,
+          "y": 200,
+          "w": 354,
+          "h": 354,
+          "angle": 0,
+          "mirror": false,
+          "name": "加载圈备胎"
+        },
+        {
+          "key": "stop",
+          "x": 252,
+          "y": 200,
+          "w": 126,
+          "h": 126,
+          "angle": 4,
+          "mirror": false,
+          "name": "暂停键"
+        }
+      ],
+      "on": "roll",
+      "sound": "goofy-bounce"
+    },
+    "snail": {
+      "name": "光纤提速蜗牛",
+      "number": 35,
+      "team": "guest",
+      "base": "../units/base/snail.png",
+      "parts": [
+        {
+          "key": "parcel",
+          "x": 222,
+          "y": 118,
+          "w": 210,
+          "h": 165.64,
+          "angle": -7,
+          "mirror": false,
+          "name": "9.8 MB"
+        },
+        {
+          "key": "three",
+          "x": 338,
+          "y": 202,
+          "w": 146,
+          "h": 100.44,
+          "angle": 11,
+          "mirror": false,
+          "name": "3× 贴纸"
+        }
+      ],
+      "on": "overtake",
+      "sound": "goofy-whistle"
+    }
+  },
+  "parts": {
+    "backup": {
+      "name": "config.json.bak",
+      "file": "../units/parts/backup.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "height": {
+      "name": "worldHeight.json",
+      "file": "../units/parts/height.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "blocks": {
+      "name": "blocks.json",
+      "file": "../units/parts/blocks.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "horn": {
+      "name": "喊话器",
+      "file": "../units/parts/horn.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "arrow": {
+      "name": "传令箭头",
+      "file": "../units/parts/arrow.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "bag": {
+      "name": "邮差包",
+      "file": "../units/parts/bag.png",
+      "sound": "pastor-aiyo",
+      "durability": 3
+    },
+    "mail": {
+      "name": "到付信封",
+      "file": "../units/parts/mail.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "driver": {
+      "name": "重卡司机",
+      "file": "../units/parts/driver.png",
+      "sound": "pastor-aiyo",
+      "durability": 4
+    },
+    "door": {
+      "name": "重卡车门",
+      "file": "../units/parts/door.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "bed": {
+      "name": "车厢",
+      "file": "../units/parts/bed.png",
+      "sound": "goofy-bite",
+      "durability": 4
+    },
+    "parcel": {
+      "name": "9.8 MB",
+      "file": "../units/parts/parcel.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "rim": {
+      "name": "重卡车轮",
+      "file": "../units/parts/rim.png",
+      "sound": "goofy-bounce",
+      "durability": 3
+    },
+    "helmet": {
+      "name": "安全帽",
+      "file": "../units/parts/helmet.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "bridge": {
+      "name": "桥面",
+      "file": "../units/parts/bridge.png",
+      "sound": "pastor-diulei",
+      "durability": 4
+    },
+    "ruler": {
+      "name": "测绘标杆",
+      "file": "../units/parts/ruler.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "tape": {
+      "name": "卷尺",
+      "file": "../units/parts/tape.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "paper": {
+      "name": "连续纸",
+      "file": "../units/parts/paper.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "smoke": {
+      "name": "冒烟机箱",
+      "file": "../units/parts/smoke.png",
+      "sound": "pastor-aiyo",
+      "durability": 3
+    },
+    "pass": {
+      "name": "测试通过",
+      "file": "../units/parts/pass.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "stamp": {
+      "name": "注册章",
+      "file": "../units/parts/stamp.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "block": {
+      "name": "注册砖",
+      "file": "../units/parts/block.png",
+      "sound": "pastor-diulei",
+      "durability": 4
+    },
+    "glasses": {
+      "name": "诊断眼镜",
+      "file": "../units/parts/glasses.png",
+      "sound": "pastor-scream2",
+      "durability": 2
+    },
+    "clip": {
+      "name": "诊断夹",
+      "file": "../units/parts/clip.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "claw": {
+      "name": "蟹钳",
+      "file": "../units/parts/claw.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "clone": {
+      "name": "挂机仔立牌",
+      "file": "../units/parts/clone.png",
+      "sound": "pastor-diulei",
+      "durability": 2
+    },
+    "cap": {
+      "name": "螺旋桨帽",
+      "file": "../units/parts/cap.png",
+      "sound": "pastor-aiyo",
+      "durability": 2
+    },
+    "nose": {
+      "name": "小丑鼻",
+      "file": "../units/parts/nose.png",
+      "sound": "goofy-bounce",
+      "durability": 2
+    },
+    "three": {
+      "name": "3× 贴纸",
+      "file": "../units/parts/three.png",
+      "sound": "pastor-diulei",
+      "durability": 2
+    },
+    "matrix": {
+      "name": "计费打印机",
+      "file": "../units/parts/matrix.png",
+      "sound": "goofy-bite",
+      "durability": 4
+    },
+    "receipt": {
+      "name": "半截账单",
+      "file": "../units/parts/receipt.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "keys": {
+      "name": "断键盘",
+      "file": "../units/parts/keys.png",
+      "sound": "goofy-four",
+      "durability": 3
+    },
+    "hp": {
+      "name": "挂机血条",
+      "file": "../units/parts/hp.png",
+      "sound": "goofy-four",
+      "durability": 2
+    },
+    "capy": {
+      "name": "漂移车司机",
+      "file": "../units/parts/capy.png",
+      "sound": "pastor-aiyo",
+      "durability": 3
+    },
+    "bluedoor": {
+      "name": "漂移车门",
+      "file": "../units/parts/bluedoor.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "wheel": {
+      "name": "漂移车轮",
+      "file": "../units/parts/wheel.png",
+      "sound": "goofy-bounce",
+      "durability": 3
+    },
+    "version": {
+      "name": "旧版号牌",
+      "file": "../units/parts/version.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "fanboy": {
+      "name": "抬屏人",
+      "file": "../units/parts/fanboy.png",
+      "sound": "pastor-aiyo",
+      "durability": 3
+    },
+    "poster": {
+      "name": "神作宣传牌",
+      "file": "../units/parts/poster.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "repo": {
+      "name": "项目牌",
+      "file": "../units/parts/repo.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "star": {
+      "name": "铁星星",
+      "file": "../units/parts/star.png",
+      "sound": "goofy-bass",
+      "durability": 3
+    },
+    "camera": {
+      "name": "摄影机",
+      "file": "../units/parts/camera.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "frame": {
+      "name": "取景框",
+      "file": "../units/parts/frame.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "fast": {
+      "name": "快跑分牌",
+      "file": "../units/parts/fast.png",
+      "sound": "pastor-scream2",
+      "durability": 3
+    },
+    "slow": {
+      "name": "慢跑分牌",
+      "file": "../units/parts/slow.png",
+      "sound": "pastor-scream2",
+      "durability": 3
+    },
+    "fan": {
+      "name": "散热风扇",
+      "file": "../units/parts/fan.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "temp": {
+      "name": "过热警报",
+      "file": "../units/parts/temp.png",
+      "sound": "goofy-four",
+      "durability": 3
+    },
+    "patch": {
+      "name": "行为补丁",
+      "file": "../units/parts/patch.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "phone": {
+      "name": "座机",
+      "file": "../units/parts/phone.png",
+      "sound": "goofy-bass",
+      "durability": 3
+    },
+    "cash": {
+      "name": "外卖钱 20 T",
+      "file": "../units/parts/cash.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "shades": {
+      "name": "墨镜",
+      "file": "../units/parts/shades.png",
+      "sound": "pastor-scream2",
+      "durability": 2
+    },
+    "gpu": {
+      "name": "显卡",
+      "file": "../units/parts/gpu.png",
+      "sound": "goofy-bite",
+      "durability": 4
+    },
+    "forkfront": {
+      "name": "叉车前轮",
+      "file": "../units/parts/forkfront.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "forkback": {
+      "name": "叉车后轮",
+      "file": "../units/parts/forkback.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "liftman": {
+      "name": "叉车司机",
+      "file": "../units/parts/liftman.png",
+      "sound": "pastor-aiyo",
+      "durability": 3
+    },
+    "iron": {
+      "name": "废铁",
+      "file": "../units/parts/iron.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "wrench": {
+      "name": "扳手",
+      "file": "../units/parts/wrench.png",
+      "sound": "goofy-bite",
+      "durability": 3
+    },
+    "help": {
+      "name": "被困的人",
+      "file": "../units/parts/help.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "pointer": {
+      "name": "鼠标箭头",
+      "file": "../units/parts/pointer.png",
+      "sound": "goofy-four",
+      "durability": 3
+    },
+    "hand": {
+      "name": "抓鼠标的手",
+      "file": "../units/parts/hand.png",
+      "sound": "pastor-aiyo",
+      "durability": 3
+    },
+    "fakehp": {
+      "name": "假血条",
+      "file": "../units/parts/fakehp.png",
+      "sound": "pastor-scream2",
+      "durability": 2
+    },
+    "loupe": {
+      "name": "放大镜",
+      "file": "../units/parts/loupe.png",
+      "sound": "pastor-scream2",
+      "durability": 3
+    },
+    "kicks": {
+      "name": "跑鞋",
+      "file": "../units/parts/kicks.png",
+      "sound": "goofy-bounce",
+      "durability": 3
+    },
+    "na": {
+      "name": "Na 贴纸",
+      "file": "../units/parts/na.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "menu": {
+      "name": "网盘右键菜单",
+      "file": "../units/parts/menu.png",
+      "sound": "goofy-four",
+      "durability": 3
+    },
+    "java": {
+      "name": "第 245 份 Java",
+      "file": "../units/parts/java.png",
+      "sound": "pastor-diulei",
+      "durability": 3
+    },
+    "report": {
+      "name": "零日志报告",
+      "file": "../units/parts/report.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "ring": {
+      "name": "加载圈备胎",
+      "file": "../units/parts/ring.png",
+      "sound": "goofy-bounce",
+      "durability": 3
+    },
+    "stop": {
+      "name": "暂停键",
+      "file": "../units/parts/stop.png",
+      "sound": "goofy-four",
+      "durability": 3
+    },
+    "red-sign": {
+      "name": "TRASH",
+      "file": "art/red-sign.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "blue-sign": {
+      "name": "GARBAGE",
+      "file": "art/blue-sign.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "archive": {
+      "name": "堆成山的文件",
+      "file": "art/archive.png",
+      "sound": "pastor-en",
+      "durability": 2
+    },
+    "strip": {
+      "name": "接线板",
+      "file": "art/strip.png",
+      "sound": "goofy-four",
+      "durability": 4
+    },
+    "disk": {
+      "name": "硬盘核心",
+      "file": "art/disk.png",
+      "sound": "goofy-bite",
+      "durability": 4
+    },
+    "crt": {
+      "name": "蓝方老显示器",
+      "file": "art/crt.png",
+      "sound": "pastor-scream2",
+      "durability": 4
+    },
+    "numpad": {
+      "name": "拆散的数字键盘",
+      "file": "art/numpad.png",
+      "sound": "goofy-four",
+      "durability": 4
+    },
+    "bin": {
+      "name": "路边垃圾桶",
+      "file": "art/bin.png",
+      "sound": "goofy-four",
+      "durability": 3
+    },
+    "plug": {
+      "name": "掉下来的插头",
+      "file": "art/plug.png",
+      "sound": "goofy-four",
+      "durability": 3
+    }
+  },
+  "props": {
+    "red": {
+      "name": "TRASH · 文件越打越多",
+      "core": "redCore",
+      "exit": "redExit",
+      "layers": [
+        {
+          "key": "archive",
+          "role": "archive",
+          "x": 244,
+          "y": 199,
+          "w": 301,
+          "h": 328,
+          "angle": -4,
+          "mirror": false
+        },
+        {
+          "key": "blocks",
+          "role": "blocks",
+          "x": 328,
+          "y": 150,
+          "w": 194,
+          "h": 70,
+          "angle": 7,
+          "mirror": false
+        },
+        {
+          "key": "height",
+          "role": "height",
+          "x": 347,
+          "y": 199,
+          "w": 181,
+          "h": 65,
+          "angle": 4,
+          "mirror": false
+        },
+        {
+          "key": "matrix",
+          "role": "redExit",
+          "x": 254,
+          "y": 271,
+          "w": 359,
+          "h": 210,
+          "angle": 0,
+          "mirror": false
+        },
+        {
+          "key": "strip",
+          "role": "strip",
+          "x": 252,
+          "y": 359,
+          "w": 170,
+          "h": 63,
+          "angle": 0,
+          "mirror": false
+        },
+        {
+          "key": "disk",
+          "role": "redCore",
+          "x": 163,
+          "y": 108,
+          "w": 202,
+          "h": 172,
+          "angle": -7,
+          "mirror": false
+        },
+        {
+          "key": "red-sign",
+          "role": "red-sign",
+          "x": 212,
+          "y": 246,
+          "w": 169,
+          "h": 65,
+          "angle": -6,
+          "mirror": false
+        }
+      ],
+      "sound": "pastor-godzilla"
+    },
+    "blue": {
+      "name": "GARBAGE · 帧率展示机",
+      "core": "blueCore",
+      "exit": "blueExit",
+      "layers": [
+        {
+          "key": "crt",
+          "role": "crt",
+          "x": 232,
+          "y": 194,
+          "w": 231,
+          "h": 290,
+          "angle": -16,
+          "mirror": false
+        },
+        {
+          "key": "fan",
+          "role": "fan",
+          "x": 350,
+          "y": 256,
+          "w": 132,
+          "h": 206,
+          "angle": 5,
+          "mirror": false
+        },
+        {
+          "key": "fast",
+          "role": "fast",
+          "x": 205,
+          "y": 148,
+          "w": 140,
+          "h": 46,
+          "angle": 2,
+          "mirror": false
+        },
+        {
+          "key": "numpad",
+          "role": "blueExit",
+          "x": 208,
+          "y": 319,
+          "w": 113,
+          "h": 102,
+          "angle": 29,
+          "mirror": false
+        },
+        {
+          "key": "gpu",
+          "role": "blueCore",
+          "x": 252,
+          "y": 69,
+          "w": 190,
+          "h": 128,
+          "angle": 0,
+          "mirror": false
+        },
+        {
+          "key": "blue-sign",
+          "role": "blue-sign",
+          "x": 225,
+          "y": 225,
+          "w": 192,
+          "h": 55,
+          "angle": 4,
+          "mirror": false
+        },
+        {
+          "key": "three",
+          "role": "three",
+          "x": 361,
+          "y": 87,
+          "w": 115,
+          "h": 79,
+          "angle": 12,
+          "mirror": false
+        }
+      ],
+      "sound": "pastor-nailong"
+    },
+    "service": {
+      "name": "在线客服 · 座机也长了腿",
+      "core": null,
+      "exit": null,
+      "layers": [
+        {
+          "key": "kicks",
+          "role": "kicks",
+          "x": 162,
+          "y": 327,
+          "w": 157,
+          "h": 88,
+          "angle": 0,
+          "mirror": true
+        },
+        {
+          "key": "kicks",
+          "role": "kicks",
+          "x": 331,
+          "y": 321,
+          "w": 151,
+          "h": 85,
+          "angle": -8,
+          "mirror": false
+        },
+        {
+          "key": "hand",
+          "role": "hand",
+          "x": 392,
+          "y": 204,
+          "w": 104,
+          "h": 119,
+          "angle": 31,
+          "mirror": false
+        },
+        {
+          "key": "phone",
+          "role": "service",
+          "x": 249,
+          "y": 180,
+          "w": 263,
+          "h": 270,
+          "angle": -6,
+          "mirror": false
+        },
+        {
+          "key": "glasses",
+          "role": "glasses",
+          "x": 246,
+          "y": 164,
+          "w": 184,
+          "h": 71,
+          "angle": -7,
+          "mirror": false
+        }
+      ],
+      "sound": "goofy-dash"
+    }
+  },
+  "bindings": {
+    "redCore": [
+      "disk",
+      "goofy-bass"
+    ],
+    "blueCore": [
+      "gpu",
+      "goofy-bass"
+    ],
+    "redExit": [
+      "matrix",
+      "pastor-godzilla"
+    ],
+    "blueExit": [
+      "numpad",
+      "pastor-nailong"
+    ],
+    "foundation": [
+      "strip",
+      "pastor-en"
+    ],
+    "plug": [
+      "plug",
+      "goofy-bite"
+    ],
+    "scrap": [
+      "iron",
+      "goofy-bite"
+    ],
+    "replacement": [
+      "wrench",
+      "pastor-wow"
+    ],
+    "barricade": [
+      "bin",
+      "pastor-diulei"
+    ],
+    "road": [
+      "bridge",
+      "goofy-pileup"
+    ],
+    "support": [
+      "block",
+      "goofy-bass"
+    ],
+    "file": [
+      "height",
+      "goofy-whistle"
+    ],
+    "notice": [
+      "mail",
+      "pastor-en"
+    ],
+    "pause": [
+      "stop",
+      "pastor-en"
+    ],
+    "cursor": [
+      "pointer",
+      "pastor-aiyo"
+    ],
+    "grip": [
+      "hand",
+      "pastor-en"
+    ],
+    "package": [
+      "parcel",
+      "pastor-yohoho"
+    ]
+  },
+  "backdrops": {
+    "pc": {
+      "when": "开场",
+      "file": "../../assets/photos/pc.jpg",
+      "title": "Personalcomputer.jpg",
+      "author": "Adrian Pingstone、Marcusvox",
+      "source": "https://commons.wikimedia.org/wiki/File:Personalcomputer.jpg",
+      "license": "公有领域",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "queue": {
+      "when": "堵车",
+      "file": "../../assets/photos/queue.jpg",
+      "title": "Truck_queue_in_Narva_2007.jpg",
+      "author": "Hannu",
+      "source": "https://commons.wikimedia.org/wiki/File:Truck_queue_in_Narva_2007.jpg",
+      "license": "公有领域",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "electronics": {
+      "when": "倒塌",
+      "file": "../../assets/photos/electronics.jpg",
+      "title": "Ewaste-pile.jpg",
+      "author": "AvWijk",
+      "source": "https://commons.wikimedia.org/wiki/File:Ewaste-pile.jpg",
+      "license": "公有领域",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "printer": {
+      "when": "出报",
+      "file": "../../assets/photos/printer.jpg",
+      "title": "Star-LC-10-printer-01.jpg",
+      "author": "Priwo",
+      "source": "https://commons.wikimedia.org/wiki/File:Star-LC-10-printer-01.jpg",
+      "license": "公有领域",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "cues": {
+    "pastor-aiyo": {
+      "file": "../../snd/aiyo.mp3",
+      "action": "哎哟",
+      "ms": 998,
+      "bus": "actor",
+      "gapMs": 998
+    },
+    "pastor-angry": {
+      "file": "../../snd/angry.mp3",
+      "action": "急了",
+      "ms": 906,
+      "bus": "actor",
+      "gapMs": 906
+    },
+    "pastor-bahaha": {
+      "file": "../../snd/bahaha.mp3",
+      "action": "啊哈哈哈",
+      "ms": 3065,
+      "bus": "actor",
+      "gapMs": 3065
+    },
+    "pastor-diulei": {
+      "file": "../../snd/diulei.mp3",
+      "action": "丢雷",
+      "ms": 1858,
+      "bus": "hand",
+      "gapMs": 1858
+    },
+    "pastor-en": {
+      "file": "../../snd/en.mp3",
+      "action": "嗯",
+      "ms": 464,
+      "bus": "hand",
+      "gapMs": 360
+    },
+    "pastor-godzilla": {
+      "file": "../../snd/godzilla.mp3",
+      "action": "哥斯拉",
+      "ms": 2113,
+      "bus": "actor",
+      "gapMs": 2113
+    },
+    "pastor-hungry": {
+      "file": "../../snd/hungry.mp3",
+      "action": "饿了",
+      "ms": 1393,
+      "bus": "actor",
+      "gapMs": 1393
+    },
+    "pastor-nailong": {
+      "file": "../../snd/nailong.mp3",
+      "action": "奶龙",
+      "ms": 3924,
+      "bus": "actor",
+      "gapMs": 3924
+    },
+    "pastor-scream1": {
+      "file": "../../snd/scream1.mp3",
+      "action": "惨叫一",
+      "ms": 1997,
+      "bus": "actor",
+      "gapMs": 1997
+    },
+    "pastor-scream2": {
+      "file": "../../snd/scream2.mp3",
+      "action": "惨叫二",
+      "ms": 697,
+      "bus": "actor",
+      "gapMs": 780
+    },
+    "pastor-thunder": {
+      "file": "../../snd/thunder.mp3",
+      "action": "打雷",
+      "ms": 2415,
+      "bus": "actor",
+      "gapMs": 2415
+    },
+    "pastor-wow": {
+      "file": "../../snd/wow.mp3",
+      "action": "哇",
+      "ms": 1022,
+      "bus": "hand",
+      "gapMs": 1022
+    },
+    "pastor-yohoho": {
+      "file": "../../snd/yohoho.mp3",
+      "action": "哟嚯嚯",
+      "ms": 1718,
+      "bus": "actor",
+      "gapMs": 1718
+    },
+    "goofy-horn": {
+      "file": "goofy/horn.wav",
+      "ms": 2930,
+      "action": "重卡顶着前车按喇叭",
+      "label": "破音喇叭",
+      "fallback": "pastor-godzilla",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-brake": {
+      "file": "goofy/brake.wav",
+      "ms": 1130,
+      "action": "漂移车急刹",
+      "label": "刹车",
+      "fallback": "pastor-angry",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-bite": {
+      "file": "goofy/bite.wav",
+      "ms": 1020,
+      "action": "铁锈野狗咬到车门",
+      "label": "当 咬",
+      "fallback": "pastor-en",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-dash": {
+      "file": "goofy/dash.wav",
+      "ms": 1780,
+      "action": "客服抱着文件摔倒",
+      "label": "跑了两步，啪",
+      "fallback": "pastor-aiyo",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-whistle": {
+      "file": "goofy/whistle.wav",
+      "ms": 1980,
+      "action": "挂机仔被抡上天",
+      "label": "怪哨一路往上拐",
+      "fallback": "pastor-scream1",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-bounce": {
+      "file": "goofy/bounce.wav",
+      "ms": 1380,
+      "action": "车轮弹飞",
+      "label": "弹一下，嗖",
+      "fallback": "pastor-wow",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-four": {
+      "file": "goofy/four.wav",
+      "ms": 1380,
+      "action": "散件连续弹地",
+      "label": "连弹四下",
+      "fallback": "pastor-yohoho",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-bass": {
+      "file": "goofy/bass.wav",
+      "ms": 2020,
+      "action": "整车砸到核心",
+      "label": "那一声低音",
+      "fallback": "pastor-thunder",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-cry": {
+      "file": "goofy/cry.wav",
+      "ms": 2720,
+      "action": "小丑的纸板倒了",
+      "label": "哭着哭着笑了",
+      "fallback": "pastor-bahaha",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-tractor": {
+      "file": "goofy/tractor.wav",
+      "ms": 1850,
+      "action": "重卡带着残骸起步",
+      "label": "嗓子里卡了台拖拉机",
+      "fallback": "pastor-nailong",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-pileup": {
+      "file": "goofy/pileup.wav",
+      "ms": 3500,
+      "action": "整队追尾",
+      "label": "三秒钟，什么都响了",
+      "fallback": "pastor-diulei",
+      "bus": "accent",
+      "gapMs": 6500
+    },
+    "goofy-what": {
+      "file": "goofy/what.wav",
+      "ms": 7430,
+      "action": "两颗核心一起报废",
+      "label": "What the hell…",
+      "fallback": "pastor-hungry",
+      "bus": "accent",
+      "gapMs": 6500
+    }
+  },
+  "limits": {
+    "voices": 5,
+    "handReserve": 2,
+    "actor": 2,
+    "accent": 1
+  },
+  "textSurfaces": [
+    "hp",
+    "damage",
+    "task",
+    "ticker",
+    "chat",
+    "volume",
+    "settings",
+    "close",
+    "popup",
+    "advert",
+    "report",
+    "customer-menu",
+    "socket"
+  ]
+}

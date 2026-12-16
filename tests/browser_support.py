@@ -75,6 +75,10 @@ def game(width=1280, height=720, *, touch=False, init='', reduced=False, offline
             p.evaluate(PROBE)
             if skip:
                 p.locator('#btn-skip-load').click()
+                if p.locator('#field-intro[open]').count():
+                    if p.is_enabled('#intro-skip'):
+                        p.check('#intro-skip')
+                    p.click('#field-intro footer [data-intro-close]')
             yield p
             p.wait_for_timeout(100)
             assert not errors, errors

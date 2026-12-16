@@ -1,0 +1,85 @@
+{
+  "pack": "项目原有老牧师音效包",
+  "source": "../../src/audio.js",
+  "changes": "沿用原始 MP3 文件，无剪辑或混音。",
+  "clips": {
+    "pastor-aiyo": {
+      "action": "哎哟",
+      "file": "../../snd/aiyo.mp3",
+      "ms": 998,
+      "sha256": "739b9f971ca92da69d7cad92045560494bfe606d8c6ca24c53644fa3889b6988"
+    },
+    "pastor-angry": {
+      "action": "急了",
+      "file": "../../snd/angry.mp3",
+      "ms": 906,
+      "sha256": "e3f6dd19add9576e9963691b0e8fb610cceb56015c9e3f227cf0975ac9b17e33"
+    },
+    "pastor-bahaha": {
+      "action": "啊哈哈哈",
+      "file": "../../snd/bahaha.mp3",
+      "ms": 3065,
+      "sha256": "455aad5a0fa019add4ba4166b0cb649a752beb98e70b8b2e87946b99b849844b"
+    },
+    "pastor-diulei": {
+      "action": "丢雷",
+      "file": "../../snd/diulei.mp3",
+      "ms": 1858,
+      "sha256": "f1ed7628a6931466797de42782bb50f724df3297d321b54422cd4ed1d9ef8a03"
+    },
+    "pastor-en": {
+      "action": "嗯",
+      "file": "../../snd/en.mp3",
+      "ms": 464,
+      "sha256": "8c1f7f9a1de5ae1e5906a0de9abe26b0d95416a75809b8b9f8ca9a045f083639"
+    },
+    "pastor-godzilla": {
+      "action": "哥斯拉",
+      "file": "../../snd/godzilla.mp3",
+      "ms": 2113,
+      "sha256": "b5f8aa907e64f8382d219472c6042f4ef764813a47a8b92a5ae7906cd3a63b24"
+    },
+    "pastor-hungry": {
+      "action": "饿了",
+      "file": "../../snd/hungry.mp3",
+      "ms": 1393,
+      "sha256": "72bdf31901e01e54145afb8d58007b77503b0086172df1d4333a312bdbf05610"
+    },
+    "pastor-nailong": {
+      "action": "奶龙",
+      "file": "../../snd/nailong.mp3",
+      "ms": 3924,
+      "sha256": "997e2461013cc3524684bb829557b6a90c725b324939739618ee61b59dc7d1ad"
+    },
+    "pastor-scream1": {
+      "action": "惨叫一",
+      "file": "../../snd/scream1.mp3",
+      "ms": 1997,
+      "sha256": "d5775eae33d8d5833f72eb705ed937824d11e1a0225d83d2e33ded44e52a07b5"
+    },
+    "pastor-scream2": {
+      "action": "惨叫二",
+      "file": "../../snd/scream2.mp3",
+      "ms": 697,
+      "sha256": "f4a1d19b53d337226fb081884adbfe79e9147f9420175c96321d6a1c8a77af49"
+    },
+    "pastor-thunder": {
+      "action": "打雷",
+      "file": "../../snd/thunder.mp3",
+      "ms": 2415,
+      "sha256": "734fc6a9fa4809bb9dff17559f7849945376a9044278a4f0abd8e758352860ed"
+    },
+    "pastor-wow": {
+      "action": "哇",
+      "file": "../../snd/wow.mp3",
+      "ms": 1022,
+      "sha256": "5084f646f44f267a8e445a21da824277d8cc2e8a928a4c7214cb4f42245f0b19"
+    },
+    "pastor-yohoho": {
+      "action": "哟嚯嚯",
+      "file": "../../snd/yohoho.mp3",
+      "ms": 1718,
+      "sha256": "b52e80a9ac80cc1e5c47ffea8150aa342ab2d1bb7f336ab39097f4b6ca0be027"
+    }
+  }
+}

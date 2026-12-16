@@ -75,6 +75,7 @@ export function specialTip(s){
  if(w.tutorial==='first')return '传话太监　点亮着的第一张卡，写份 JSON。';
  if(w.tutorial==='throw')return '抓起左边的重卡，拖到右边挂机仔身上松手。';
  if(f.aim)return f.aim.name+(f.aim.recycle?'':'　点战场确认落点');
+ if(f.holding?.rig?.part)return f.physics.name(f.holding.rig)+(f.holding.rig.part.key==='bar'?' · 松手扔出':' · 慢放装上，快甩扔出');
  if(f.holding?.f)return '拖到裂缝上填坑';
  if(f.holding?.u)return f.holding.u.name+' · 松手扔出'+(f.holding.u.team===t?'，拖到「回收」退 '+Math.max(0,Math.floor(Math.min(f.holding.u.paid*.45,s.balanceCap(t)-s.bank[t])))+' T':'');
  if(j.publishing){
